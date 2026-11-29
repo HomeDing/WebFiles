@@ -15,6 +15,8 @@ This component groups configured scenes into one card.
 </template>
 
 <script>
+  // import { toBool } from "./utils";
+
   export default class HDWScenes extends UComponent {
     static _sceneCard;
 

@@ -1,0 +1,17 @@
+# SFC components for board.htm
+
+sfc/u-include.sfc
+sfc/u-linechart.sfc
+sfc/u-piechart.sfc
+sfc/u-toast.sfc
+
+hdw\hdw-generic
+hdw\hdw-air
+hdw\hdw-reference
+hdw\hdw-schedule
+hdw\hdw-switch
+hdw\hdw-digitalvalue
+hdw\hdw-onoff
+hdw\hdw-scenes
+hdw\hdw-button
+hdw\hdw-log

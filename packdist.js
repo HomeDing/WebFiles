@@ -105,9 +105,9 @@ async function packAssets(assets) {
 
       case 'sfc': // bundle components into a single sfc file using the provided list file
         if (options.develop) {
-          shell.exec(`pack-sfc -p=0 ${op.src} -o ${op.tar}`);
+          shell.exec(`node sfc/bin/pack-sfc -p=0 ${op.src} -o ${op.tar}`);
         } else {
-          shell.exec(`pack-sfc ${op.src} -o ${op.tar}`);
+          shell.exec(`node sfc/bin/pack-sfc ${op.src} -o ${op.tar}`);
         }
         shell.cp(op.tar, distFolder + '/' + op.tar);
         break;
@@ -128,21 +128,11 @@ const assets = [
   { m: 'xml', src: 'browserconfig.xml' },
   { m: 'json', src: 'site.webmanifest' },
   { m: 'xml', src: 'favicon.svg' },
-  // { m: 'c', src: 'favicon48.png' },
-  // { m: 'c', src: 'favicon192.png' },
-  // { m: 'c', src: 'favicon270.png' },
-  // { m: 'c', src: 'favicon512.png' },
   { m: 'xml', src: 'icons.svg' },
   { m: 'css', src: 'css/iot.scss', tar: 'iotstyle.css' },
 
   { m: 'js', src: 'sfc/loader.js' },
   { m: 'sfc', src: '@board-sfc-list.txt', tar: 'board-bundle.sfc' },
-
-  // { m: 'm', src: 'sfc/u-color.sfc' },
-  // { m: 'm', src: 'sfc/u-gaugechart.sfc' },
-  // { m: 'm', src: 'sfc/u-linechart.sfc' },
-  // { m: 'm', src: 'sfc/u-piechart.sfc' },
-  // { m: 'm', src: 'sfc/u-toast.sfc' },
 
   { m: 'js', src: 'microsvg.js' },
 
@@ -156,7 +146,6 @@ const assets = [
   { m: 'c', src: 'elements.json' },
   { m: 'm', src: 'log.htm' },
   { m: 'm', src: 'panel.htm' },
-  // { m: 'js', src: 'panel.js' },
 
   { m: 'js', src: 'micro.js' },
   { m: 'm', src: 'microide.htm' }

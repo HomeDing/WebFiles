@@ -142,10 +142,6 @@ export class MicroHub {
     } // if
   } // publish
 
-  onunload() {
-    Object.getOwnPropertyNames(this._registrations).forEach(n => delete this._registrations[n as any]);
-  } // onunload
-
   protected _findStoreObject(path: string): any {
     let p: any = this._store;
     if (path[0] === '/') {
@@ -186,6 +182,5 @@ export class MicroHub {
 } // MicroEvents class
 
 export const hub = new MicroHub();
-window.addEventListener('unload', hub.onunload.bind(hub), false);
 
 // End.

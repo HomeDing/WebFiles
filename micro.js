@@ -167,10 +167,6 @@ var MicroHub = class {
     }
   }
   // publish
-  onunload() {
-    Object.getOwnPropertyNames(this._registrations).forEach((n) => delete this._registrations[n]);
-  }
-  // onunload
   _findStoreObject(path) {
     let p = this._store;
     if (path[0] === "/") {
@@ -206,7 +202,6 @@ var MicroHub = class {
   }
 };
 var hub = new MicroHub();
-window.addEventListener("unload", hub.onunload.bind(hub), false);
 
 // src/utils.ts
 function toBool(s) {

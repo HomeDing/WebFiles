@@ -30,8 +30,8 @@
     "esbuild": "^0.28.1",
     "globals": "^17.0.0",
     "html-minifier-terser": "^7.2.0",
-    "markdownlint": "^0.42.0",
-    "markdownlint-cli": "^0.50.0",
+    "markdownlint": "^0.42.2",
+    "markdownlint-cli": "^0.50.1",
     "npm-run-all2": "^9.0.1",
     "postcss": "^8.5.14",
     "postcss-scss": "^4.0.9",
@@ -74,8 +74,8 @@
     "prestart": "npm run build",
     "start": "node app.js",
     "dev": "run-p -n build:css-watch build:ts-watch build:ts-mini-watch",
-    "sfc:dev": "pack-sfc -p=0 @board-sfc-list.txt -o board-bundle.sfc",
-    "sfc:board": "pack-sfc @board-sfc-list.txt -o board-bundle.sfc",
+    "sfc:dev": "node sfc/bin/pack-sfc -p=0 @board-sfc-list.txt -o board-bundle.sfc",
+    "sfc:board": "node sfc/bin/pack-sfc @board-sfc-list.txt -o board-bundle.sfc",
     "sfc:hdw": "node sfc/bin/pack-sfc.js hdw/hdw-generic.sfc hdw/hdw-air.sfc hdw/hdw-digitalvalue.sfc hdw/hdw-reference.sfc hdw/hdw-schedule.sfc hdw/hdw-switch.sfc hdw/hdw-scenes.sfc hdw/hdw-button.sfc hdw/hdw-log.sfc -o hdwbundle.sfc"
   },
   "files": [

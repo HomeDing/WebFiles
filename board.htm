@@ -19,12 +19,9 @@
   <script type="module" src="/micro.js"></script>
   <script src="/sfc/loader.js"></script>
   <script>
-    window.boardComponentsLoaded = window.loadComponent('/bundle.sfc')
-      .then(() => window.loadComponent('hdw-generic', '/hdw'))
-      .then(() => window.loadComponent(
-        'hdw-air,hdw-reference,hdw-schedule,hdw-switch,hdw-digitalvalue,hdw-onoff,hdw-scenes,hdw-button,hdw-log',
-        '/hdw'
-      ));
+    window.boardComponentsLoaded = window.loadComponent('board-bundle.sfc', '/')
+    // .then(() => window.loadComponent('hdw-generic', '/hdw'))
+    ;
   </script>
   <style>
     svg.setconfig {
@@ -181,8 +178,7 @@
       <div class="block form-grid">
         <label>mode:</label><output u-text="mode"></output>
         <label>duration:</label>
-        <div><input type="range" max="20000" step="100" u-value="duration" u-units="ms"><output
-            u-value="duration"></output></div>
+        <div><input type="range" max="20000" step="100" u-value="duration" u-units="ms"><output u-value="duration"></output></div>
         <label>Effect Length:</label>
         <div><input type="range" max="255" u-value="effectlength"><output u-value="effectlength"></output></div>
       </div>
@@ -275,9 +271,9 @@
     <hdw-log class="card" u-control="log" microID="${id}"></hdw-log>
 
   </div>
- 
+
   <script type="module">
-    import {hub, micro, fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse, debounce} from '/micro.js';
+    import { hub, micro, fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse, debounce } from '/micro.js';
     window.hub = hub;
     window.setAttr = setAttr;
     window.toBool = toBool;
@@ -299,133 +295,133 @@
     };
 
     // (function() { // allows variable names to be packed by minifier
-      const REFRESH_INTERVAL = 4000;
-      var panelObj = document.querySelector('#panl');
-      var addObj = document.getElementById('addButton');
-      var sysObj = document.getElementById('sysButton');
-      var params = { sys: false };
-      var timer;
+    const REFRESH_INTERVAL = 4000;
+    var panelObj = document.querySelector('#panl');
+    var addObj = document.getElementById('addButton');
+    var sysObj = document.getElementById('sysButton');
+    var params = { sys: false };
+    var timer;
 
-      async function loadPlugins() {
-        var ret;
-        if (!document.querySelector('dialog#newElement')) {
-          // lazy load dialogs.
-          ret = fetchText("./board-new.htm")
-            .then(txt => {
-              document.body.appendChild(document.createRange().createContextualFragment(txt));
-              document.querySelectorAll('[u-is]').forEach(el => micro.attach(el));
-            });
-        }
-        return (ret);
-      } // loadPlugins()
+    async function loadPlugins() {
+      var ret;
+      if (!document.querySelector('dialog#newElement')) {
+        // lazy load dialogs.
+        ret = fetchText("./board-new.htm")
+          .then(txt => {
+            document.body.appendChild(document.createRange().createContextualFragment(txt));
+            document.querySelectorAll('[u-is]').forEach(el => micro.attach(el));
+          });
+      }
+      return (ret);
+    } // loadPlugins()
 
-      window.addEventListener('hashchange', function() {
-        window.location.reload();
-      });
+    window.addEventListener('hashchange', function() {
+      window.location.reload();
+    });
 
-      sysObj.addEventListener('click', function(evt) {
-        params.sys = !toBool(params.sys);
-        window.location.hash = 'sys=' + params.sys;
-      });
+    sysObj.addEventListener('click', function(evt) {
+      params.sys = !toBool(params.sys);
+      window.location.hash = 'sys=' + params.sys;
+    });
 
-      addObj.addEventListener('click', async function(evt) {
-        // load dialogs on demand.
-        await loadPlugins();
-        document.querySelector('dialog#newElement').showModal();
-      });
-
-
-      /** start updating the state of elements */
-      function updateStateNow() {
-        window.clearTimeout(timer);
-        fetchJSON('/api/state')
-          .then(json => hub.publishObj(json))
-          .finally(() => timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL));
-      } // updateStateNow()
+    addObj.addEventListener('click', async function(evt) {
+      // load dialogs on demand.
+      await loadPlugins();
+      document.querySelector('dialog#newElement').showModal();
+    });
 
 
-      // will be called after activity
-      // defer update after all activities and actions are sent.
-      window.updateState = function() {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(updateStateNow, 200);
-      };
+    /** start updating the state of elements */
+    function updateStateNow() {
+      window.clearTimeout(timer);
+      fetchJSON('/api/state')
+        .then(json => hub.publishObj(json))
+        .finally(() => timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL));
+    } // updateStateNow()
 
-      function loaded() {
-        // load templates from other file.
-        var p2 = fetchJSON('/elements.json').then(json => uElements.defs = json);
-        var p3 = fetchJSON('/env.json').then(json => uElements.env = json);
-        var p4 = fetchJSON('/config.json').then(json => uElements.config = json);
-        var pState = fetchJSON('/api/state').then(json => uElements.state = json);
 
-        params = getHashParams({ sys: false });
-        var p0 = micro.loadFile('/board-templates.htm');
+    // will be called after activity
+    // defer update after all activities and actions are sent.
+    window.updateState = function() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(updateStateNow, 200);
+    };
 
-        // create new card
-        hub.subscribe('/*/*', function(path, key, value) {
-          if (path) {
-            path = path.toLowerCase();
-            var hElem = document.querySelector("[microID='" + path + "']");
-            if (!hElem) {
-              var t = path.split('/')[1];
-              var p = {
-                icon: t,
-                id: path,
-                type: t
-              };
+    function loaded() {
+      // load templates from other file.
+      var p2 = fetchJSON('/elements.json').then(json => uElements.defs = json);
+      var p3 = fetchJSON('/env.json').then(json => uElements.env = json);
+      var p4 = fetchJSON('/config.json').then(json => uElements.config = json);
+      var pState = fetchJSON('/api/state').then(json => uElements.state = json);
 
-              var def = uElements.defs[t];
-              if (toBool(params.sys) || (def && toBool(def.sys) == false)) {
-                if ((def) && (def.icon)) {
-                  p.icon = def.icon;
-                }
-                // console.log('custom:', 'hdw-' + t, customElements.get('hdw-' + t));
-                // console.log('custom:', 'hdw-' + def?.ui, customElements.get('hdw-' + def?.ui));
+      params = getHashParams({ sys: false });
+      var p0 = micro.loadFile('/board-templates.htm');
 
-                var e = micro.insertTemplate(panelObj, t, p);
-                if (!e) {
-                  t = def?.ui || 'generic';
-                  e = micro.insertTemplate(panelObj, t, p);
-                }
-              } // if
+      // create new card
+      hub.subscribe('/*/*', function(path, key, value) {
+        if (path) {
+          path = path.toLowerCase();
+          var hElem = document.querySelector("[microID='" + path + "']");
+          if (!hElem) {
+            var t = path.split('/')[1];
+            var p = {
+              icon: t,
+              id: path,
+              type: t
+            };
+
+            var def = uElements.defs[t];
+            if (toBool(params.sys) || (def && toBool(def.sys) == false)) {
+              if ((def) && (def.icon)) {
+                p.icon = def.icon;
+              }
+              // console.log('custom:', 'hdw-' + t, customElements.get('hdw-' + t));
+              // console.log('custom:', 'hdw-' + def?.ui, customElements.get('hdw-' + def?.ui));
+
+              var e = micro.insertTemplate(panelObj, t, p);
+              if (!e) {
+                t = def?.ui || 'generic';
+                e = micro.insertTemplate(panelObj, t, p);
+              }
             } // if
           } // if
-        }); // create new card
+        } // if
+      }); // create new card
 
-        hub.subscribe('/device/*?name', function(path, key, value) {
-          document.title = value;
-          document.querySelector("meta[name=application-name]").content = value;
-        });
-
-        Promise.allSettled([p0, p2, p3, p4]).then(function() {
-          if (uElements.env) {
-            hub.write('env', JSON.stringify(uElements.env));
-            hub.publishObj(uElements.env);
-          }
-
-          const c = uElements.config;
-          if (c) {
-            // create missing titles from type/id
-            for (var t in c) for (var i in c[t]) {
-              if (!c[t][i].title) c[t][i].title = t + '/' + i;
-            }
-            hub.write('config', JSON.stringify(c));
-            hub.publishObj(c);
-          }
-
-          hub.publishObj(uElements.state);
-          timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL);
-
-          // defer metadata and dialogs
-          fetchJSON('/api/elements')
-            .then(json => uElements.impl = json);
-          loadPlugins();
-        });
-      } // loaded()
-
-      window.addEventListener('DOMContentLoaded', () => {
-        window.boardComponentsLoaded.then(loaded);
+      hub.subscribe('/device/*?name', function(path, key, value) {
+        document.title = value;
+        document.querySelector("meta[name=application-name]").content = value;
       });
+
+      Promise.allSettled([p0, p2, p3, p4]).then(function() {
+        if (uElements.env) {
+          hub.write('env', JSON.stringify(uElements.env));
+          hub.publishObj(uElements.env);
+        }
+
+        const c = uElements.config;
+        if (c) {
+          // create missing titles from type/id
+          for (var t in c) for (var i in c[t]) {
+            if (!c[t][i].title) c[t][i].title = t + '/' + i;
+          }
+          hub.write('config', JSON.stringify(c));
+          hub.publishObj(c);
+        }
+
+        hub.publishObj(uElements.state);
+        timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL);
+
+        // defer metadata and dialogs
+        fetchJSON('/api/elements')
+          .then(json => uElements.impl = json);
+        loadPlugins();
+      });
+    } // loaded()
+
+    window.addEventListener('DOMContentLoaded', () => {
+      window.boardComponentsLoaded.then(loaded);
+    });
     // })();
   </script>
 </body>

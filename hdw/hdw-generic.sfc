@@ -18,6 +18,8 @@ board.
 
 
 <script>
+  // import { toBool } from "./utils";
+
   // === Generic HomeDing Widget ===
   class HDWGeneric extends UComponent {
     static observedAttributes = ["microid"];
@@ -29,6 +31,10 @@ board.
     subId;
 
     static idc = 1024; // counter for generated unique ids for elements without id attribute.
+
+    constructor() {
+      super();
+    }
 
     // create a unique id for an object if it doesn't have one and return it.
     uid(obj) {
