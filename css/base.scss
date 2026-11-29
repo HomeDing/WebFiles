@@ -11,6 +11,7 @@
 $u-hue: 220deg;
 
 $u-primary: hsl($u-hue 80% 30%); // active objects
+$u-primary-hover: hsl($u-hue 80% 50%); // active objects
 $u-primary-text: white;
 
 $u-secondary: #aaaaaa; // active objects, not primary
@@ -18,9 +19,6 @@ $u-secondary-text: black;
 
 $u-border-color: #555555;
 $u-border-color-active: hsl($u-hue 100% 30%);
-
-$u-disabled: gray; // disabled objects
-$u-connect: #00cc00; // connectivity / net
 
 $u-padding: 4px;
 $u-padding-text: 4px;
@@ -60,11 +58,12 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --back: light-dark(hsl(#{$u-hue} 2% 85%), hsl(#{$u-hue} 2% 15%));
   --color: light-dark(hsl(#{$u-hue} 0 10%), hsl(#{$u-hue} 0 90%));
 
-  --success-hue: 80deg;
+  --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
   --success-line: hsl(var(--success-hue) 90% 40%);
+  --success-color: black;
 
-  --warning-hue: 40deg;
+  --warning-hue: 36deg;
   --warning-back: hsl(var(--warning-hue) 90% 75%);
   --warning-line: hsl(var(--warning-hue) 90% 40%);
   --warning-color: black;
@@ -72,7 +71,13 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --error-hue: 0deg;
   --error-back: hsl(var(--error-hue) 90% 75%);
   --error-line: hsl(var(--error-hue) 90% 40%);
-  --error-color: color;
+  --error-color: black;
+
+  --link-color: #3A5280;
+  --link-color-hover: #14B8A6;
+
+  --disabled: gray;
+  --brand-connect: #00cc00;
 
   --focus: #{hsl($u-hue, 50%, 50%)};
 
@@ -125,9 +130,11 @@ img {
 
 a,
 a:any-link {
-  color: inherit;
+  color: var(--link-color);
   text-decoration: underline;
   cursor: pointer;
+
+  &:hover { color: var(--link-color-hover);}
 }
 
 // use-cases of svg icons
@@ -152,26 +159,27 @@ h1 {
 .info-box {
   margin: var(--layout-padding);
   padding: var(--layout-padding);
+  border: 2px solid var(--color);
   border-radius: var(--border-radius);
   font-family: sans-serif;
 }
 
 .success,
 .valid {
-  border: 2px solid var(--success-line);
+  border-color: var(--success-line);
   background-color: var(--success-back);
   color: var(--success-color);
 }
 
 .warning,
 .invalid {
-  border: 2px solid var(--warning-line);
+  border-color: var(--warning-line);
   background-color: var(--warning-back);
   color: var(--warning-color);
 }
 
 .error {
-  border: 2px solid var(--error-line);
+  border-color: var(--error-line);
   background-color: var(--error-back);
   color: var(--error-color);
 }

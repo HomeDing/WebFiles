@@ -1,12 +1,18 @@
 # Style Toolkit
 
-This folder contains the modules of the style toolkit used for the micro frontends of the iot devices and the style for
-the documents based on the scss formats and compiled inti plain css files.
+This folder contains the modules of the style toolkit used for the micro frontends of
+the iot devices and the style for the documents based on the scss formats and compiled
+into plain css files.
 
-For file responsibilities, control styling conventions, and build commands, see [CSS implementation instructions](./instructions.md).
+The implementation follows the semantic CSS framework design but contains also some
+component based rules. Any valid HTML should at least look fine without using any class
+definitions.
 
-The modules can be combined into a single css file by including the required modules for the use-case.  This is done in
-the scss files in the root of the project.
+For file responsibilities, control styling conventions, and build commands, see  
+[CSS implementation instructions](./instructions.md).
+
+The modules can be combined into a single css file by including the required modules for
+the use-case. This is done in the scss files in the root of the project.
 
 | assembly  | base  | page  | doc | form | display | dialog |
 | --------- | :---: | :---: | :-: | :--: | :-----: | :----: |

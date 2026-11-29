@@ -13,7 +13,7 @@ svg.button {
   }
 
   .connect {
-    fill: base.$u-connect;
+    fill: var(--brand-connect);
     fill-opacity: 1;
   }
 }
@@ -68,8 +68,8 @@ button,
 
   &:disabled,
   &:disabled:focus {
-    border-color: base.$u-disabled;
-    background-color: base.$u-disabled;
+    border-color: var(--disabled);
+    background-color: var(--disabled);
   }
 
   &.active {
@@ -171,7 +171,7 @@ input[type='radio'] {
 }
 
 option[disabled] {
-  color: base.$u-disabled;
+  color: var(--disabled);
 }
 
 input[type='range'] {

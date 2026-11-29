@@ -2,17 +2,22 @@
   color-scheme: light dark;
   --back: light-dark(hsl(220deg 2% 85%), hsl(220deg 2% 15%));
   --color: light-dark(hsl(220deg 0 10%), hsl(220deg 0 90%));
-  --success-hue: 80deg;
+  --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
   --success-line: hsl(var(--success-hue) 90% 40%);
-  --warning-hue: 40deg;
+  --success-color: black;
+  --warning-hue: 36deg;
   --warning-back: hsl(var(--warning-hue) 90% 75%);
   --warning-line: hsl(var(--warning-hue) 90% 40%);
   --warning-color: black;
   --error-hue: 0deg;
   --error-back: hsl(var(--error-hue) 90% 75%);
   --error-line: hsl(var(--error-hue) 90% 40%);
-  --error-color: color;
+  --error-color: black;
+  --link-color: #3A5280;
+  --link-color-hover: #14B8A6;
+  --disabled: gray;
+  --brand-connect: #00cc00;
   --focus: hsl(220, 50%, 50%);
   --gap: 1em;
   --text-gap: calc(var(--gap) / 2);
@@ -54,9 +59,13 @@ img {
 
 a,
 a:any-link {
-  color: inherit;
+  color: var(--link-color);
   text-decoration: underline;
   cursor: pointer;
+}
+a:hover,
+a:any-link:hover {
+  color: var(--link-color-hover);
 }
 
 svg {
@@ -73,26 +82,27 @@ h1 {
 .info-box {
   margin: var(--layout-padding);
   padding: var(--layout-padding);
+  border: 2px solid var(--color);
   border-radius: var(--border-radius);
   font-family: sans-serif;
 }
 
 .success,
 .valid {
-  border: 2px solid var(--success-line);
+  border-color: var(--success-line);
   background-color: var(--success-back);
   color: var(--success-color);
 }
 
 .warning,
 .invalid {
-  border: 2px solid var(--warning-line);
+  border-color: var(--warning-line);
   background-color: var(--warning-back);
   color: var(--warning-color);
 }
 
 .error {
-  border: 2px solid var(--error-line);
+  border-color: var(--error-line);
   background-color: var(--error-back);
   color: var(--error-color);
 }
@@ -113,6 +123,7 @@ h1 {
   --main-color: var(--color);
   --main-width: 42em;
   --navbar-back: hsl(220, 80%, 30%);
+  --navbar-back-hover: hsl(220, 80%, 50%);
   --navbar-color: white;
   --navbar-padding: var(--layout-padding);
   --footer-back: var(--back);
@@ -211,12 +222,21 @@ body.sitelayout .navbar {
   padding: var(--layout-padding);
   background-color: var(--navbar-back);
   color: var(--navbar-color);
+  gap: var(--layout-padding);
 }
-body.sitelayout .navbar > * {
+body.sitelayout .navbar > a,
+body.sitelayout .navbar > img,
+body.sitelayout .navbar > svg {
   align-self: center;
   padding: 0;
   min-width: 1.25em;
-  height: 1em;
+  height: 1lh;
+  color: var(--navbar-color);
+}
+body.sitelayout .navbar > a:hover,
+body.sitelayout .navbar > img:hover,
+body.sitelayout .navbar > svg:hover {
+  background-color: var(--navbar-back-hover);
 }
 body.sitelayout .navbar > .gap {
   flex-grow: 2;
@@ -226,16 +246,6 @@ body.sitelayout .navbar > a {
   font-size: 1.25em;
   min-width: 2em;
   padding: 0 var(--layout-padding);
-}
-body.sitelayout .navbar > a:hover {
-  border-color: var(--focus);
-  background-color: var(--focus);
-}
-body.sitelayout .navbar > *:not(:first-child) {
-  margin-left: var(--layout-padding);
-}
-body.sitelayout .navbar > button:hover {
-  box-shadow: var(--dropshadow);
 }
 @media print {
   body.sitelayout .navbar {
@@ -575,7 +585,7 @@ svg.button .object {
   fill-opacity: 1;
 }
 svg.button .connect {
-  fill: #00cc00;
+  fill: var(--brand-connect);
   fill-opacity: 1;
 }
 
@@ -629,8 +639,8 @@ button:visited,
 button:disabled, button:disabled:focus,
 .button:disabled,
 .button:disabled:focus {
-  border-color: gray;
-  background-color: gray;
+  border-color: var(--disabled);
+  background-color: var(--disabled);
 }
 button.active,
 .button.active {
@@ -729,7 +739,7 @@ input[type=radio] {
 }
 
 option[disabled] {
-  color: gray;
+  color: var(--disabled);
 }
 
 input[type=range] {
@@ -1161,12 +1171,6 @@ table th {
 }
 table th {
   font-weight: bold;
-}
-
-.warning {
-  margin: 0.2rem;
-  padding: 0.4rem;
-  border-radius: 0.4rem;
 }
 
 a[href^=http]::after {

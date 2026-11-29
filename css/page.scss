@@ -41,6 +41,7 @@ $u-layout-gap: 1em;
   --main-width: #{$u-main-width};
 
   --navbar-back: #{base.$u-primary};
+  --navbar-back-hover: #{base.$u-primary-hover};
   --navbar-color: white;
   --navbar-padding: var(--layout-padding);
 
@@ -162,12 +163,20 @@ body.sitelayout {
     padding: var(--layout-padding);
     background-color: var(--navbar-back);
     color: var(--navbar-color);
+    gap: var(--layout-padding);
 
-    >* {
+    >a,
+    >img,
+    >svg {
       align-self: center;
       padding: 0;
-      min-width: 1.25em ;
-      height: 1em ;
+      min-width: 1.25em;
+      height: 1lh;
+      color: var(--navbar-color);
+
+      &:hover {
+        background-color: var(--navbar-back-hover);
+      }
     }
 
     >.gap {
@@ -179,25 +188,11 @@ body.sitelayout {
       font-size: 1.25em;
       min-width: 2em;
       padding: 0 var(--layout-padding);
-
-      &:hover {
-        border-color: var(--focus);
-        background-color: var(--focus);
-      }
-    }
-
-    >*:not(:first-child) {
-      margin-left: var(--layout-padding);
-    }
-
-    >button:hover {
-      box-shadow: var(--dropshadow);
     }
 
     @media print {
       display: none;
     }
-
   }
 
   .sidebar {
