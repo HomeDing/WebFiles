@@ -1,30 +1,15 @@
 // file: form.scss
-// shared form, button, input, label, and dialog rules
+// shared form, input, label, and dialog rules
 
 @use "base";
-
-svg.button {
-  width: 2em;
-  height: 2em;
-
-  .object {
-    fill: base.$u-primary;
-    fill-opacity: 1;
-  }
-
-  .connect {
-    fill: var(--brand-connect);
-    fill-opacity: 1;
-  }
-}
+@use "button";
 
 label,
 input,
 input+span,
 input::placeholder,
 select,
-output,
-button {
+output {
   display: inline-block;
   font-size: inherit;
   line-height: inherit;
@@ -37,81 +22,12 @@ button {
 input,
 input[type='checkbox'],
 input[type='radio'],
-button,
 label {
   display: inline-flex;
   vertical-align: bottom;
   align-items: center;
   gap: var(--text-gap);
   white-space: nowrap;
-}
-
-
-button,
-.button {
-  display: inline-flex;
-  align-items: center;
-  line-height: inherit;
-  min-width: 6.5ch;
-  padding: var(--input-padding-block) var(--input-padding-inline);
-  border-radius: var(--border-radius);
-  border-width: var(--input-border-width);
-  border-color: base.$u-primary;
-  background-color: base.$u-primary;
-  color: base.$u-primary-text;
-  cursor: pointer;
-  user-select: none;
-
-  &:visited {
-    color: white;
-  }
-
-  &:disabled,
-  &:disabled:focus {
-    border-color: var(--disabled);
-    background-color: var(--disabled);
-  }
-
-  &.active {
-    background-color: #acc1e4 !important;
-    border-color: #203050 !important;
-  }
-
-  &.secondary {
-    background-color: base.$u-secondary;
-    border-color: base.$u-secondary-text;
-  }
-
-  >svg {
-    height: 1lh;
-    width: 1lh;
-    flex: none;
-  }
-
-  &.pill {
-    --r: calc(1lh + 2 * var(--input-padding-block) + 2 * var(--input-border-width));
-    --adjust: calc(var(--input-padding-block) - var(--input-padding-inline));
-
-    border-radius: var(--r);
-
-    >svg:first-child {
-      margin-inline-start: var(--adjust);
-    }
-
-    >svg:last-child {
-      margin-inline-end: var(--adjust);
-    }
-  }
-
-  &.icon {
-    width: 1.6em;
-    min-width: unset;
-    padding: 2px;
-
-    >svg {
-      margin: 0;
-    }
-  }
 }
 
 input[type='color'] {
@@ -218,31 +134,9 @@ input.band {
   }
 }
 
-*:focus {
-  outline: 0;
-  box-shadow: 0 0 0.1rem 0.2rem var(--focus);
-}
-
-.btn-group {
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: flex-start;
-
-  >* {
-    flex: 1 1 auto;
-    margin: 0;
-    border-radius: 0;
-  }
-
-  >*:first-child {
-    border-top-left-radius: base.$u-btn-radius;
-    border-bottom-left-radius: base.$u-btn-radius;
-  }
-
-  >*:last-child {
-    border-top-right-radius: base.$u-btn-radius;
-    border-bottom-right-radius: base.$u-btn-radius;
-  }
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .form-grid {
@@ -271,6 +165,12 @@ input.band {
   }
 }
 
+.form-actions {
+  display: flex;
+  flex-flow: row wrap;
+  gap: base.$u-gutter2;
+}
+
 .form-inline {
   height: 1.6em;
 
@@ -288,12 +188,6 @@ input.band {
     min-width: 0;
     height: 1.4rem;
   }
-}
-
-.form-actions {
-  display: flex;
-  flex-flow: row wrap;
-  gap: base.$u-gutter2;
 }
 
 dialog::backdrop {

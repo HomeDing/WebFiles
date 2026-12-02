@@ -1,0 +1,138 @@
+// file: button.scss
+// shared button rules
+
+@use "base";
+
+svg.button {
+  width: 2em;
+  height: 2em;
+
+  .object {
+    fill: var(--btn-primary-back);
+    fill-opacity: 1;
+  }
+
+  .connect {
+    fill: var(--brand-connect);
+    fill-opacity: 1;
+  }
+}
+
+button,
+.button {
+  display: inline-flex;
+  font-size: inherit;
+  line-height: inherit;
+  align-items: center;
+  min-width: 6.5ch;
+  vertical-align: bottom;
+  white-space: nowrap;
+  padding: var(--input-padding-block) var(--input-padding-inline);
+  border-radius: var(--border-radius);
+  border: var(--input-border-width) solid var(--btn-standard-back);
+  background-color: var(--btn-standard-back);
+  color: var(--btn-standard-color);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.1s ease;
+
+  &:visited {
+    color: white;
+  }
+
+  &:active,
+  &:hover:active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  &:hover {
+    background-color: var(--btn-standard-back-hover);
+    border-color: var(--btn-standard-back-hover);
+    transform: translateY(-2px);
+  }
+
+  &.primary {
+    background-color: var(--btn-primary-back);
+    border-color: var(--btn-primary-back);
+    color: var(--btn-primary-color);
+
+    &:hover {
+      background-color: var(--btn-primary-back-hover);
+      border-color: var(--btn-primary-back-hover);
+    }
+  }
+
+  &:disabled,
+  &:disabled:hover,
+  &:disabled:active,
+  &:disabled:focus {
+    background-color: var(--btn-disabled-back);
+    border-color: var(--btn-disabled-back);
+    color: var(--btn-disabled-color);
+    transform: none;
+    cursor: default;
+  }
+
+  &.active {
+    background-color: #acc1e4 !important;
+    border-color: #203050 !important;
+  }
+
+  >svg {
+    height: 1lh;
+    width: 1lh;
+    flex: none;
+  }
+
+  &.pill {
+    --r: calc(1lh + 2 * var(--input-padding-block) + 2 * var(--input-border-width));
+    --adjust: calc(var(--input-padding-block) - var(--input-padding-inline));
+
+    border-radius: var(--r);
+
+    >svg:first-child {
+      margin-inline-start: var(--adjust);
+    }
+
+    >svg:last-child {
+      margin-inline-end: var(--adjust);
+    }
+  }
+
+  &.icon {
+    width: 1.6em;
+    min-width: unset;
+    padding: 2px;
+
+    >svg {
+      margin: 0;
+    }
+  }
+}
+
+.btn-group {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+
+  >* {
+    flex: 1 1 auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  >*:first-child {
+    border-top-left-radius: base.$u-btn-radius;
+    border-bottom-left-radius: base.$u-btn-radius;
+  }
+
+  >*:last-child {
+    border-top-right-radius: base.$u-btn-radius;
+    border-bottom-right-radius: base.$u-btn-radius;
+  }
+}

@@ -14,9 +14,6 @@ $u-primary: hsl($u-hue 80% 30%); // active objects
 $u-primary-hover: hsl($u-hue 80% 50%); // active objects
 $u-primary-text: white;
 
-$u-secondary: #aaaaaa; // active objects, not primary
-$u-secondary-text: black;
-
 $u-border-color: #555555;
 $u-border-color-active: hsl($u-hue 100% 30%);
 
@@ -54,9 +51,16 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
 :root {
   color-scheme: light dark;
 
-  // standard colors used for <html>
-  --back: light-dark(hsl(#{$u-hue} 2% 85%), hsl(#{$u-hue} 2% 15%));
-  --color: light-dark(hsl(#{$u-hue} 0 10%), hsl(#{$u-hue} 0 90%));
+  // the u-hue value is the main color of the style
+  --hue: 220deg;
+  --brand-color: hsl(var(--hue) 80% 30%);
+
+    // standard colors used for <html>
+  --back: light-dark(hsl(var(--hue) 2% 85%), hsl(var(--hue) 2% 10%));
+  --color: light-dark(hsl(var(--hue) 0 10%), hsl(var(--hue) 0 90%));
+
+  --link-color: light-dark(hsl(220, 90%, 40%), hsl(220, 90%, 60%)); ;
+  --link-color-hover: light-dark(hsl(170, 90%, 40%), hsl(170, 90%, 60%));
 
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
@@ -73,17 +77,15 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --error-line: hsl(var(--error-hue) 90% 40%);
   --error-color: black;
 
-  --link-color: #3A5280;
-  --link-color-hover: #14B8A6;
-
   --disabled: gray;
   --brand-connect: #00cc00;
 
   --focus: #{hsl($u-hue, 50%, 50%)};
 
   --gap: 1em;
+  --gap-s: calc(var(--gap) / 2);;
 
-  --text-gap: calc(var(--gap) / 2);
+  --text-gap: var(--gap-s);
 
   --input-padding-block: 0.5rem;
   --input-padding-inline: 0.5rem;
@@ -102,6 +104,17 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --border-radius-s: #{calc($u-radius / 2)};
   --border-radius: #{$u-radius};
   --border-radius-l: #{calc($u-radius * 2)};
+
+  --btn-primary-back: hsl(var(--hue), 80%, 40%);
+  --btn-primary-back-hover: color-mix(var(--btn-primary-back) 80%, black);
+  --btn-primary-color: white;
+  --btn-standard-back: #aaaaaa;
+  --btn-standard-back-hover: color-mix(in srgb, var(--btn-standard-back) 80%, black);
+  --btn-standard-color: #111111;
+  --btn-disabled-back: #bbbbbb;
+  --btn-disabled-back-hover: var(--btn-disabled-back);
+  --btn-disabled-color: #444444;
+
 }
 
 html,
@@ -134,7 +147,9 @@ a:any-link {
   text-decoration: underline;
   cursor: pointer;
 
-  &:hover { color: var(--link-color-hover);}
+  &:hover {
+    color: var(--link-color-hover);
+  }
 }
 
 // use-cases of svg icons

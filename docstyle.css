@@ -1,7 +1,11 @@
 :root {
   color-scheme: light dark;
-  --back: light-dark(hsl(220deg 2% 85%), hsl(220deg 2% 15%));
-  --color: light-dark(hsl(220deg 0 10%), hsl(220deg 0 90%));
+  --hue: 220deg;
+  --brand-color: hsl(var(--hue) 80% 30%);
+  --back: light-dark(hsl(var(--hue) 2% 85%), hsl(var(--hue) 2% 10%));
+  --color: light-dark(hsl(var(--hue) 0 10%), hsl(var(--hue) 0 90%));
+  --link-color: light-dark(hsl(220, 90%, 40%), hsl(220, 90%, 60%));
+  --link-color-hover: light-dark(hsl(170, 90%, 40%), hsl(170, 90%, 60%));
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
   --success-line: hsl(var(--success-hue) 90% 40%);
@@ -14,13 +18,12 @@
   --error-back: hsl(var(--error-hue) 90% 75%);
   --error-line: hsl(var(--error-hue) 90% 40%);
   --error-color: black;
-  --link-color: #3A5280;
-  --link-color-hover: #14B8A6;
   --disabled: gray;
   --brand-connect: #00cc00;
   --focus: hsl(220, 50%, 50%);
   --gap: 1em;
-  --text-gap: calc(var(--gap) / 2);
+  --gap-s: calc(var(--gap) / 2);
+  --text-gap: var(--gap-s);
   --input-padding-block: 0.5rem;
   --input-padding-inline: 0.5rem;
   --input-border-width: 2px;
@@ -32,6 +35,15 @@
   --border-radius-s: 0.25em;
   --border-radius: 0.5em;
   --border-radius-l: 1em;
+  --btn-primary-back: hsl(var(--hue), 80%, 40%);
+  --btn-primary-back-hover: color-mix(var(--btn-primary-back) 80%, black);
+  --btn-primary-color: white;
+  --btn-standard-back: #aaaaaa;
+  --btn-standard-back-hover: color-mix(in srgb, var(--btn-standard-back) 80%, black);
+  --btn-standard-color: #111111;
+  --btn-disabled-back: #bbbbbb;
+  --btn-disabled-back-hover: var(--btn-disabled-back);
+  --btn-disabled-color: #444444;
 }
 
 html,
@@ -328,7 +340,8 @@ body.sitelayout footer {
   --card-back: light-dark(white, black);
   --card-color: var(--main-color);
   --card-head: hsl(220deg 20% 80%);
-  --card-head-active: hsl(220, 80%, 80%);
+  --card-head-active: hsl(220, 60%, 70%);
+  --card-head-text: black;
   --card-border: none;
   --card-padding: 0.5em;
   --card-image-size: 120px;
@@ -440,10 +453,11 @@ body.sitelayout footer {
 }
 .card .header {
   grid-area: header;
-  background-color: var(--card-head);
   padding: var(--card-padding);
   min-height: calc(var(--card-icon-size) + 2 * var(--card-padding));
   max-height: 4rem;
+  background-color: var(--card-head);
+  color: var(--card-head-text);
 }
 .card .header h3,
 .card .header h4 {
@@ -581,7 +595,7 @@ svg.button {
   height: 2em;
 }
 svg.button .object {
-  fill: hsl(220, 80%, 30%);
+  fill: var(--btn-primary-back);
   fill-opacity: 1;
 }
 svg.button .connect {
@@ -589,68 +603,70 @@ svg.button .connect {
   fill-opacity: 1;
 }
 
-label,
-input,
-input + span,
-input::placeholder,
-select,
-output,
-button {
-  display: inline-block;
-  font-size: inherit;
-  line-height: inherit;
-  margin: 0;
-  border: 1px solid transparent;
-  padding: 0.1em 0.2em;
-  color: currentcolor;
-}
-
-input,
-input[type=checkbox],
-input[type=radio],
-button,
-label {
-  display: inline-flex;
-  vertical-align: bottom;
-  align-items: center;
-  gap: var(--text-gap);
-  white-space: nowrap;
-}
-
 button,
 .button {
   display: inline-flex;
-  align-items: center;
+  font-size: inherit;
   line-height: inherit;
+  align-items: center;
   min-width: 6.5ch;
+  vertical-align: bottom;
+  white-space: nowrap;
   padding: var(--input-padding-block) var(--input-padding-inline);
   border-radius: var(--border-radius);
-  border-width: var(--input-border-width);
-  border-color: hsl(220, 80%, 30%);
-  background-color: hsl(220, 80%, 30%);
-  color: white;
+  border: var(--input-border-width) solid var(--btn-standard-back);
+  background-color: var(--btn-standard-back);
+  color: var(--btn-standard-color);
   cursor: pointer;
   user-select: none;
+  transition: all 0.1s ease;
 }
 button:visited,
 .button:visited {
   color: white;
 }
-button:disabled, button:disabled:focus,
+button:active, button:hover:active,
+.button:active,
+.button:hover:active {
+  transform: scale(0.96);
+}
+button:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+button:hover,
+.button:hover {
+  background-color: var(--btn-standard-back-hover);
+  border-color: var(--btn-standard-back-hover);
+  transform: translateY(-2px);
+}
+button.primary,
+.button.primary {
+  background-color: var(--btn-primary-back);
+  border-color: var(--btn-primary-back);
+  color: var(--btn-primary-color);
+}
+button.primary:hover,
+.button.primary:hover {
+  background-color: var(--btn-primary-back-hover);
+  border-color: var(--btn-primary-back-hover);
+}
+button:disabled, button:disabled:hover, button:disabled:active, button:disabled:focus,
 .button:disabled,
+.button:disabled:hover,
+.button:disabled:active,
 .button:disabled:focus {
-  border-color: var(--disabled);
-  background-color: var(--disabled);
+  background-color: var(--btn-disabled-back);
+  border-color: var(--btn-disabled-back);
+  color: var(--btn-disabled-color);
+  transform: none;
+  cursor: default;
 }
 button.active,
 .button.active {
   background-color: #acc1e4 !important;
   border-color: #203050 !important;
-}
-button.secondary,
-.button.secondary {
-  background-color: #aaaaaa;
-  border-color: black;
 }
 button > svg,
 .button > svg {
@@ -681,6 +697,51 @@ button.icon,
 button.icon > svg,
 .button.icon > svg {
   margin: 0;
+}
+
+.btn-group {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+}
+.btn-group > * {
+  flex: 1 1 auto;
+  margin: 0;
+  border-radius: 0;
+}
+.btn-group > *:first-child {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.btn-group > *:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+label,
+input,
+input + span,
+input::placeholder,
+select,
+output {
+  display: inline-block;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  border: 1px solid transparent;
+  padding: 0.1em 0.2em;
+  color: currentcolor;
+}
+
+input,
+input[type=checkbox],
+input[type=radio],
+label {
+  display: inline-flex;
+  vertical-align: bottom;
+  align-items: center;
+  gap: var(--text-gap);
+  white-space: nowrap;
 }
 
 input[type=color] {
@@ -781,28 +842,9 @@ input.band.white, input.band.lightness, input.band.saturation {
   background: linear-gradient(to right, black 0%, white 100%);
 }
 
-*:focus {
-  outline: 0;
-  box-shadow: 0 0 0.1rem 0.2rem var(--focus);
-}
-
-.btn-group {
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: flex-start;
-}
-.btn-group > * {
-  flex: 1 1 auto;
-  margin: 0;
-  border-radius: 0;
-}
-.btn-group > *:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
-}
-.btn-group > *:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .form-grid {
@@ -827,6 +869,12 @@ input.band.white, input.band.lightness, input.band.saturation {
   margin: 0.2em;
 }
 
+.form-actions {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.25rem;
+}
+
 .form-inline {
   height: 1.6em;
 }
@@ -841,12 +889,6 @@ input.band.white, input.band.lightness, input.band.saturation {
   border: 0;
   min-width: 0;
   height: 1.4rem;
-}
-
-.form-actions {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 0.25rem;
 }
 
 dialog::backdrop {
@@ -972,7 +1014,8 @@ dialog::before {
 
 .ux-levelbar {
   display: inline-block;
-  border-color: hsl(220, 80%, 30%);
+  border-color: var(--brand-color);
+  background-color: lime;
   border-style: solid;
   border-width: 1px;
   width: 32px;
@@ -983,6 +1026,9 @@ dialog::before {
   position: absolute;
   right: 0.5rem;
   top: 2rem;
+}
+.card.small .ux-value {
+  top: 0.5rem;
 }
 
 .u-bar {

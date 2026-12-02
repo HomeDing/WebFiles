@@ -133,15 +133,15 @@
     <h4>Subtitles &lt;h4&gt;</h4>
     <p>Normal floating text with <a href="#">links</a>.</p>
     <h4>Colors:</h4>
-    <p style="background-color: var(--code-back);">
-      text: <u-color cssvar="color"></u-color>
-      background: <u-color cssvar="back"></u-color>
-      card-back: <u-color cssvar="card-back"></u-color>
-      card-head: <u-color cssvar="card-head"></u-color>
-      card-head-active: <u-color cssvar="card-head-active"></u-color>
-      code: <u-color cssvar="code"></u-color>
-      focus: <u-color cssvar="focus"></u-color>
-    </p>
+    <ul>
+      <li>--color: <u-color cssvar="color"></u-color></li>
+      <li>--back: <u-color cssvar="back"></u-color></li>
+      <li>--card-back: <u-color cssvar="card-back"></u-color></li>
+      <li>--card-head: <u-color cssvar="card-head"></u-color></li>
+      <li>--card-head-active: <u-color cssvar="card-head-active"></u-color></li>
+      <li>--code: <u-color cssvar="code"></u-color></li>
+      <li>--focus: <u-color cssvar="focus"></u-color></li>
+    </ul>
 
     <table id="colorsample" style="color-scheme:light">
       <thead>
@@ -205,10 +205,10 @@
 
     </script>
 
-<div class="info-box">info-box</div>
-<div class="info-box success">Success !</div>
-<div class="info-box warning">Warning !</div>
-<div class="info-box error">Error !</div>
+    <div class="info-box">info-box</div>
+    <div class="info-box success">Success !</div>
+    <div class="info-box warning">Warning !</div>
+    <div class="info-box error">Error !</div>
 
     <!-- <p>Use <code>class="hidden-xs"</code> and <span class="code">class="hidden-xs"</span> to hide text elements.</p> -->
     <h4>Code blocks:</h4>
@@ -239,35 +239,46 @@
     <h2>Buttons:</h2>
 
     <div>
-      <button type="button">Config</button>
-
-      <button class="not-pill">
-        <svg>
+      <button>Config</button>
+      <button class="not-pill"><svg>
           <use href="/icons.svg#config" />
-        </svg><span>Config</span>
-      </button>
-
-      <button type="button" class="icon">
-        <svg>
+        </svg><span>Config</span></button>
+      <button type="button" class="icon"><svg>
           <use href="/icons.svg#config" />
-        </svg>
-      </button>
+        </svg></button>
+
+      <button class="primary">Config</button>
+      <button class="primary"><svg>
+          <use href="/icons.svg#config" />
+        </svg><span>Config</span></button>
+      <button class="primary icon"><svg>
+          <use href="/icons.svg#config" />
+        </svg></button>
+
+      <button disabled>Config</button>
+      <button disabled><svg>
+          <use href="/icons.svg#config" />
+        </svg><span>Config</span></button>
+      <button disabled class="icon"><svg>
+          <use href="/icons.svg#config" />
+        </svg></button>
     </div>
 
     <div style="margin-top: var(--text-gap)">
       <button class="pill">Config</button>
-
-      <button class="pill">
-        <svg>
+      <button class="pill"><svg>
           <use href="/icons.svg#config" />
-        </svg><span>Config</span>
-      </button>
+        </svg><span>Config</span></button>
 
-      <button class="icon">
-        <svg>
+      <button class="primary pill">Config</button>
+      <button class="primary pill"><svg>
           <use href="/icons.svg#config" />
-        </svg>
-      </button>
+        </svg><span>Config</span></button>
+
+      <button class="pill" disabled>Config</button>
+      <button class="pill" disabled><svg>
+          <use href="/icons.svg#config" />
+        </svg><span>Config</span></button>
     </div>
 
     <h2>Cards:</h2>
@@ -317,16 +328,16 @@
               <option>Option Text 2</option>
             </select>
             <div class="form-inline">
-              <label><input type="radio" name="mode" u-value="mode" value="off">Off</label>
-              <label><input type="radio" name="mode" u-value="mode" value="on">On</label>
-              <label><input type="radio" name="mode" u-value="mode" value="timer">Timer</label>
+              <input type="radio" name="mode" u-value="mode" value="off"><label>Off</label>
+              <input type="radio" name="mode" u-value="mode" value="on"><label>On</label>
+              <input type="radio" name="mode" u-value="mode" value="timer"><label>Timer</label>
             </div>
             <label>label:</label>
-            <span><label><input type="checkbox">done.</label></span>
+            <span><input type="checkbox"><label>done.</label></span>
             <div class="btn-group">
-              <label><input type="radio" name="mode2" u-value="mode" value="off">Off</label>
-              <label><input type="radio" name="mode2" u-value="mode" value="on">On</label>
-              <label><input type="radio" name="mode2" u-value="mode" value="timer">Timer</label>
+              <input type="radio" name="mode2" u-value="mode" value="off"><label>Off</label>
+              <input type="radio" name="mode2" u-value="mode" value="on"><label>On</label>
+              <input type="radio" name="mode2" u-value="mode" value="timer"><label>Timer</label>
             </div>
 
             <label>volume:</label>

@@ -34,7 +34,9 @@ $u-card-gap: 16px;
   --card-back: light-dark(white, black);
   --card-color: var(--main-color);
   --card-head: hsl(#{base.$u-hue} 20% 80%);
-  --card-head-active: #{hsl(base.$u-hue, 80%, 80%)};
+  --card-head-active: #{hsl(base.$u-hue, 60%, 70%)};
+  --card-head-text: black;
+
   --card-border: none;
   --card-padding: 0.5em;
   --card-image-size: 120px;
@@ -181,10 +183,11 @@ $u-card-gap: 16px;
 
   .header {
     grid-area: header;
-    background-color: var(--card-head);
     padding: var(--card-padding);
     min-height: calc(var(--card-icon-size) + 2 * var(--card-padding)); // with or without icon
     max-height: 4rem;
+    background-color: var(--card-head);
+    color: var(--card-head-text);
 
     h3,
     h4 {

@@ -727,7 +727,6 @@ Change the primary hue and theme colors:
 ```scss
 $u-hue: 220deg; // Main color hue
 $u-primary: hsl($u-hue 80% 30%);
-$u-secondary: #aaaaaa;
 $u-border-color: #555555;
 ```
 
