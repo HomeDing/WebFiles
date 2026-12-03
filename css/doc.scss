@@ -13,11 +13,10 @@
 // ['tip', 'note', 'important', 'warning', 'caution', 'question' ]
 // --warning-hue in base.scss
 :root {
-  --tip-hue: var(--success-hue);
   --note-hue: 240deg;
   --important-hue: 261deg;
   --caution-hue: var(--error-hue);
-  --question-hue: var(--quote-hue);
+  --question-hue: var(--caution-hue);
 }
 
 blockquote,
@@ -63,7 +62,7 @@ blockquote {
 }
 
 .markdown-alert.markdown-alert-note {
-  border-color: var(--color);
+  border-color: hsl(var(--note-hue) 90% 40%);
 }
 
 .markdown-alert.markdown-alert-important {
@@ -83,8 +82,8 @@ blockquote {
 }  
 
 .markdown-alert.markdown-alert-question {
-  border-color: hsl(var(--caution-hue) 90% 40%);
-  background-color: hsl(var(--caution-hue) 60% 85%);
+  border-color: hsl(var(--question-hue) 90% 40%);
+  background-color: hsl(var(--question-hue) 60% 85%);
   color: black;
 }  
 

@@ -17,7 +17,7 @@ $u-primary-text: white;
 $u-border-color: #555555;
 $u-border-color-active: hsl($u-hue 100% 30%);
 
-$u-padding: 4px;
+$u-padding: 0.5em;
 $u-padding-text: 4px;
 $u-padding-block: calc($u-padding * 2);
 
@@ -59,8 +59,8 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --back: light-dark(hsl(var(--hue) 2% 85%), hsl(var(--hue) 2% 10%));
   --color: light-dark(hsl(var(--hue) 0 10%), hsl(var(--hue) 0 90%));
 
-  --link-color: light-dark(hsl(220, 90%, 40%), hsl(220, 90%, 60%)); ;
-  --link-color-hover: light-dark(hsl(170, 90%, 40%), hsl(170, 90%, 60%));
+  --link-color: light-dark(hsl(220deg 90% 40%), hsl(220deg 90% 60%));
+  --link-color-hover: light-dark(hsl(170deg 90% 40%), hsl(170deg 90% 60%));
 
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
@@ -83,7 +83,7 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --focus: #{hsl($u-hue, 50%, 50%)};
 
   --gap: 1em;
-  --gap-s: calc(var(--gap) / 2);;
+  --gap-s: calc(var(--gap) / 2);
 
   --text-gap: var(--gap-s);
 
@@ -105,8 +105,8 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --border-radius: #{$u-radius};
   --border-radius-l: #{calc($u-radius * 2)};
 
-  --btn-primary-back: hsl(var(--hue), 80%, 40%);
-  --btn-primary-back-hover: color-mix(var(--btn-primary-back) 80%, black);
+  --btn-primary-back: hsl(var(--hue) 80% 40%);
+  --btn-primary-back-hover: color-mix(in srgb, var(--btn-primary-back) 80%, black);
   --btn-primary-color: white;
   --btn-standard-back: #aaaaaa;
   --btn-standard-back-hover: color-mix(in srgb, var(--btn-standard-back) 80%, black);
@@ -197,6 +197,12 @@ h1 {
   border-color: var(--error-line);
   background-color: var(--error-back);
   color: var(--error-color);
+}
+
+.tip {
+}
+
+.question {
 }
 
 .noprint {

@@ -117,7 +117,8 @@ $u-off: red;
 // visualizing the output level 0...max
 .ux-levelbar {
   display: inline-block;
-  border-color: base.$u-primary;
+  border-color: var(--brand-color);
+  background-color: lime;
   border-style: solid;
   border-width: 1px;
   width: 32px;
@@ -130,6 +131,10 @@ $u-off: red;
   position: absolute;
   right: 0.5rem;
   top: 2rem;
+
+  .card.small & {
+    top: 0.5rem;
+  }
 }
 
 // Timer-bar

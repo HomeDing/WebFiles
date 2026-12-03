@@ -13,27 +13,20 @@
 @use 'base';
 
 // The width of the page level elements must be known for the @media queries.
-$u-menu-width: 14em;
 $u-main-width: 42em;
+$u-layout-gap: 0.5em;
 $u-sidebar-width: 14em;
-$u-menu-width: 14em;
-$u-layout-gap: 1em;
 
 // width <= $u-main-width : stacked layout
-// width >= $u-main-width && width <= $u-menu-width+ $u-sidebar-width: side by side main+sidebar, menu as fly-in
-// width >= $u-menu-width+ $u-sidebar-width + $u-main-width + $u-menu-width 
-
-// && width <= $u-menu-width+ $u-sidebar-width: side by side main+sidebar, menu as fly-in
+// width >= $u-main-width && width <= --menu-width+ $u-sidebar-width: side by side main+sidebar, menu as fly-in
+// width >= --menu-width+ $u-sidebar-width + $u-main-width + --menu-width : all visible, fixed menu
 
 
 :root {
   --sidebar-width: #{$u-sidebar-width};
 
-  --layout-gap: #{$u-layout-gap};
-  --layout-padding: 0.5em;
-
-  --header-back: var (--back);
-  --header-color: var (--color);
+  --header-back: var(--back);
+  --header-color: var(--color);
 
   // --main-back: light-dark(white, black);
   --main-back: light-dark(hsl(#{base.$u-hue} 0 90%), hsl(#{base.$u-hue} 0 10%));
@@ -43,7 +36,6 @@ $u-layout-gap: 1em;
   --navbar-back: #{base.$u-primary};
   --navbar-back-hover: #{base.$u-primary-hover};
   --navbar-color: white;
-  --navbar-padding: var(--layout-padding);
 
   --footer-back: var(--back);
   --footer-color: var(--color);
@@ -51,8 +43,8 @@ $u-layout-gap: 1em;
   // menu element
   --menu-back: light-dark(white, black);
   --menu-color: light-dark(black, white);
-  --menu-top: 0;
-  --menu-width: #{$u-menu-width};
+  --menu-top: 6.8em;
+  --menu-width: 14em;
   --menu-padding: var(--layout-padding);
 
   --dropshadow: rgb(0 0 0 / 40%) 4px 4px 12px 0;
@@ -63,7 +55,7 @@ body.sitelayout {
   gap: 0; // don't use gap, use margin
   width: var(--main-width);
   margin: 0 auto;
-  padding: $u-layout-gap 0 0 0;
+  padding: 0;
   grid-template-columns: 1fr;
   grid-template-areas: "header" "navbar" "main" "sidebar" "footer";
 
@@ -161,17 +153,21 @@ body.sitelayout {
     display: flex;
     flex-flow: row nowrap;
     padding: var(--layout-padding);
+    gap: var(--layout-padding);
     background-color: var(--navbar-back);
     color: var(--navbar-color);
-    gap: var(--layout-padding);
 
     >a,
+    >button,
     >img,
     >svg {
       align-self: center;
+      margin:0;
       padding: 0;
       min-width: 1.25em;
       height: 1lh;
+      background-color: var(--navbar-back);
+      border-color: var(--navbar-back);
       color: var(--navbar-color);
 
       &:hover {
@@ -215,8 +211,8 @@ body.sitelayout {
   }
 
   footer {
-    background-color: var(--main-back);
-    color: var(--main-color);
+    background-color: var(--footer-back);
+    color: var(--footer-color);
     padding: var(--layout-padding);
   }
 
@@ -235,7 +231,7 @@ body.sitelayout {
   width: var(--menu-width);
   min-height: 360px;
   z-index: 1;
-  top: 6.2rem;
+  top: var(--menu-top);
   left: 0;
   transition: all var(--transition);
   padding: var(--menu-padding);

@@ -4,8 +4,8 @@
   --brand-color: hsl(var(--hue) 80% 30%);
   --back: light-dark(hsl(var(--hue) 2% 85%), hsl(var(--hue) 2% 10%));
   --color: light-dark(hsl(var(--hue) 0 10%), hsl(var(--hue) 0 90%));
-  --link-color: light-dark(hsl(220, 90%, 40%), hsl(220, 90%, 60%));
-  --link-color-hover: light-dark(hsl(170, 90%, 40%), hsl(170, 90%, 60%));
+  --link-color: light-dark(hsl(220deg 90% 40%), hsl(220deg 90% 60%));
+  --link-color-hover: light-dark(hsl(170deg 90% 40%), hsl(170deg 90% 60%));
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
   --success-line: hsl(var(--success-hue) 90% 40%);
@@ -30,13 +30,13 @@
   --text-spacing: 0.5rem;
   --transition: 0.3s ease;
   --layout-gap: 1em;
-  --layout-padding: 4px;
+  --layout-padding: 0.5em;
   --layout-padding-l: calc(var(--layout-padding) * 4);
   --border-radius-s: 0.25em;
   --border-radius: 0.5em;
   --border-radius-l: 1em;
-  --btn-primary-back: hsl(var(--hue), 80%, 40%);
-  --btn-primary-back-hover: color-mix(var(--btn-primary-back) 80%, black);
+  --btn-primary-back: hsl(var(--hue) 80% 40%);
+  --btn-primary-back-hover: color-mix(in srgb, var(--btn-primary-back) 80%, black);
   --btn-primary-color: white;
   --btn-standard-back: #aaaaaa;
   --btn-standard-back-hover: color-mix(in srgb, var(--btn-standard-back) 80%, black);
@@ -127,22 +127,19 @@ h1 {
 
 :root {
   --sidebar-width: 14em;
-  --layout-gap: 1em;
-  --layout-padding: 0.5em;
-  --header-back: var (--back);
-  --header-color: var (--color);
+  --header-back: var(--back);
+  --header-color: var(--color);
   --main-back: light-dark(hsl(220deg 0 90%), hsl(220deg 0 10%));
   --main-color: var(--color);
   --main-width: 42em;
   --navbar-back: hsl(220, 80%, 30%);
   --navbar-back-hover: hsl(220, 80%, 50%);
   --navbar-color: white;
-  --navbar-padding: var(--layout-padding);
   --footer-back: var(--back);
   --footer-color: var(--color);
   --menu-back: light-dark(white, black);
   --menu-color: light-dark(black, white);
-  --menu-top: 0;
+  --menu-top: 6.8em;
   --menu-width: 14em;
   --menu-padding: var(--layout-padding);
   --dropshadow: rgb(0 0 0 / 40%) 4px 4px 12px 0;
@@ -153,13 +150,13 @@ body.sitelayout {
   gap: 0;
   width: var(--main-width);
   margin: 0 auto;
-  padding: 1em 0 0 0;
+  padding: 0;
   grid-template-columns: 1fr;
   grid-template-areas: "header" "navbar" "main" "sidebar" "footer";
 }
-@media (57em <= width) {
+@media (56.5em <= width) {
   body.sitelayout:has(> .sidebar) {
-    width: 57em;
+    width: 56.5em;
     grid-template-columns: 1fr auto;
     grid-template-areas: "header header" "navbar navbar" "main sidebar" "footer footer";
   }
@@ -232,20 +229,25 @@ body.sitelayout .navbar {
   display: flex;
   flex-flow: row nowrap;
   padding: var(--layout-padding);
+  gap: var(--layout-padding);
   background-color: var(--navbar-back);
   color: var(--navbar-color);
-  gap: var(--layout-padding);
 }
 body.sitelayout .navbar > a,
+body.sitelayout .navbar > button,
 body.sitelayout .navbar > img,
 body.sitelayout .navbar > svg {
   align-self: center;
+  margin: 0;
   padding: 0;
   min-width: 1.25em;
   height: 1lh;
+  background-color: var(--navbar-back);
+  border-color: var(--navbar-back);
   color: var(--navbar-color);
 }
 body.sitelayout .navbar > a:hover,
+body.sitelayout .navbar > button:hover,
 body.sitelayout .navbar > img:hover,
 body.sitelayout .navbar > svg:hover {
   background-color: var(--navbar-back-hover);
@@ -283,8 +285,8 @@ body.sitelayout main {
   container-type: inline-size;
 }
 body.sitelayout footer {
-  background-color: var(--main-back);
-  color: var(--main-color);
+  background-color: var(--footer-back);
+  color: var(--footer-color);
   padding: var(--layout-padding);
 }
 
@@ -297,7 +299,7 @@ body.sitelayout footer {
   width: var(--menu-width);
   min-height: 360px;
   z-index: 1;
-  top: 6.2rem;
+  top: var(--menu-top);
   left: 0;
   transition: all var(--transition);
   padding: var(--menu-padding);
@@ -640,12 +642,12 @@ button.icon > svg,
   border-radius: 0;
 }
 .btn-group > *:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 0.5em;
+  border-bottom-left-radius: 0.5em;
 }
 .btn-group > *:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-top-right-radius: 0.5em;
+  border-bottom-right-radius: 0.5em;
 }
 
 label,
