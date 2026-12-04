@@ -200,9 +200,11 @@ h1 {
 }
 
 .tip {
+  border-color: var(--success-line);
 }
 
 .question {
+  border-color: var(--warning-line);
 }
 
 .noprint {
