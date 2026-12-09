@@ -38,8 +38,8 @@ npm run build
 # Development (watch and rebuild frontend assets)
 npm run dev
 
-# Start server only (requires pre-built dist)
-npm start
+# Start the web server (prestart runs the full build)
+npm run start
 
 # Individual builds
 npm run build:ts          # Compile src/*.ts → micro.js
@@ -58,7 +58,7 @@ npm run pack:embed       # Create .h include file for sketches
 npm run pack:icons       # Generate icons.svg from icon sources
 ```
 
-**Key:** `npm run dev` combines frontend asset watchers in parallel for rapid iteration; `npm start` is for production simulation.
+**Key:** `npm run dev` combines frontend asset watchers in parallel for rapid iteration. Always use `npm run start` to start the web server.
 
 ## Project Structure
 
@@ -110,6 +110,7 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 ### 4. CSS
 
+`docstyle.css` and `iotstyle.css` are generated from Sass modules in `css/`; make style changes in `css/`, not in the generated files.
 CSS architecture, Sass modules, design tokens, implementation conventions, build and test commands, and device
 compatibility guidance are documented in [CSS implementation instructions](../css/instructions.md).
 
@@ -138,7 +139,7 @@ compatibility guidance are documented in [CSS implementation instructions](../cs
 
 1. Add config to `case/{device-type}/config.json` and `env.json`.
 2. Update `server/MockElements.ts` to implement matching element behaviors.
-3. Start portal with simulation: `npm start -- --case case-display`.
+3. Start portal with simulation: `npm run start -- --case case-display`.
 
 ## Critical Files (Don't Break)
 

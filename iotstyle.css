@@ -119,6 +119,14 @@ h1 {
   color: var(--error-color);
 }
 
+.tip {
+  border-color: var(--success-line);
+}
+
+.question {
+  border-color: var(--warning-line);
+}
+
 @media print {
   .noprint {
     display: none !important;

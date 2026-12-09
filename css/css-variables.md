@@ -48,6 +48,40 @@ precedence over inherited root values.
 | `--success-line`, `--warning-line`, `--error-line`    | Corresponding hue, `90%` saturation, `40%` lightness | Borders for the corresponding status classes.                             |
 | `--success-color`, `--warning-color`, `--error-color` | `black`                                              | Text for the corresponding status classes.                                |
 
+
+Semantic colors for NOTE, TIP, IMPORTANT, WARNING and CAUTION Info boxes and Markdown
+alerts are derived from the status hues. The CSS and HTML geneerated for the GitHub
+extension is supported by this style definitions.
+
+The generated HTML for a note alert is:
+
+`markdown-alert` defines the layout while `markdown-alert-note` defines the coloring.
+
+``` html
+<div class="markdown-alert markdown-alert-note">
+  <p class="markdown-alert-title">
+    <svg class="octicon octicon-info mr-2" …>…</svg>Note
+  </p>
+  <p>Useful information.</p>
+</div>
+```
+
+The `--success-*` tokens are used for `.success` and `.valid` classes, `--warning-*` for
+`.warning` and `.invalid`, and `--error-*` for `.error`. The `--note-hue`,
+`--important-hue`, `--caution-hue` and `--question-hue` tokens are used only in^
+
+> [!NOTE]
+> Background information people should see, even when skimming.
+> [!TIP]
+> An optional shortcut or a better way to do something.
+> [!IMPORTANT]
+> Something people must know or do to succeed.
+> [!WARNING]
+> Something that needs attention right now to avoid problems.
+> [!CAUTION]
+> A risky action, like one that deletes data or can't be undone.
+>
+>
 ### Spacing and controls
 
 | Variable                                          | Default                           | Effect                                                                                                          |
@@ -105,21 +139,33 @@ precedence over inherited root values.
 `.col365` container widths and breakpoints are hard-coded, not derived from these
 variables.
 
+## Source code styling
+
+Use inline `code` for short snippets and code blocks for longer sections. The
+`--code-text` and `--code-back` variables style inline code; the `--codeblock-*`
+variables style code blocks. `--code-hue` supplies their shared hue.
+
+| Variable             | Current default                                                               | Effect                                                                            |
+| -------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `--code-hue`         | `48deg`                                                                        | Hue for inline-code backgrounds, dark-mode text, and code-block backgrounds.     |
+| `--code-text`        | `light-dark(hsl(49, 60%, 20%), hsl(var(--code-hue) 60 80%))`                   | Text color for inline code.                                                       |
+| `--code-back`        | `light-dark(hsl(var(--code-hue) 60 90%), hsl(var(--code-hue) 60 10%))`         | Background color for inline code.                                                 |
+| `--codeblock-text`   | `black`                                                                        | Text color for code blocks.                                                       |
+| `--codeblock-back`   | `hsl(var(--code-hue) 40% 90%)`                                                 | Background color for code blocks.                                                |
+| `--codeblock-border` | `1px solid var(--code-text)`                                                   | Border around code blocks, including the print border.                           |
+| `--codeblock-radius` | `var(--text-spacing)`                                                          | Code-block corners and left accent-border width.                                 |
+
 ## Documentation-only variables
 
 These properties and their consumers occur only in [docstyle.css](../docstyle.css).
 
-| Variable          | Default                      | Effect                                                                                      |
-| ----------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| `--code-back`     | `rgb(245 245 230)`           | Code-block and inline-code backgrounds.                                                     |
-| `--code-text`     | `black`                      | Default code-border color and printed code border; code text itself is hard-coded to black. |
-| `--code-border`   | `1px solid var(--code-text)` | Code-block border.                                                                          |
-| `--code-radius`   | `var(--text-spacing)`        | Code-block corners and left accent-border width.                                            |
-| `--tip-hue`       | `var(--success-hue)`         | Tip-alert border hue.                                                                       |
-| `--note-hue`      | `240deg`                     | Note-alert border hue.                                                                      |
-| `--important-hue` | `261deg`                     | Important-alert border hue.                                                                 |
-| `--caution-hue`   | `var(--error-hue)`           | Caution-alert border/background hue.                                                        |
-| `--question-hue`  | `var(--caution-hue)`         | Question-alert border/background hue.                                                       |
+| Variable          | Default              | Effect                                |
+| ----------------- | -------------------- | ------------------------------------- |
+| `--tip-hue`       | `var(--success-hue)` | Tip-alert border hue.                 |
+| `--note-hue`      | `240deg`             | Note-alert border hue.                |
+| `--important-hue` | `261deg`             | Important-alert border hue.           |
+| `--caution-hue`   | `var(--error-hue)`   | Caution-alert border/background hue.  |
+| `--question-hue`  | `var(--caution-hue)` | Question-alert border/background hue. |
 
 ## Appendix: usage and redundancy audit
 

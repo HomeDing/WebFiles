@@ -13,10 +13,13 @@
 // ===== main =====
 
 :root {
-  --code-back: rgb(245 245 230);
-  --code-text: black;
-  --code-border: 1px solid var(--code-text);
-  --code-radius: var(--text-spacing);
+  --code-hue: 48deg;
+  --code-text: light-dark(hsl(49, 60%, 20%), hsl(var(--code-hue) 60 80%));
+  --code-back: light-dark(hsl(var(--code-hue) 60 90%), hsl(var(--code-hue) 60 10%));
+  --codeblock-text: black;
+  --codeblock-back: hsl(var(--code-hue) 40% 90%);
+  --codeblock-border: 1px solid var(--code-text);
+  --codeblock-radius: var(--text-spacing);
 }
 
 // ===== Text containers =====
@@ -25,10 +28,10 @@ pre:has(>code) {
   clear: both;
   padding: 0; // var(--text-spacing);
   font-size: 1rem;
-  border: var(--code-border);
-  border-left: var(--code-radius) solid #4060A0;
-  border-radius: var(--code-radius);
-  background-color: var(--code-back);
+  border: var(--codeblock-border);
+  border-left: var(--codeblock-radius) solid #4060A0;
+  border-radius: var(--codeblock-radius);
+  background-color: var(--codeblock-back);
   background-image: linear-gradient(transparent 50%, rgb(0 0 0 / 6%) 50%);
   background-size: auto 2.4em;
   background-origin: content-box;
@@ -40,7 +43,7 @@ pre:has(>code) {
 
   code {
     display: block;
-    color: black;
+    color: var(--codeblock-text);
 
     // font-family: Consolas,Monaco,"Andale Mono","Ubuntu Mono",monospace;
     font-size: 1rem;
@@ -78,7 +81,7 @@ pre:has(>code) {
     }
 
     @media print {
-      border: 1px solid var(--code-text);
+      border: var(--codeblock-border);
     }
   }
 }
@@ -89,5 +92,5 @@ p>code {
   font-size: 1rem;
   padding: 0 var(--text-spacing);
   background-color: var(--code-back);
-  color: black;
+  color: var(--code-text);
 }

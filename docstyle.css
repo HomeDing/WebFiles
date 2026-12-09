@@ -119,6 +119,14 @@ h1 {
   color: var(--error-color);
 }
 
+.tip {
+  border-color: var(--success-line);
+}
+
+.question {
+  border-color: var(--warning-line);
+}
+
 @media print {
   .noprint {
     display: none !important;
@@ -523,10 +531,13 @@ body.sitelayout footer {
 }
 
 :root {
-  --code-back: rgb(245 245 230);
-  --code-text: black;
-  --code-border: 1px solid var(--code-text);
-  --code-radius: var(--text-spacing);
+  --code-hue: 48deg;
+  --code-text: light-dark(hsl(49, 60%, 20%), hsl(var(--code-hue) 60 80%));
+  --code-back: light-dark(hsl(var(--code-hue) 60 90%), hsl(var(--code-hue) 60 10%));
+  --codeblock-text: black;
+  --codeblock-back: hsl(var(--code-hue) 40% 90%);
+  --codeblock-border: 1px solid var(--code-text);
+  --codeblock-radius: var(--text-spacing);
 }
 
 pre:has(> code) {
@@ -534,10 +545,10 @@ pre:has(> code) {
   clear: both;
   padding: 0;
   font-size: 1rem;
-  border: var(--code-border);
-  border-left: var(--code-radius) solid #4060A0;
-  border-radius: var(--code-radius);
-  background-color: var(--code-back);
+  border: var(--codeblock-border);
+  border-left: var(--codeblock-radius) solid #4060A0;
+  border-radius: var(--codeblock-radius);
+  background-color: var(--codeblock-back);
   background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.06) 50%);
   background-size: auto 2.4em;
   background-origin: content-box;
@@ -548,7 +559,7 @@ pre:has(> code):not(:first-child) {
 }
 pre:has(> code) code {
   display: block;
-  color: black;
+  color: var(--codeblock-text);
   font-size: 1rem;
   line-height: 1.2;
   padding-left: 0.2em;
@@ -581,7 +592,7 @@ pre:has(> code) code .class-name {
 }
 @media print {
   pre:has(> code) code {
-    border: 1px solid var(--code-text);
+    border: var(--codeblock-border);
   }
 }
 
@@ -589,7 +600,7 @@ p > code {
   font-size: 1rem;
   padding: 0 var(--text-spacing);
   background-color: var(--code-back);
-  color: black;
+  color: var(--code-text);
 }
 
 svg.button {
