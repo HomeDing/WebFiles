@@ -9,7 +9,7 @@ component based rules. Any valid HTML should at least look fine without using an
 definitions.
 
 For file responsibilities, control styling conventions, and build commands, see  
-[CSS implementation instructions](./instructions.md).
+[CSS implementation instructions](./.github/instructions/css.instructions.md).
 
 The modules can be combined into a single css file by including the required modules for
 the use-case. This is done in the scss files in the root of the project.

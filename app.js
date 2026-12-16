@@ -39,6 +39,6 @@ s.start({
   case: appOptions.case,
   discovery: appOptions.discovery,
   monitor: appOptions.monitor,
-  port: 3123,
+  port: appOptions.port,
   secure: appOptions.secure
 });

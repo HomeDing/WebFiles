@@ -2,9 +2,18 @@
   "default": true,
   "no-hard-tabs": true,
   "no-trailing-spaces": true,
+  "line-length": {
+    "line_length": 102,
+    "strict": true,
+    "tables": false
+  },
   "blank_lines": true,
   "no-multiple-blanks": {
     "maximum": 2
+  },
+  "blanks-around-headings": {
+    "lines_above": 2,
+    "lines_below": 1
   },
   "ul-indent": {
     "indent": 2
@@ -16,5 +25,9 @@
   "no-inline-html": false,
   "MD046": {
     "style": "fenced"
+  },
+  "table-column-style": {
+    "aligned_delimiter": true,
+    "style": "aligned"
   }
 }

@@ -24,10 +24,15 @@ This is a **hybrid monorepo**:
 | -------------------------- | ---------------------------------------------------------- |
 | Understand widget system   | `src/GenericWidget.ts`, `src/micro.ts`                     |
 | Portal server architecture | `server/HomeDingServer.ts`, `app.js`                       |
+| Style implementation       | `css/css.instructions.md`, `css/*.scss`                    |
 | Data publish/subscribe     | `src/microHub.ts`                                          |
 | Device discovery           | `server/Discover.ts`                                       |
 | SFC (Web Components)       | `sfc/.github/copilot-instructions.md` (separate subsystem) |
 | Build pipeline             | `package.json` (scripts section)                           |
+
+**Don't use:** Exclude any information from the file `_temp.md` (project raw ideas and
+notes) , any back files `*.bak` and files from the `_back` folder (older versions of
+files).
 
 ## Build & Dev Workflow (Explicit Commands)
 
@@ -112,7 +117,7 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 `docstyle.css` and `iotstyle.css` are generated from Sass modules in `css/`; make style changes in `css/`, not in the generated files.
 CSS architecture, Sass modules, design tokens, implementation conventions, build and test commands, and device
-compatibility guidance are documented in [CSS implementation instructions](../css/instructions.md).
+compatibility guidance are documented in [CSS implementation instructions](../css/css.instructions.md).
 
 ### 5. SFC (Single File Components) — Separate System
 

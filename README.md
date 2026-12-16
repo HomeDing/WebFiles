@@ -117,6 +117,25 @@ To start a specific test case you can add parameters like:
 
 to start the `air` test case defined in the `case-air` folder.
 
+The supported command line options are:
+
+| Option | Alias | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `--case` | `-c` | string | none | Run a simulation case from `case/<name>/` or `case-<name>/`. |
+| `--monitor` | `-m` | boolean | `false` | Log the URL and processing time for every request. |
+| `--port` | `-p` | number | `3123` | Set the HTTP or HTTPS listen port. |
+| `--secure` | `-s` | boolean | `false` | Serve with HTTPS using `certs/localhost.key` and `certs/localhost.crt`. |
+| `--discovery` | `-d` | boolean | `false` | Discover local HomeDing devices using mDNS. |
+| `--verbose` | `-v` | boolean | `false` | Enable verbose debug logging and print startup information. |
+
+Examples:
+
+```cmd
+npm start -- --case air --port 3124
+npm start -- --discovery --verbose
+npm start -- --secure
+```
+
 The open the default page using <http://localhost:3123/> for device simulation.
 
 The start the portal implementation use <http://localhost:3123/portal.htm>.

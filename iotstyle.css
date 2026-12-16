@@ -530,6 +530,43 @@ body.sitelayout footer {
   max-height: 7.2rem;
 }
 
+:root {
+  --table-hue: 220deg;
+  --table-border: light-dark(black, white);
+  --table-bg-head: light-dark(hsl(var(--table-hue) 60 70%), hsl(var(--table-hue) 60 30%));
+  --table-color: light-dark(hsl(var(--table-hue) 0 0%), hsl(var(--table-hue) 0 100%));
+  --table-bg-body: light-dark(hsl(var(--table-hue) 20% 95%), hsl(var(--table-hue) 20% 5%));
+  --table-bg-body2: light-dark(hsl(var(--table-hue) 20% 85%), hsl(var(--table-hue) 20% 15%));
+}
+
+table {
+  empty-cells: show;
+  border-collapse: collapse;
+  margin: var(--layout-padding);
+}
+table thead tr {
+  background-color: var(--table-bg-head);
+}
+table thead tr th {
+  color: var(--table-color);
+}
+table tr {
+  border: solid 1px var(--table-border);
+  background-color: var(--table-bg-body);
+}
+table tr:nth-child(even) {
+  background-color: var(--table-bg-body2);
+}
+table td,
+table th {
+  vertical-align: top;
+  padding: 0.2em 0.6em;
+  border-bottom: 1px solid var(--table-border);
+}
+table th {
+  font-weight: bold;
+}
+
 svg.button {
   width: 2em;
   height: 2em;

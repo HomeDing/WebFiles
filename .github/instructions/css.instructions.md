@@ -1,7 +1,12 @@
-# CSS Implementation Instructions
+---
+title: CSS Implementation
+applyTo: "/css/*.scss,/*.css"
+description: Local CSS implementation for the project
+---
 
 This guide describes where CSS belongs in this project, how the Sass stylesheets are assembled, and how to implement and
 check changes to controls such as buttons, labels, and inputs.
+
 
 ## Source files and assemblies
 
@@ -29,6 +34,7 @@ changes on the supported browsers and target screen sizes. Device package limits
 alone. The documented style payload targets are approximately 50 KB for `dist/` and 10 KB for `dist-mini/`; standard
 packages must stay within 1 MB and minimal packages within 128 KB.
 
+
 ## CSS Variables
 
 The base stylesheet defines runtime css variables such as:
@@ -44,25 +50,27 @@ Use these for control spacing and borders instead of repeating unrelated literal
 `css/button-pill.htm` page demonstrates one possible control treatment; its inline styles are not part of either Sass
 assembly. Its lime, yellow-green, and silver backgrounds are visual aids, not production colors.
 
+
 ## Buttons, labels, and icons
 
-- Keep native `<button>` elements for actions. Use a text wrapper such as `<span>` alongside an SVG when a button has
+* Keep native `<button>` elements for actions. Use a text wrapper such as `<span>` alongside an SVG when a button has
   both an icon and text. This gives flex layout a consistent element for the text and makes the `gap` explicit.
-- Use `display: inline-flex` and `align-items: center` to align a control's contents. Use `gap: var(--text-gap)` for
+* Use `display: inline-flex` and `align-items: center` to align a control's contents. Use `gap: var(--text-gap)` for
   spacing between content items.
-- Size a square SVG icon relative to the text line using `width` and `height` of `1lh`, and prevent it from shrinking
+* Size a square SVG icon relative to the text line using `width` and `height` of `1lh`, and prevent it from shrinking
   with `flex: none`.
-- Set control `line-height` deliberately, commonly by inheriting it, when matching the height of buttons, labels, and
+* Set control `line-height` deliberately, commonly by inheriting it, when matching the height of buttons, labels, and
   inputs. Native controls may retain a browser-default `line-height: normal` even when their font size is inherited.
-- `vertical-align` aligns inline controls with neighboring inline content; it does not align the contents inside a
+* `vertical-align` aligns inline controls with neighboring inline content; it does not align the contents inside a
   control. Use `vertical-align: bottom` when their outer bottom edges should line up.
-- For pill buttons, calculate the radius from the full outer height: content line-height plus block padding and borders.
+* For pill buttons, calculate the radius from the full outer height: content line-height plus block padding and borders.
   Keep the formula tied to the padding and border css variables so it stays correct when those values change.
-- CSS `:first-child` and `:last-child` match element children, not text nodes. Wrap button text in an element when icon
+* CSS `:first-child` and `:last-child` match element children, not text nodes. Wrap button text in an element when icon
   spacing or icon-edge adjustments depend on child order. Avoid using `:only-child` to distinguish icon-only buttons
   from buttons that have unwrapped text.
-- Labels have no border by default. If a label must match a bordered button's outer height, account for the button
+* Labels have no border by default. If a label must match a bordered button's outer height, account for the button
   border in the label's block padding and use the same line-height.
+
 
 ## Build and validation
 

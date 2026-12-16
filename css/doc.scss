@@ -6,6 +6,7 @@
 @use "page";
 @use "card";
 @use "code";
+@use "table";
 @use "iot";
 @use "form";
 
@@ -86,37 +87,6 @@ blockquote {
   background-color: hsl(var(--question-hue) 60% 85%);
   color: black;
 }  
-
-// Tables
-
-table {
-  empty-cells: show;
-  border-collapse: collapse;
-  border-left: solid 1px #203050;
-  border-right: solid 1px #203050;
-  margin-top: 0.4em;
-  margin-bottom: 0.4em;
-
-  thead tr {
-    background-color: #203050;
-
-    th {
-      color: white;
-    }
-  }
-
-  td,
-  th {
-    vertical-align: top;
-    padding: 0.2em 0.6em;
-    border-bottom: 1px solid #203050;
-  }
-
-  th {
-    font-weight: bold;
-  }
-}
-
 
 // mark links to external sites
 
