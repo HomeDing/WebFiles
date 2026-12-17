@@ -19,7 +19,6 @@ This component renders a configured button and groups buttons in one panel.
 
     _button;
     _layoutReady = false;
-    _genericConnected = false;
     _timer;
     _start;
     _duration = 0;
@@ -52,10 +51,7 @@ This component renders a configured button and groups buttons in one panel.
         return;
       }
 
-      if (!this._genericConnected) {
-        this._genericConnected = true;
-        super.connectedCallback();
-      }
+      super.connectedCallback();
     }
 
     newData(path, key, value) {
@@ -67,7 +63,7 @@ This component renders a configured button and groups buttons in one panel.
     }
 
     onclick(event) {
-      super.on_click(event);
+      super.onclick(event);
       if (event.target !== this._button) return;
 
       if (this._duration > 800) {

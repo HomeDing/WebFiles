@@ -32,19 +32,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // core set of Widgets
 import { BL0937WidgetClass } from "./BL0937Widget";
-import { ColorWidgetClass } from "./ColorWidget";
 import { InputWidgetClass } from "./InputWidget";
 import { PWMOutWidgetClass } from "./PWMoutWidget";
-import { ValueWidgetClass } from "./ValueWidget";
-import { SelectWidgetClass } from "./SelectWidget";
 import { TimerWidgetClass } from "./TimerWidget";
 
 BL0937WidgetClass;
-ColorWidgetClass;
 InputWidgetClass;
 PWMOutWidgetClass;
-ValueWidgetClass;
-SelectWidgetClass;
 TimerWidgetClass;
 
 // extends to the full set of Widgets

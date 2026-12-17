@@ -1,0 +1,102 @@
+<!--
+File: hdw-color.sfc
+
+Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+This work is licensed under a BSD-3-Clause license. See http://www.mathertel.de/License.aspx
+
+Color control for RGB and WRGB light elements.
+-->
+
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-grid">
+    <label>value:</label><output name="value"></output>
+    <label>color:</label><input type="color" name="color">
+    <label data-white-label hidden>white:</label>
+    <div data-white-control hidden><input type="range" max="255" name="white"><output name="white"></output></div>
+    <label>brightness:</label>
+    <div><input type="range" max="100" name="brightness" u-value="brightness"><output u-text="brightness"></output></div>
+    <label>duration:</label>
+    <div><input type="range" max="12000" step="100" name="duration" u-value="duration"><output u-text="duration"></output></div>
+  </div>
+  <div class="footer form-actions">
+    <button u-action="mode" value="fade">fade</button>
+    <button u-action="mode" value="fix">fix</button>
+    <button u-action="mode" value="pulse">pulse</button>
+    <button u-action="mode" value="wheel">wheel</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWColor extends HDWGeneric {
+    _color = '#000000';
+    _white = 0;
+    _showWhite = false;
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+
+      if (key === 'value') {
+        const normalized = this.normalizeColor(value);
+        if (/^[0-9a-f]{8}$/.test(normalized)) {
+          this._white = parseInt(normalized.substring(0, 2), 16);
+          this._color = '#' + normalized.substring(2);
+        } else if (/^[0-9a-f]{6}$/.test(normalized)) {
+          this._white = 0;
+          this._color = '#' + normalized;
+        }
+
+        const valueOutput = this.querySelector('[name="value"]');
+        if (valueOutput) valueOutput.value = value;
+        const colorInput = this.querySelector('[name="color"]');
+        if (colorInput) colorInput.value = this._color;
+        const whiteInput = this.querySelector('[name="white"]');
+        if (whiteInput) whiteInput.value = String(this._white);
+        const whiteOutput = this.querySelector('output[name="white"]');
+        if (whiteOutput) whiteOutput.value = String(this._white);
+      } else if (key === 'config') {
+        this._showWhite = String(value).toLowerCase() === 'wrgb';
+        this.querySelector('[data-white-label]').hidden = !this._showWhite;
+        this.querySelector('[data-white-control]').hidden = !this._showWhite;
+      }
+    }
+
+    oninput(event) {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
+
+      if (input.name === 'brightness') {
+        this.dispatchAction('brightness', input.value);
+      } else if (input.name === 'white') {
+        this._white = Number(input.value);
+        this.dispatchAction('value', 'x' + this.hexByte(this._white) + this._color.substring(1));
+      } else if (input.name === 'color') {
+        this._color = input.value;
+        const white = this._showWhite ? this.hexByte(this._white) : '';
+        this.dispatchAction('value', 'x' + white + this._color.substring(1));
+      } else if (input.name === 'duration') {
+        this.dispatchAction('duration', input.value + 'ms');
+      }
+    }
+
+    normalizeColor(value) {
+      const colorNames = {
+        black: '000000',
+        red: 'ff0000',
+        green: '00ff00',
+        blue: '0000ff',
+        white: 'ffffff'
+      };
+
+      let color = String(value || '').toLowerCase();
+      color = colorNames[color] || color;
+      if (color.startsWith('x') || color.startsWith('#')) color = color.substring(1);
+      if (color.length === 6) color = '00' + color;
+      return color;
+    }
+
+    hexByte(value) {
+      return Number(value).toString(16).padStart(2, '0');
+    }
+  }
+</script>

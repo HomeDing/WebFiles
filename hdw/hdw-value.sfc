@@ -1,0 +1,32 @@
+<!--
+  File: hdw-value.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for value elements: adjust and display a numeric value.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-grid">
+    <label>value:</label>
+    <span><input type="range" u-value="value"><output u-text="value"></output></span>
+  </div>
+</template>
+
+<script>
+  export default class HDWValue extends HDWGeneric {
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._input = this.querySelector('input');
+      if (!this._input) throw new Error('hdw-value requires an input');
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'min' || key === 'max' || key === 'step') {
+        this._input[key] = value;
+        if (this.data.value !== undefined) this._input.value = this.data.value;
+      }
+    }
+  }
+</script>

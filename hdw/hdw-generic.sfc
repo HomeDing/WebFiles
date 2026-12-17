@@ -14,6 +14,9 @@ board.
 
 <template light>
   <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <div class="form-grid"><label>Value:</label><output u-text="value"></output></div>
+  </div>
 </template>
 
 
@@ -29,6 +32,9 @@ board.
     actions = [];
     bindings = [];
     subId;
+    _bindingsReady = false;
+    _dispatching = false;
+    _needsRefresh = false;
 
     static idc = 1024; // counter for generated unique ids for elements without id attribute.
 
@@ -45,6 +51,7 @@ board.
     }
 
     connectedCallback() {
+      if (this.closest('#u-templates')) return;
       console.debug('hdw-generic', 'connected()');
       super.connectedCallback();
 
@@ -61,15 +68,60 @@ board.
         lObj.htmlFor = this.uid(iObj);
       });
 
-      this.bindings = this._findPlaceholders(this);
-      console.log("placeholders.connected", this.tagName, this.bindings);
-
-      // initial dataset for the widget
-      this.data = { id: this._microid, type: this._microid ? this._microid.split('/')[1] : '' };
-      this.subId = hub.subscribe(this._microid + '?*', this.newData.bind(this));
-      this._setPlaceholders(this.data); // set id and type placeholders immediately
-      hub.replay(this.subId); // add any other data for this widget that is already available in the hub
+      if (!this._bindingsReady) {
+        this.bindings = this._findPlaceholders(this);
+        this._bindingsReady = true;
+      }
+      this._subscribeData();
     } // connectedCallback
+
+    _subscribeData() {
+      const previous = this.data || {};
+      const cleared = {};
+      Object.keys(previous).forEach(key => {
+        if (key !== 'id' && key !== 'type') {
+          this.newData(previous.id, key, '');
+          cleared[key] = '';
+        }
+      });
+      this.data = { ...cleared, id: this._microid || '', type: this._microid ? this._microid.split('/')[1] : '' };
+      this._setPlaceholders(this.data);
+      if (!this._microid) return;
+
+      if (window.datahub) {
+        this._dataHub = window.datahub;
+        const path = this._microid.replace(/^\/+/, '').replaceAll('/', '.').toLowerCase();
+        this.subId = this._dataHub.subscribe(path + '.*', (changedPath, value) => {
+          const key = changedPath.slice(path.length + 1);
+          if (changedPath.startsWith(path + '.') && !key.includes('.') && (value == null || typeof value !== 'object')) {
+            const current = this._dataHub.get(path);
+            const exists = current && Object.prototype.hasOwnProperty.call(current, key);
+            this.newData(this._microid, key, !exists || value == null ? '' : String(value));
+          }
+        });
+        const current = this._dataHub.get(path);
+        if (current && typeof current === 'object') {
+          Object.entries(current).forEach(([key, value]) => {
+            if (value != null && typeof value !== 'object') this.newData(this._microid, key, String(value));
+          });
+        }
+      } else {
+        this._dataHub = null;
+        this.subId = hub.subscribe(this._microid + '?*', this.newData.bind(this));
+        hub.replay(this.subId);
+      }
+    }
+
+    _unsubscribeData() {
+      if (this.subId !== undefined) {
+        (this._dataHub || hub).unsubscribe(this.subId);
+        this.subId = undefined;
+      }
+    }
+
+    disconnectedCallback() {
+      this._unsubscribeData();
+    }
 
 
     /**
@@ -188,61 +240,72 @@ board.
 
       if (oldValue !== newValue) {
         if (name === "microid") {
+          const subscribed = this.subId !== undefined;
+          if (subscribed) this._unsubscribeData();
           this._microid = newValue;
+          if (this.isConnected && this._bindingsReady && !this.closest('#u-templates')) {
+            this._subscribeData();
+          }
         }
       }
 
     } // attributeChangedCallback()
 
     dispatchNext() {
-      if (this.actions) {
-        const a = this.actions.shift();
-        if (a) {
-          // assume format "/type/id?action=value", value needs to be encoded correctly
-          // encode all special chars after = character.
-          const aa = a.split('=');
-          const aUrl = aa[0] + '=' + encodeURIComponent(aa[1]);
-          fetch(aUrl).then(() => {
-            if (this.actions.length > 0) {
-              debounce(this.dispatchNext.bind(this))();
-            } else {
-              // @ts-ignore
-              try { window.updateState(); } catch { }
-            } // if
-          });
+      if (this._dispatching || !this.actions.length) return;
+      const url = this.actions.shift();
+      this._dispatching = true;
+      fetch(url).then(response => {
+        if (!response.ok) throw new Error(`Action ${url} failed: ${response.status}`);
+        this._needsRefresh = true;
+      }).catch(error => {
+        console.error(error);
+        const toast = document.querySelector('u-toast');
+        if (toast) {
+          toast.error(error.message);
+        } else {
+          throw error;
         }
-      }
+      }).finally(() => {
+        this._dispatching = false;
+        if (this.actions.length) {
+          this._scheduleDispatch();
+        } else if (this._needsRefresh) {
+          this._needsRefresh = false;
+          if (typeof window.updateState === 'function') window.updateState();
+        }
+      });
     } // dispatchNext()
 
 
     // send an action to the board and dispatch to the element
     dispatchAction(prop, val) {
-      let action = undefined;
+      if (!prop || val == null || val === '') return;
+      const value = encodeURIComponent(String(val));
+      const templates = prop.includes('/')
+        ? prop.split(',')
+        : [`${this._microid}?${prop}${prop.includes('=') ? '' : '=${v}'}`];
 
-      if (prop && val) {
-        if (prop.includes('/')) {
-          // list of actions with optional value placeholder
-          prop = prop.replace('${v}', encodeURI(val));
-          prop.split(',').forEach((a) => {
-            if (!a.startsWith('/')) { a = '/' + a; }
-            action = '/api/state' + a;
-          });
-        } else {
-          // simple set one property to this element
-          action = `/api/state${this._microid}?${prop}=${encodeURI(val)}`;
+      const actions = templates.map(template => {
+        template = template.trim();
+        if (!template.startsWith('/')) template = '/' + template;
+        const separator = template.indexOf('=');
+        if (separator < 0) throw new Error(`Invalid action: ${template}`);
+        const rawValue = template.substring(separator + 1);
+        const encoded = rawValue.split('${v}').map(encodeURIComponent).join(value);
+        return '/api/state' + template.substring(0, separator + 1) + encoded;
+      });
+      actions.forEach(action => {
+        if (!this.actions.length || action !== this.actions[this.actions.length - 1]) {
+          this.actions.push(action);
         }
-        if (action) {
-          if ((this.actions.length == 0) || (action !== this.actions[this.actions.length - 1])) {
-            this.actions.push(action);
-          };
-        }
-        debounce(this.dispatchNext.bind(this))();
-      }
+      });
+      if (!this._scheduleDispatch) this._scheduleDispatch = debounce(this.dispatchNext.bind(this));
+      this._scheduleDispatch();
     } // dispatchAction()
 
     showSys() {
-      const p = getHashParams({ sys: false }).sys;
-      return (toBool(p));
+      return toBool(new URLSearchParams(location.hash.slice(1)).get('sys'));
     }
 
 
@@ -255,37 +318,31 @@ board.
 
     // send an action to the board
     // + change config mode
-    on_click(event) {
-      const chain = [];
-      // let n: HTMLElement | null = event.target
-      // while (n) {
-      //   chain.push(n);
-      //   if (n === this) { break; }
-      //   n = n.parentElement;
-      // }
-
-      // chain.every(p => {
-      //   let ret = false;
-      //   if (p.getAttribute('u-action')) {
-      //     this.dispatchAction(p.getAttribute('u-action'), p.getAttribute('value') || '1');
-
-      //   } else if (p.classList.contains('setconfig')) {
-      //     const dlg = document.querySelector('#configElement') as HTMLDialogElement;
-      //     const ti = this.microid.split('/');
-      //     // @ts-ignore
-      //     dlg.showModal({ ...this.data, type: ti[1], id: ti[2] });
-
-      //   } else if (p.classList.contains('setactive')) {
-      //     this.dispatchAction(toBool(this.data.active) ? 'stop' : 'start', '1');
-
-      //   } else if (p.classList.contains('fullscreen')) {
-      //     this.requestFullscreen();
-
-      //   } else {
-      //     ret = true;
-      //   }
-      //   return (ret);
-      // });
+    onclick(event) {
+      let node = event.target instanceof Element ? event.target : null;
+      while (node && this.contains(node)) {
+        if (node.hasAttribute('u-action')) {
+          this.dispatchAction(node.getAttribute('u-action'), node.getAttribute('value') || '1');
+          return;
+        }
+        if (node.classList.contains('setconfig')) {
+          const dialog = document.querySelector('#configElement');
+          if (!(dialog instanceof HTMLDialogElement)) throw new Error('Missing #configElement dialog');
+          const [, type, id] = this._microid.split('/');
+          dialog.showModal({ ...this.data, type, id });
+          return;
+        }
+        if (node.classList.contains('setactive')) {
+          this.dispatchAction(toBool(this.data.active) ? 'stop' : 'start', '1');
+          return;
+        }
+        if (node.classList.contains('fullscreen')) {
+          this.requestFullscreen();
+          return;
+        }
+        if (node === this) break;
+        node = node.parentElement;
+      }
     }
 
   } // HDWGeneric class

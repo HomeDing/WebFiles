@@ -43,7 +43,8 @@
 </dialog>
 
 <script type="module">
-  import { createHTMLElement, hub, micro, fetchJSON, fetchText, getHashParams, toBool } from '/micro.js';
+  import { createHTMLElement, changeConfig } from '/micro.js';
+  const uElements = window.uElements;
 
   function lowerKeys(d) {
     const out = {};

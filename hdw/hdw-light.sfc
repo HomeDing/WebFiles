@@ -1,0 +1,24 @@
+<!--
+File: hdw-light.sfc
+
+Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+This work is licensed under a BSD-3-Clause license. See http://www.mathertel.de/License.aspx
+
+Status card for light output elements.
+-->
+
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <span u-color="value" class="border" style="width:4rem;height:4rem;float:right;border-radius:50%;"></span>
+    <div class="form-grid">
+      <label>value:</label><output u-text="value"></output>
+      <label>brightness:</label><output u-text="brightness"></output>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default class HDWLight extends HDWGeneric {
+  }
+</script>

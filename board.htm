@@ -55,6 +55,7 @@
 </head>
 
 <body class="sitelayout" style="width:100%;--layout-gap: 0;--main-back:transparent">
+  <u-datahub></u-datahub>
   <u-toast></u-toast>
   <header>
     <h1>Board</h1>
@@ -94,12 +95,7 @@
       <div class="modalFrame" class="modal-object"></div>
     </div>
 
-    <div class="card" u-control="generic" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <div class="form-grid"><label>Value:</label><output u-text="value"></output></div>
-      </div>
-    </div>
+    <hdw-generic class="card" u-control="generic" microID="${id}"></hdw-generic>
 
     <hdw-digitalvalue class="card" u-control="digitalvalue" microID="${id}"></hdw-digitalvalue>
     <hdw-switch class="card" u-control="switch" id="${id}" microID="${id}"></hdw-switch>
@@ -124,26 +120,9 @@
     </div>
 
 
-    <div class="card" u-control="value" id="${id}" u-is="value" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>value:</label>
-        <span>
-          <input type="range" u-value="value"><output u-text="value"></output>
-        </span>
-        <!-- <span u-is="input">
-          <span class="down">&lt;</span>
-          <span class="up">&gt;</span>
-        </span> -->
-      </div>
-    </div>
+    <hdw-value class="card" u-control="value" id="${id}" microID="${id}"></hdw-value>
 
-    <div class="card" u-control="select" id="${id}" u-is="select" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <select></select>
-      </div>
-    </div>
+    <hdw-select class="card" u-control="select" id="${id}" microID="${id}"></hdw-select>
 
     <div class="card" u-control="rfcodes" microID="${id}" u-is="generic">
       <u-include ref="#cardHeader"></u-include>
@@ -153,25 +132,7 @@
       </div>
     </div>
 
-    <div class="card" u-control="color" id="${id}" u-is="color" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>value:</label><output name="value"></output>
-        <label>color:</label><input type="color" name="color">
-        <label style="display:none">white:</label>
-        <div style="display:none"><input type="range" max="255" name="white"><output name="white"></output></div>
-        <label>brightness:</label>
-        <div><input type="range" max="100" name="brightness"><output name="brightness"></output></div>
-        <label>duration:</label>
-        <div><input type="range" max="12000" step="100" name="duration"><output name="duration"></output></div>
-      </div>
-      <div class="footer form-actions">
-        <button u-action="mode" value="fade">fade</button>
-        <button u-action="mode" value="fix">fix</button>
-        <button u-action="mode" value="pulse">pulse</button>
-        <button u-action="mode" value="wheel">wheel</button>
-      </div>
-    </div>
+    <hdw-color class="card" u-control="color" id="${id}" microID="${id}"></hdw-color>
 
     <div class="card" u-control="stripe" id="${id}" u-is="generic" microID="${id}">
       <u-include ref="#cardHeader"></u-include>
@@ -187,15 +148,7 @@
       </div>
     </div>
 
-    <div class="card" u-control="light" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <span u-color="value" class="border" style="width:4rem;height:4rem;float:right;border-radius:50%;"></span>
-        <div class="form-grid"><label>value:</label><output u-text="value"></output>
-          <label>brightness:</label><output u-text="brightness"></output>
-        </div>
-      </div>
-    </div>
+    <hdw-light class="card" u-control="light" id="${id}" microID="${id}"></hdw-light>
 
     <div class="card" u-control="tm1637" id="${id}" u-is="generic" microID="${id}">
       <u-include ref="#cardHeader"></u-include>
@@ -293,6 +246,7 @@
       config: {},
       state: {}
     };
+    window.uElements = uElements;
 
     // (function() { // allows variable names to be packed by minifier
     const REFRESH_INTERVAL = 4000;
@@ -301,6 +255,48 @@
     var sysObj = document.getElementById('sysButton');
     var params = { sys: false };
     var timer;
+
+    // Legacy controls still import this hub. Keep its cache synchronized from
+    // the data hub until those controls have been migrated.
+    function connectLegacyHub(datahub) {
+      datahub.subscribe('**', (path, value) => {
+        const parts = path.split('.');
+        if (value !== null && typeof value === 'object') {
+          hub.publishValue('/' + parts.join('/'), '', '');
+        } else if (parts.length > 1) {
+          const key = parts.pop();
+          const legacyPath = '/' + parts.join('/').replace(/\/(\d+)(?=\/|$)/g, '[$1]');
+          hub.publishValue(legacyPath, key, value == null ? '' : String(value));
+        }
+      });
+    }
+
+    function publishData(datahub, object) {
+      jsonParse(object, (path, key, value) => {
+        if (!key) {
+          if (path.split('/').length === 3) createCard(path);
+          return;
+        }
+        datahub.publish(path.replace(/^\/+/, '').replaceAll('/', '.'), { [key]: value });
+      });
+    }
+
+    function createCard(path) {
+      if (!path) return;
+      path = path.toLowerCase();
+      if (document.querySelector("[microID='" + path + "']")) return;
+      let t = path.split('/')[1];
+      const p = { icon: t, id: path, type: t };
+      const def = uElements.defs[t];
+      if (toBool(params.sys) || (def && toBool(def.sys) == false)) {
+        if (def && def.icon) p.icon = def.icon;
+        let e = micro.insertTemplate(panelObj, t, p);
+        if (!e) {
+          t = def?.ui || 'generic';
+          micro.insertTemplate(panelObj, t, p);
+        }
+      }
+    }
 
     async function loadPlugins() {
       var ret;
@@ -335,7 +331,7 @@
     function updateStateNow() {
       window.clearTimeout(timer);
       fetchJSON('/api/state')
-        .then(json => hub.publishObj(json))
+        .then(json => publishData(window.datahub, json))
         .finally(() => timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL));
     } // updateStateNow()
 
@@ -348,6 +344,10 @@
     };
 
     function loaded() {
+      const datahub = window.datahub;
+      if (!datahub) throw new Error('board requires u-datahub');
+      connectLegacyHub(datahub);
+
       // load templates from other file.
       var p2 = fetchJSON('/elements.json').then(json => uElements.defs = json);
       var p3 = fetchJSON('/env.json').then(json => uElements.env = json);
@@ -358,45 +358,21 @@
       var p0 = micro.loadFile('/board-templates.htm');
 
       // create new card
-      hub.subscribe('/*/*', function(path, key, value) {
-        if (path) {
-          path = path.toLowerCase();
-          var hElem = document.querySelector("[microID='" + path + "']");
-          if (!hElem) {
-            var t = path.split('/')[1];
-            var p = {
-              icon: t,
-              id: path,
-              type: t
-            };
+      datahub.subscribe('*.*', function(path, value) {
+        if (path.split('.').length === 2 && value && typeof value === 'object') {
+          createCard('/' + path.replace('.', '/'));
+        }
+      });
 
-            var def = uElements.defs[t];
-            if (toBool(params.sys) || (def && toBool(def.sys) == false)) {
-              if ((def) && (def.icon)) {
-                p.icon = def.icon;
-              }
-              // console.log('custom:', 'hdw-' + t, customElements.get('hdw-' + t));
-              // console.log('custom:', 'hdw-' + def?.ui, customElements.get('hdw-' + def?.ui));
-
-              var e = micro.insertTemplate(panelObj, t, p);
-              if (!e) {
-                t = def?.ui || 'generic';
-                e = micro.insertTemplate(panelObj, t, p);
-              }
-            } // if
-          } // if
-        } // if
-      }); // create new card
-
-      hub.subscribe('/device/*?name', function(path, key, value) {
+      datahub.subscribe('device.*.name', function(path, value) {
         document.title = value;
         document.querySelector("meta[name=application-name]").content = value;
       });
 
-      Promise.allSettled([p0, p2, p3, p4]).then(function() {
+      Promise.all([p0, p2, p3, p4, pState]).then(function() {
         if (uElements.env) {
           hub.write('env', JSON.stringify(uElements.env));
-          hub.publishObj(uElements.env);
+          publishData(datahub, uElements.env);
         }
 
         const c = uElements.config;
@@ -406,16 +382,19 @@
             if (!c[t][i].title) c[t][i].title = t + '/' + i;
           }
           hub.write('config', JSON.stringify(c));
-          hub.publishObj(c);
+          publishData(datahub, c);
         }
 
-        hub.publishObj(uElements.state);
+        publishData(datahub, uElements.state);
         timer = window.setTimeout(updateStateNow, REFRESH_INTERVAL);
 
         // defer metadata and dialogs
         fetchJSON('/api/elements')
           .then(json => uElements.impl = json);
         loadPlugins();
+      }).catch(error => {
+        console.error('Unable to load board data', error);
+        document.querySelector('u-toast').error('Unable to load board data: ' + error.message);
       });
     } // loaded()
 

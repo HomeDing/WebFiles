@@ -23,6 +23,7 @@ This component groups configured scenes into one card.
     scenes = new Map();
     _buttonContainer;
     _hub;
+    _dataHub;
     _subId;
 
     connectedCallback() {
@@ -33,6 +34,17 @@ This component groups configured scenes into one card.
         HDWScenes._sceneCard = this;
       } else if (HDWScenes._sceneCard !== this) {
         this.style.display = 'none';
+      }
+
+      if (HDWScenes._sceneCard === this && this._subId === undefined) {
+        this._buttonContainer = this.querySelector('.block.form-actions');
+        if (!this._buttonContainer) {
+          throw new Error('hdw-scenes requires a .block.form-actions element.');
+        }
+        for (const scene of this.scenes.values()) {
+          if (scene.button) this._buttonContainer.appendChild(scene.button);
+        }
+        this.subscribeScenes();
       }
     }
 
@@ -46,17 +58,44 @@ This component groups configured scenes into one card.
         throw new Error('hdw-scenes requires a .block.form-actions element.');
       }
 
-      this._hub = window.hub;
-      if (!this._hub) {
-        throw new Error('hdw-scenes requires window.hub.');
-      }
+      this.subscribeScenes();
+    }
 
-      this._subId = this._hub.subscribe('/scene/*?*', this.newData.bind(this));
-      this._hub.replay(this._subId);
+    subscribeScenes() {
+      if (this._subId !== undefined) return;
+      if (window.datahub) {
+        this._dataHub = window.datahub;
+        this._subId = this._dataHub.subscribe('scene.**', (path, value) => {
+          const parts = path.split('.');
+          if (parts.length === 3 && parts[0] === 'scene') {
+            this.updateScene(parts.slice(0, 2).join('/'), parts[2], value);
+          }
+        });
+        this._dataHub.replay('scene');
+      } else if (window.hub) {
+        this._hub = window.hub;
+        this._subId = this._hub.subscribe('/scene/*?*', this.newData.bind(this));
+        this._hub.replay(this._subId);
+      } else {
+        throw new Error('hdw-scenes requires window.datahub or window.hub.');
+      }
+    }
+
+    disconnectedCallback() {
+      if (this._dataHub && this._subId !== undefined) {
+        this._dataHub.unsubscribe(this._subId);
+      } else if (this._hub && this._subId !== undefined) {
+        this._hub.unsubscribe(this._subId);
+      }
+      this._subId = undefined;
     }
 
     newData(path, key, value) {
       const id = path.replace(/^\/+/, '');
+      this.updateScene(id, key, value);
+    }
+
+    updateScene(id, key, value) {
       const idKey = id.toLowerCase();
       let scene = this.scenes.get(idKey);
 

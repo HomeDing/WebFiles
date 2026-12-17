@@ -1,0 +1,91 @@
+<!--
+File: hdw-select.sfc
+
+Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+This work is licensed under a BSD-3-Clause license. See http://www.mathertel.de/License.aspx
+
+Select control populated from configured DataHub options.
+-->
+
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <select aria-label="Select option"></select>
+  </div>
+</template>
+
+<script>
+  export default class HDWSelect extends HDWGeneric {
+    _select;
+    _optionsSub;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._select = this.querySelector('select');
+      if (!this._select) throw new Error('hdw-select requires a select element.');
+
+      super.connectedCallback();
+      this.subscribeOptions();
+    }
+
+    disconnectedCallback() {
+      if (this._optionsSub !== undefined && this._dataHub) {
+        this._dataHub.unsubscribe(this._optionsSub);
+        this._optionsSub = undefined;
+      }
+      super.disconnectedCallback();
+    }
+
+    attributeChangedCallback(name, oldValue, newValue) {
+      super.attributeChangedCallback(name, oldValue, newValue);
+      if (name === 'microid' && oldValue !== newValue && this.isConnected) {
+        this.subscribeOptions();
+      }
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'key' && this._select) this._select.value = value || '';
+    }
+
+    subscribeOptions() {
+      const datahub = window.datahub;
+      if (!datahub) throw new Error('hdw-select requires window.datahub.');
+      if (this._optionsSub !== undefined) datahub.unsubscribe(this._optionsSub);
+
+      const path = this._microid.replace(/^\/+/, '').replaceAll('/', '.').toLowerCase();
+      const optionsPath = path + '.options';
+      this._optionsSub = datahub.subscribe(optionsPath + '.**', (changedPath) => {
+        if (changedPath.startsWith(optionsPath + '.')) {
+          this.renderOptions(datahub.get(optionsPath));
+        }
+      });
+      this.renderOptions(datahub.get(optionsPath));
+    }
+
+    renderOptions(options) {
+      if (!this._select) return;
+
+      const selectedValue = this.data?.key ?? this._select.value;
+      this._select.replaceChildren();
+      const entries = Array.isArray(options)
+        ? options
+        : options && typeof options === 'object'
+          ? Object.keys(options).sort((left, right) => Number(left) - Number(right)).map(key => options[key])
+          : [];
+      entries.forEach(item => {
+        const option = document.createElement('option');
+        const key = item?.key == null ? '' : String(item.key);
+        option.value = item?.value == null ? key : String(item.value);
+        option.textContent = key || option.value;
+        this._select.add(option);
+      });
+      this._select.value = selectedValue == null ? '' : String(selectedValue);
+    }
+
+    onchange(event) {
+      if (event.target !== this._select) return;
+      this.dispatchAction('index', String(this._select.selectedIndex));
+    }
+  }
+</script>

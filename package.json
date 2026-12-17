@@ -22,6 +22,7 @@
     "yargs": "^18.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/debug": "^4.1.12",
     "@types/express": "^5.0.0",
     "@types/multer": "^2.0.0",
@@ -49,6 +50,8 @@
     "build": "npm run build:ts && npm run build:ts-mini && npm run build:css && npm run build:server",
     "full-test": "npm audit && npm run typecheck:ts && npm run test:css",
     "test": "npm run typecheck:ts && npm run test:css",
+    "test:board": "playwright test --config playwright.board.config.js",
+    "test:board:bulb": "playwright test --config playwright.board-bulb.config.js",
     "pack": "npm run pack:icons && npm run pack:dist && npm run pack:minimal && npm run pack:embed",
     "publish": "npm run publish:docu && npm run publish:webfiles",
     "clean": "rm-folder dist dist-mini",
@@ -75,8 +78,7 @@
     "start": "node app.js",
     "dev": "run-p -n build:css-watch build:ts-watch build:ts-mini-watch",
     "sfc:dev": "node sfc/bin/pack-sfc -p=0 @board-sfc-list.txt -o board-bundle.sfc",
-    "sfc:board": "node sfc/bin/pack-sfc @board-sfc-list.txt -o board-bundle.sfc",
-    "sfc:hdw": "node sfc/bin/pack-sfc.js hdw/hdw-generic.sfc hdw/hdw-air.sfc hdw/hdw-digitalvalue.sfc hdw/hdw-reference.sfc hdw/hdw-schedule.sfc hdw/hdw-switch.sfc hdw/hdw-scenes.sfc hdw/hdw-button.sfc hdw/hdw-log.sfc -o hdwbundle.sfc"
+    "sfc:board": "node sfc/bin/pack-sfc @board-sfc-list.txt -o board-bundle.sfc"
   },
   "files": [
     "dist",
