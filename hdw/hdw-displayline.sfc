@@ -1,0 +1,38 @@
+<!--
+  File: hdw-displayline.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  HomeDing display item that renders an SVG line.
+-->
+
+<template light></template>
+
+<script>
+  export default class HDWDisplayLine extends HDWDisplayItem {
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._findSurface();
+      const svg = this._surface?.querySelector('svg');
+      if (svg) {
+        this._elem = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        this._elem.setAttribute('stroke-width', '1');
+        svg.appendChild(this._elem);
+      }
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      if (!this._elem) {
+        super.newData(path, key, value);
+        return;
+      }
+      if (key === 'x') this._elem.setAttribute('x1', value);
+      else if (key === 'y') this._elem.setAttribute('y1', value);
+      else if (key === 'x1') this._elem.setAttribute('x2', value);
+      else if (key === 'y1') this._elem.setAttribute('y2', value);
+      else if (key === 'color') this._elem.style.stroke = value.replace(/^x/, '#');
+      else if (key === 'stroke') this._elem.setAttribute('stroke-width', value);
+      else super.newData(path, key, value);
+    }
+  }
+</script>

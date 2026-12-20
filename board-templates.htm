@@ -33,28 +33,8 @@
 
 <!-- Display -->
 
-<div class="card" u-control="display" u-is="display" microID="${id}">
-  <div class="main" style="display: flex;align-items: center;">
-    <svg class="setconfig">
-      <use href="./icons.svg#config" />
-    </svg>
-    <svg class="icon" u-action="addpage" value="-1" style="margin:0;width:2rem">
-      <use href="./icons.svg#minus"></use>
-    </svg>
-    <div class="display"><svg style="width:100%;height:100%"></svg></div>
-    <svg class="icon" u-action="addpage" value="1" style="margin:0;width:2rem">
-      <use href="./icons.svg#plus"></use>
-    </svg>
-  </div>
-</div>
-
 <div class="card" u-control="displaylcd" u-is="generic" microID="${id}">
   <div class="main">
     <div class="display" grid="10" style="height: 2em;width: 20ch;font-family: monospace"></div>
   </div>
 </div>
-
-<div class="card hidden" u-control="displaytext" u-is="displaytext" microID="${id}"></div>
-<div class="card hidden" u-control="displaydot" u-is="displaydot" microID="${id}"></div>
-<div class="card hidden" u-control="displayline" u-is="displayline" microID="${id}"></div>
-<div class="card hidden" u-control="displaybutton" u-is="displaybutton" microID="${id}"></div>

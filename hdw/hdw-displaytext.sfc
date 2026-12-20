@@ -1,0 +1,46 @@
+<!--
+  File: hdw-displaytext.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  HomeDing display item that renders text.
+-->
+
+<template light></template>
+
+<script>
+  export default class HDWDisplayText extends HDWDisplayItem {
+    _prefix = '';
+    _postfix = '';
+    _value = '';
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._findSurface();
+      if (this._surface) {
+        this._elem = document.createElement('span');
+        this._elem.className = 'text';
+        this._surface.appendChild(this._elem);
+      }
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (!this._elem) return;
+      if (key === 'value') {
+        this._value = value;
+      } else if (key === 'prefix') {
+        this._prefix = value;
+      } else if (key === 'postfix') {
+        this._postfix = value;
+      } else if (key === 'fontsize') {
+        this._elem.style.fontSize = `${value}px`;
+        this._elem.style.lineHeight = `${value}px`;
+        this._elem.style.height = `${value}px`;
+      }
+      if (key === 'value' || key === 'prefix' || key === 'postfix') {
+        this._elem.textContent = `${this._prefix}${this._value}${this._postfix}`.replace(/ /g, '\u00a0');
+      }
+    }
+  }
+</script>

@@ -100,14 +100,22 @@
   },
 
   "displayoutput": {
+    "sfc": "hdw-displayitem",
     "sys": "false",
     "properties": ["x", "y", "page"],
     "actions": ["value", "clear", "redraw"]
   },
 
   "displaytext": { "extends": "displayoutput",
+    "sfc": "hdw-displaytext",
     "sys": "false",
     "properties": ["w", "h", "stroke", "fontsize", "prefix", "postfix"]
+  },
+
+  "displaydot": { "extends": "displayoutput",
+    "sfc": "hdw-displaydot",
+    "sys": "false",
+    "properties": ["value"]
   },
 
   "displaytextbox": { "extends": "displayoutput",
@@ -126,11 +134,13 @@
   },
 
   "displayline": { "extends": "displayoutput",
+    "sfc": "hdw-displayline",
     "sys": "false",
     "properties": ["x1", "y1", "stroke"]
   },
 
   "displaybutton": { "extends": "displayoutput",
+    "sfc": "hdw-displaybutton",
     "sys": "false",
     "properties": ["w", "h", "stroke", "fill", "border", "fontsize"],
     "events": ["onclick"]
@@ -214,17 +224,18 @@
 
   "display":{
     "ui": "display",
+    "sfc": "hdw-display",
     "properties": ["width", "height", "rotation", "busmode", "address", "spimosi", "spimiso", "spiclk", "cspin", "dcpin", "color", "background", "border", "invert", "resetpin", "lightpin"],
     "actions" : ["brightness", "page", "addpage", "clear"],
     "events": ["onpage"]
   },
 
-  "displayssd1306":{ "extends": "display", "ui": "display" },
-  "displaysh1106": { "extends": "display", "ui": "display" },
-  "displayst7735": { "extends": "display", "ui": "display" },
-  "displayst7789": { "extends": "display", "ui": "display" },
-  "displayst7796": { "extends": "display", "ui": "display" },
-  "displaygc9a01": { "extends": "display", "ui": "display" },
+  "displayssd1306":{ "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displaysh1106": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displayst7735": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displayst7789": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displayst7796": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displaygc9a01": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
 
   "displaytouchcst816": { "icon": "default", "sys": "true",
     "properties": ["address", "width", "height", "rotation", "interruptpin", "resetpin"],
@@ -240,7 +251,7 @@
     "properties": ["width", "height", "rotation", "interruptpin", "resetpin"]
   },
 
-  "displayesp32panel": { "extends": "display", "ui": "display" },
+  "displayesp32panel": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
 
   "tm1637": {
     "properties": ["datapin", "clockpin"],

@@ -27,3 +27,9 @@ hdw\hdw-onoff
 hdw\hdw-scenes
 hdw\hdw-button
 hdw\hdw-log
+hdw\hdw-display
+hdw\hdw-displayitem
+hdw\hdw-displaytext
+hdw\hdw-displaydot
+hdw\hdw-displayline
+hdw\hdw-displaybutton

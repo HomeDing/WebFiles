@@ -231,6 +231,29 @@ export class MockTimer extends VirtualBaseElement {
 } // class MockTimer
 
 
+export class MockDisplay extends VirtualBaseElement {
+  constructor(typeName: string, id: string) {
+    super(typeName.toLowerCase(), id);
+  }
+
+  setConfig(bus: EventBusClass, config: { [key: string]: any }) {
+    super.setConfig(bus, config);
+    this.state.page = Number(config.page ?? 1);
+  }
+
+  async doAction(action: { [key: string]: any }) {
+    if (action.page != null) {
+      this.state.page = Number(action.page);
+    }
+    if (action.addpage != null) {
+      const next = Number(this.state.page || 1) + Number(action.addpage);
+      this.state.page = next > 0 ? next : 1;
+    }
+    super.doAction(action);
+  }
+} // class MockDisplay
+
+
 export function register(registry: RegistryClass) {
   registry.registerType('device', MockDevice);
   registry.registerType('dstime', MockTime);
@@ -253,5 +276,26 @@ export function register(registry: RegistryClass) {
   registry.registerType('rfsend', MockStandard);
 
   registry.registerType('bl0937', MockBL0937);
+
+  for (const type of [
+    'display',
+    'displayssd1306',
+    'displaysh1106',
+    'displayst7735',
+    'displayst7789',
+    'displayst7796',
+    'displaygc9a01',
+    'displayesp32panel',
+  ]) {
+    registry.registerType(type, MockDisplay);
+  }
+
+  registry.registerType('DisplaySSD1306', MockDisplay);
+  registry.registerType('DisplaySH1106', MockDisplay);
+  registry.registerType('DisplayST7735', MockDisplay);
+  registry.registerType('DisplayST7789', MockDisplay);
+  registry.registerType('DisplayST7796', MockDisplay);
+  registry.registerType('DisplayGC9A01', MockDisplay);
+  registry.registerType('DisplayESP32Panel', MockDisplay);
 }
 

@@ -55,6 +55,7 @@
     "test:board:time": "playwright test --config playwright.board-time.config.js",
     "test:board:rf": "playwright test --config playwright.board-rf.config.js",
     "test:board:pwm": "playwright test --config playwright.board-pwm.config.js",
+    "test:board:display": "playwright test --config playwright.board-display.config.js",
     "pack": "npm run pack:icons && npm run pack:dist && npm run pack:minimal && npm run pack:embed",
     "publish": "npm run publish:docu && npm run publish:webfiles",
     "clean": "rm-folder dist dist-mini",

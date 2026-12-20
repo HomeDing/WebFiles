@@ -1,0 +1,30 @@
+<!--
+  File: hdw-displaydot.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  HomeDing display item that renders an on/off dot.
+-->
+
+<template light></template>
+
+<script>
+  export default class HDWDisplayDot extends HDWDisplayItem {
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._findSurface();
+      if (this._surface) {
+        this._elem = document.createElement('span');
+        this._elem.className = 'dot';
+        this._surface.appendChild(this._elem);
+      }
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'value' && this._elem) {
+        this._elem.classList.toggle('active', toBool(value));
+      }
+    }
+  }
+</script>

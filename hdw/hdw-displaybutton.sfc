@@ -1,0 +1,40 @@
+<!--
+  File: hdw-displaybutton.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  HomeDing display item that renders a clickable button.
+-->
+
+<template light></template>
+
+<script>
+  export default class HDWDisplayButton extends HDWDisplayItem {
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._findSurface();
+      if (this._surface) {
+        this._elem = document.createElement('button');
+        this._elem.type = 'button';
+        this._elem.className = 'but';
+        this._elem.addEventListener('click', () => this.dispatchAction('action=click', '1'));
+        this._surface.appendChild(this._elem);
+      }
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (!this._elem) return;
+      if (key === 'text') {
+        this._elem.textContent = value;
+      } else if (key === 'w') {
+        this._elem.style.width = value + (this._grid > 1 ? 'ch' : 'px');
+      } else if (key === 'h') {
+        this._elem.style.height = value + (this._grid > 1 ? 'em' : 'px');
+        this._elem.style.fontSize = (Number(value) * 0.7) + (this._grid > 1 ? 'em' : 'px');
+      } else if (key === 'color') {
+        this._elem.style.borderColor = value.replace(/^x/, '#');
+      }
+    }
+  }
+</script>

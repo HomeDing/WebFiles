@@ -42,18 +42,5 @@ InputWidgetClass;
 TimerWidgetClass;
 
 // extends to the full set of Widgets
-import { DisplayItemWidgetClass } from "./DisplayItemWidget";
-import { DisplayButtonWidgetClass } from "./DisplayButtonWidget";
-import { DisplayDotWidgetClass } from "./DisplayDotWidget";
-import { DisplayLineWidgetClass } from "./DisplayLineWidget";
-import { DisplayTextWidgetClass } from "./DisplayTextWidget";
-import { DisplayWidgetClass } from "./DisplayWidget";
-
-DisplayButtonWidgetClass;
-DisplayDotWidgetClass;
-DisplayItemWidgetClass;
-DisplayLineWidgetClass;
-DisplayTextWidgetClass;
-DisplayWidgetClass;
 
 // End.

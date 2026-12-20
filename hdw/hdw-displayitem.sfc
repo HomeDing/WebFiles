@@ -1,0 +1,52 @@
+<!--
+  File: hdw-displayitem.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  Base widget for items rendered inside a HomeDing display card.
+-->
+
+<template light></template>
+
+<script>
+  export default class HDWDisplayItem extends HDWGeneric {
+    _surface;
+    _grid = 1;
+    _elem;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this.style.display = 'none';
+      this._findSurface();
+      super.connectedCallback();
+    }
+
+    _findSurface() {
+      this._surface = document.querySelector('#panl .display, .panel .display');
+      this._grid = this._surface ? Number(this._surface.getAttribute('grid') || 1) : 1;
+    }
+
+    _ensureElement() {
+      if (!this._elem) this._findSurface();
+      return this._surface;
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (!this._elem) this._findSurface();
+      if (!this._elem) return;
+
+      const style = this._elem.style;
+      if (key === 'x') {
+        style.left = value + (this._grid > 1 ? 'ch' : 'px');
+      } else if (key === 'y') {
+        style.top = value + (this._grid > 1 ? 'em' : 'px');
+      } else if (key === 'page') {
+        this._elem.setAttribute('displayPage', value);
+      } else if (key === 'color') {
+        style.color = value.replace(/^x/, '#');
+      } else if (key === 'background') {
+        style.backgroundColor = value.replace(/^x/, '#');
+      }
+    }
+  }
+</script>

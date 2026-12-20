@@ -1,0 +1,103 @@
+<!--
+  File: hdw-display.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD-3-Clause license. See https://www.mathertel.de/License.aspx
+  HomeDing widget for display elements: size and page a display surface.
+-->
+
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main" style="display:flex;align-items:center">
+    <svg class="setconfig">
+      <use href="./icons.svg#config"></use>
+    </svg>
+    <svg class="icon" u-action="addpage" value="-1" style="margin:0;width:2rem">
+      <use href="./icons.svg#minus"></use>
+    </svg>
+    <div class="display"><svg style="width:100%;height:100%"></svg></div>
+    <svg class="icon" u-action="addpage" value="1" style="margin:0;width:2rem">
+      <use href="./icons.svg#plus"></use>
+    </svg>
+  </div>
+</template>
+
+<script>
+  export default class HDWDisplay extends HDWGeneric {
+    _page = '';
+    _height = 64;
+    _width = 64;
+    _rotation = 0;
+    _surface;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._surface = this.querySelector('.display');
+      this._loadConfiguration();
+      super.connectedCallback();
+      this._resize();
+    }
+
+    _loadConfiguration() {
+      if (!this._microid) return;
+      const parts = this._microid.replace(/^\/+/, '').split('/');
+      if (parts.length < 2) return;
+      const type = parts[0].toLowerCase();
+      const id = parts[1];
+
+      const elements = window.uElements;
+      if (!elements) return;
+
+      for (const source of [elements.config, elements.env]) {
+        if (!source) continue;
+        const entry = Object.entries(source).find(([key]) => key.toLowerCase() === type)?.[1]?.[id];
+        if (!entry) continue;
+
+        if (entry.width != null) this._width = Number.parseInt(entry.width) || 64;
+        if (entry.height != null) this._height = Number.parseInt(entry.height) || 64;
+        if (entry.rotation != null) this._rotation = Number.parseInt(entry.rotation) || 0;
+        if (entry.background != null) this._surface.style.backgroundColor = String(entry.background).replace(/^x/, '#');
+      }
+    }
+
+    _resize() {
+      if (!this._surface) return;
+      let width = this._width;
+      let height = this._height;
+      if (this._rotation % 180 === 90) {
+        width = this._height;
+        height = this._width;
+      }
+      this._surface.style.width = `${width}px`;
+      this._surface.style.height = `${height}px`;
+      if (width <= 128) this._surface.style.zoom = '2';
+      else this._surface.style.removeProperty('zoom');
+      this.classList.toggle('wide', width > 260);
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'height') {
+        this._height = Number.parseInt(value) || 64;
+        this._resize();
+      } else if (key === 'width') {
+        this._width = Number.parseInt(value) || 64;
+        this._resize();
+      } else if (key === 'rotation') {
+        this._rotation = Number.parseInt(value) || 0;
+        this._resize();
+      } else if (key === 'background') {
+        this._surface.style.backgroundColor = value ? value.replace(/^x/, '#') : '';
+      } else if (key === 'page' && value !== this._page) {
+        this._page = value;
+        this._surface.querySelectorAll(':scope > span, :scope > button, svg line').forEach(element => {
+          const page = element.getAttribute('displayPage') || '1';
+          if (String(page) === String(this._page)) {
+            element.style.removeProperty('display');
+          } else {
+            element.style.display = 'none';
+          }
+        });
+      }
+    }
+  }
+</script>
