@@ -27,8 +27,8 @@ This skill covers the browser side of HomeDing devices: the files in
 | SFC loader | `sfc/` (git submodule of mathertel/sfc), `sfc/loader.js` | `window.loadComponent(list, base)`, base class `UComponent`, generic `u-*` components. |
 | HomeDing SFC widgets | `hdw/hdw-*.sfc` | Cards for element types. `hdw-generic.sfc` (class `HDWGeneric`) is the base class. |
 | Bundle list | `board-sfc-list.txt` | Ordered list packed into `board-bundle.sfc` (`npm run sfc:board`). |
-| Dashboard page | `board.htm` (+ `board-templates.htm`, `board-new.htm`) | Creates one card per element instance from templates in `#u-templates`. |
-| Element metadata | `elements.json` | Per type: `ui` (template name), `icon`, `sys`, `extends`, properties/actions/events. |
+| Dashboard page | `board.htm` (+ `board-templates.htm`, `board-new.htm`) | Creates cards from SFC mappings or legacy templates. |
+| Element metadata | `elements.json` | Per type: `sfc` (component tag), `ui` (legacy template name), `icon`, `sys`, `extends`, properties/actions/events. |
 | Styles | `css/*.scss` → `iotstyle.css` | Generated CSS. Never edit `iotstyle.css` / `docstyle.css` by hand. |
 | Simulator | `server/`, `app.js`, `case/<name>/` | Express portal that mocks the device (`env.json`, `config.json`, `$board` state). |
 
@@ -39,12 +39,12 @@ This skill covers the browser side of HomeDing devices: the files in
    `DOMContentLoaded` waits for this promise before it calls `loaded()`.
 3. `/api/state` is polled every 4 s and published to `window.datahub`; updates are mirrored to the legacy hub.
    `window.updateState()` forces a refresh about 200 ms after an action.
-4. For every new element path without a `[microID="<path>"]` node, the page calls
-   `micro.insertTemplate(panel, <ui>, {icon, id, type})`. `<ui>` is the element type, or `elements.json[type].ui` as a
-   fallback, or `'generic'`. Elements marked `sys` are hidden unless the URL hash has `#sys=true`.
-5. `insertTemplate` clones `#u-templates [u-control="<ui>"]`, replaces the `${...}` placeholders, and appends the clone
-   to the panel. A legacy template carries `u-is="<widget>"`, which `micro.attach` mixes in. An SFC template is simply the
-   custom element tag, which the browser upgrades itself.
+4. For every new element path without a `[microID="<path>"]` node, an explicit `elements.json[type].sfc` mapping
+   creates that SFC directly, with `microid`, `id`, and `class="card"`. A missing registered component is reported.
+   Elements marked `sys` are hidden unless the URL hash has `#sys=true`.
+5. Without an `sfc` mapping, the board calls `micro.insertTemplate` for the element type, then its `ui` name. It
+   creates `hdw-generic` if neither template exists. `insertTemplate` clones a `#u-templates [u-control]` host and
+   attaches the legacy `u-is` behavior. `u-control` is not needed on directly created SFCs.
 
 ### Data hubs
 
@@ -82,7 +82,7 @@ Rules:
    legacy `on_click` style.
 4. **Lifecycle:** constructor → `connectedCallback` → `init()` (deferred until the DOM is ready and scripts imported with
    `importScript()` are loaded). Always call `super.connectedCallback()` / `super.init()` when you override them.
-5. **Template guard:** the host element also exists inside the hidden `#u-templates`. Start any behavior with
+5. **Template guard:** other pages may place the host element inside hidden `#u-templates`. Start any behavior with
    `if (this.closest('#u-templates')) return;` so template instances don't subscribe or fetch.
 6. **Subscribe, then read current data:** `HDWGeneric` handles the data hub subscription, initial data and cleanup.
    Initialize subclass fields needed by `newData` before calling `super.connectedCallback()`.
@@ -187,24 +187,24 @@ export default class HDWSample extends HDWGeneric {
 
 Always check the real method signatures in `hdw/hdw-generic.sfc` before you override anything. Keep the `super` calls.
 
-### 3.2 Host element in the page templates
+### 3.2 Register the component for a page
 
-Add this inside `<div id="u-templates">` of **every** page that should show the card (`board.htm`,
-`board-templates.htm`, and `ding.htm` if relevant). Replace the legacy `div` that has the same `u-control`:
+For `board.htm`, map every applicable element type to the registered component in `elements.json`:
 
-```html
-<hdw-sample class="card" u-control="sample" id="${id}" microID="${id}"></hdw-sample>
+```json
+"sample": { "sfc": "hdw-sample" }
 ```
 
-- `u-control` is the element type or the `ui` name used in `elements.json`.
-- To reuse a card for related types, set `"ui": "sample"` in `elements.json` instead of duplicating templates.
+Keep `ui` mappings for legacy consumers. Other pages such as `ding.htm` may still need a host element in
+`#u-templates` with `u-control`, `microID`, and any page-specific attributes.
 
 ## 4. Integration checklist (new component or migration)
 
 1. Create `hdw/hdw-<type>.sfc` (sections 2 and 3).
 2. Add `hdw\hdw-<type>` to `board-sfc-list.txt`, **after `hdw\hdw-generic`** and after any SFC it extends or uses.
-3. Put the host element into `#u-templates` on every page that uses the type, and remove the legacy template there.
-4. Update `elements.json` `ui` mappings if several types share the card.
+3. Add `sfc` mappings to `elements.json` for the board and remove the corresponding board host templates. Add a host
+   template on other pages that still use `micro.insertTemplate`.
+4. Keep `elements.json` `ui` mappings needed by legacy consumers; map each related type to the SFC explicitly.
 5. Once no page uses the legacy widget any more, remove its `@MicroControl` import/registration from **both**
    `src/micro.ts` and `src/micro-mini.ts` and delete `src/<X>Widget.ts`. Keep shared helpers in `utils.ts`.
 6. Run `npm run sfc:board` to rebuild `board-bundle.sfc`. Use `npm run sfc:dev` for an unminified bundle while debugging.
@@ -230,7 +230,7 @@ node app.js -m=false -d -c=<case>   # simulator on http://localhost:3123/board.h
   - An element with no data or missing keys doesn't throw.
   - Every action sends the same URL as before (see the Network tab), errors are reported, and the state refreshes.
   - `setconfig`, `setactive` and `fullscreen` still work.
-  - No console errors, and the template instance in `#u-templates` stays inert.
+  - No console errors, and any template instance in `#u-templates` stays inert.
 - Before a release, run `npm run pack:dist` / `pack:minimal` and confirm the size limits (1 MB / 128 KB).
 
 ## 6. Remaining component gaps
@@ -244,7 +244,7 @@ node app.js -m=false -d -c=<case>   # simulator on http://localhost:3123/board.h
 
 ## 7. Migration inventory (remaining legacy widgets → SFC)
 
-Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`.
+Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`, `dstime`, `ntptime`, `rfsend`.
 
 Use `docu/convertWidgets.md` as the official procedure:
 
@@ -285,7 +285,7 @@ Suggested order: template-only cards first, then behavioral widgets, then the di
 | `PWMoutWidget` (`pwmout`) | `hdw-pwmout` | `.ux-levelbar` border-bottom-width proportional to value/range. |
 | `BL0937Widget` (`bl0937`) | `hdw-bl0937` | Shows the current or the voltage row depending on `mode`. Mode switch action. |
 | `ColorWidget` (`color`) | `hdw-color` | Migrated for the bulb color card. Preserves `wwrrggbb` normalization, color/white/brightness/duration actions, and `config=wrgb` white controls using DataHub. |
-| `DSTimeWidget` (`dstime`) | `hdw-dstime` | `.setnow` click sends `time` as an ISO local date. A 200 ms interval updates the `.setnow` text; clear it in `disconnectedCallback`. |
+| `DSTimeWidget` (`dstime`) | `hdw-dstime` | Migrated; the set button sends browser-local `time`, and the browser-time interval is cleared on disconnect. |
 | `modal` (`u-is="modal"`) | `u-form-dialog` / native `<dialog>` | Preserve the `#configElement` dialog and its standard setconfig action. |
 
 ### Wave 3: display family (only in `micro.ts`, not in micro-mini)
@@ -321,7 +321,7 @@ The board already uses `window.datahub`; migrate other pages and retire the lega
 - Don't edit generated files (`micro.js`, `board-bundle.sfc`, `iotstyle.css`, `dist*`, `upload.h`).
   Regenerate them instead.
 - Don't edit files in the `sfc/` submodule from WebFiles. Change them upstream in mathertel/sfc.
-- Don't create cards from page scripts. Always use the `#u-templates` host + `micro.insertTemplate` flow.
+- Don't add SFC-only host templates for `board.htm`; use an `elements.json` `sfc` mapping.
 
 ## References
 
@@ -343,7 +343,7 @@ Integration checklist: which files to update when adding a component, and when t
 Verification: the npm commands, the local device simulator, and a browser checklist.
 Migration plan for every remaining widget, in three waves:
 Wave 1: the template-only cards.
-Wave 2: the remaining widgets with behavior (timer, input, pwmout, bl0937, dstime, modal), with the behavior each must keep.
+Wave 2: the remaining widgets with behavior (timer, input, pwmout, bl0937, modal), with the behavior each must keep.
 Wave 3: the display family last.
 Fix these first: while reading the code I found gaps that the migrated widgets would trip over. The skill lists them as things to fix before migrating:
 

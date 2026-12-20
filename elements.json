@@ -38,6 +38,7 @@
   },
 
   "reference": {
+    "sfc": "hdw-reference",
     "properties": ["reference", "invert"],
     "actions": ["value"],
     "events": ["onreference", "onhigh", "onlow"]
@@ -51,6 +52,7 @@
 
   "and": {
     "ui": "digitalvalue",
+    "sfc": "hdw-digitalvalue",
     "properties": ["invert"],
     "actions": ["value[n]"],
     "events": ["onvalue"]
@@ -58,12 +60,14 @@
 
   "or": {
     "ui": "digitalvalue",
+    "sfc": "hdw-digitalvalue",
     "properties": ["invert"],
     "actions": ["value[n]"],
     "events": ["onvalue"]
   },
 
   "button": {
+    "sfc": "hdw-button",
     "properties": [],
     "actions": ["value"],
     "events": ["onclick", "ondoubleclick", "onpress"]
@@ -71,12 +75,14 @@
 
   "digitalin": {
     "ui": "digitalvalue",
+    "sfc": "hdw-digitalvalue",
     "properties": ["pin", "invert", "pullup"],
     "events": ["onvalue", "onhigh", "onlow"]
   },  
   
   "digitalout": {
     "ui": "digitalvalue",
+    "sfc": "hdw-digitalvalue",
     "properties": ["pin", "invert"],
     "actions": ["on", "off", "value"]
   },
@@ -88,6 +94,7 @@
 
   "touch": {
     "ui": "digitalvalue",
+    "sfc": "hdw-digitalvalue",
     "properties": ["pin", "reference"],
     "events": ["onvalue", "onhigh", "onlow"]
   },
@@ -130,6 +137,7 @@
   },
 
   "pwmout": {
+    "sfc": "hdw-pwmout",
     "properties": ["range", "pin", "invert"],
     "actions": ["on", "off", "value"]
   },
@@ -137,6 +145,12 @@
   "remote": {
     "sys": "true",
     "properties": ["host"]
+  },
+
+  "rfsend": {
+    "sfc": "hdw-rfsend",
+    "properties": ["pin", "codeon", "codeoff"],
+    "actions": ["value"]
   },
 
   "rfcodes": {
@@ -151,12 +165,14 @@
   },
 
   "switch": {
+    "sfc": "hdw-switch",
     "properties": [],
     "actions": ["value", "toggle"],
     "events": ["onvalue", "onhigh", "onlow"]
   },
 
   "value": {
+    "sfc": "hdw-value",
     "properties": ["min", "max"],
     "actions": ["value", "up", "down"],
     "events": ["onvalue"]
@@ -169,11 +185,13 @@
   },
 
   "scene": {
+    "sfc": "hdw-scenes",
     "properties": ["steps", "delay"],
     "actions": ["start"]
   },
 
   "select": {
+    "sfc": "hdw-select",
     "properties": ["cycle", "options"],
     "actions": ["key", "index", "next", "prev"],
     "events": ["onkey", "onvalue"]
@@ -249,22 +267,22 @@
     "events": ["onvoltage", "oncurrent", "onpower"]
   },  
 
-  "dht": { "extends": "sensor", "ui": "air",
+  "dht": { "extends": "sensor", "ui": "air", "sfc": "hdw-air",
     "properties": ["pin", "type", "powerpin", "powerinvert"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "aht20": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "aht20": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "am2320": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "am2320": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "sht20": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "sht20": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
@@ -274,17 +292,17 @@
     "events": ["ontemperature"]
   },
 
-  "bme680": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "bme680": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity", "onpressure", "ongas"]
   },  
 
-  "bmp280": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "bmp280": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onpressure"]
   },  
 
-  "scd4x": { "extends": "sensor", "icon": "dht", "ui": "air",
+  "scd4x": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity", "onco2"]
   },
@@ -300,23 +318,26 @@
   },
 
   "log": {
+    "sfc": "hdw-log",
     "properties": ["filesize", "filename", "averagetime"],
     "actions": ["value", "clear???"]
   },
 
   "color": {
+    "sfc": "hdw-color",
     "properties": ["config", "mode"],
     "actions": ["value", "duration", "brightness"],
     "events": ["onvalue", "onbrightness"]
   },
 
   "light": {
+    "sfc": "hdw-light",
     "properties": ["pin", "duration", "mode"],
     "actions": ["value", "enable", "brightness"]
   },
 
   "my9291": {
-    "icon": "light", "ui": "light", "extends": "light",
+    "icon": "light", "ui": "light", "sfc": "hdw-light", "extends": "light",
     "properties": ["datapin", "clockpin"]
   },
 
@@ -352,15 +373,18 @@
 
   "dstime": {
     "sys": "true",
+    "sfc": "hdw-dstime",
     "properties": ["address", "time", "readtime"]
   },
 
   "ntptime": {
     "sys": "true",
+    "sfc": "hdw-ntptime",
     "properties": ["ntpserver", "zone", "readtime"]
   },
 
   "schedule": {
+    "sfc": "hdw-schedule",
     "properties": ["mode", "ontime", "offtime"],
     "events": ["onon", "onoff", "onvalue"]
   },

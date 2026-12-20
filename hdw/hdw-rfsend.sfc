@@ -1,0 +1,17 @@
+<!--
+  File: hdw-rfsend.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for rfsend elements: send configured on and off RF codes.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-actions">
+    <button type="button" u-display="codeon" u-action="value" value="1" style="display:none">on</button>
+    <button type="button" u-display="codeoff" u-action="value" value="0" style="display:none">off</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWRFSend extends HDWGeneric {}
+</script>

@@ -754,41 +754,6 @@ InputWidgetClass = __decorateClass([
   MicroControl("input")
 ], InputWidgetClass);
 
-// src/PWMoutWidget.ts
-var PWMOutWidgetClass = class extends GenericWidgetClass {
-  _range;
-  _last;
-  connectedCallback() {
-    super.connectedCallback();
-    hub.subscribe(this.microid + "?*", this.newValue.bind(this));
-    this._range = 255;
-    this._last = "";
-  }
-  newValue(_path, key, value) {
-    if (!value) {
-    } else if (key === "range") {
-      this._range = Number(value);
-    } else if (key === "value") {
-      if (this._last !== value) {
-        const o = this.querySelector(".ux-levelbar");
-        const h = o.offsetHeight;
-        let bh = h * Number(value) / this._range;
-        if (bh > h - 1) {
-          bh = h - 1;
-        }
-        if (bh < 1) {
-          bh = 1;
-        }
-        o.style.borderBottomWidth = bh + "px";
-        this._last = value;
-      }
-    }
-  }
-};
-PWMOutWidgetClass = __decorateClass([
-  MicroControl("pwmout")
-], PWMOutWidgetClass);
-
 // src/TimerWidget.ts
 var TimerWidgetClass = class extends GenericWidgetClass {
   wt = 0;

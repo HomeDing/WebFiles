@@ -1,0 +1,58 @@
+<!--
+  File: hdw-dstime.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for DSTime elements: display and set the device clock.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <div class="form-grid">
+      <label>ReadTime:</label><input u-value="readtime" type="text" />
+      <label>Now:</label><output u-text="now"></output>
+      <label>Browser time:</label><output class="now"></output>
+    </div>
+    <div class="footer">
+      <button class="setnow" type="button" style="float:right">set</button>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default class HDWDSTime extends HDWGeneric {
+    _clockTimer;
+    _now;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._now = this.querySelector('.now');
+      if (!this._now) throw new Error('hdw-dstime requires a browser time output.');
+      super.connectedCallback();
+      this._now.textContent = this.localTime();
+      this._clockTimer = window.setInterval(() => {
+        this._now.textContent = this.localTime();
+      }, 200);
+    }
+
+    disconnectedCallback() {
+      window.clearInterval(this._clockTimer);
+      this._clockTimer = undefined;
+      super.disconnectedCallback();
+    }
+
+    localTime() {
+      const date = new Date();
+      const pad = value => String(value).padStart(2, '0');
+      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+        ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+    }
+
+    onclick(event) {
+      if (event.target instanceof Element && event.target.closest('.setnow')) {
+        this.dispatchAction('time', this.localTime());
+      } else {
+        super.onclick(event);
+      }
+    }
+  }
+</script>

@@ -1,0 +1,19 @@
+<!--
+  File: hdw-ntptime.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for NTPTime elements: display the device clock and NTP settings.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main form-grid">
+    <label>Now:</label><output u-text="now"></output>
+    <label>NTP server:</label><output u-text="ntpserver"></output>
+    <label>Time zone:</label><output u-text="zone"></output>
+    <label>ReadTime:</label><output u-text="readtime"></output>
+  </div>
+</template>
+
+<script>
+  export default class HDWNTPTime extends HDWGeneric {}
+</script>

@@ -95,35 +95,6 @@
       <div class="modalFrame" class="modal-object"></div>
     </div>
 
-    <hdw-generic class="card" u-control="generic" microID="${id}"></hdw-generic>
-
-    <hdw-digitalvalue class="card" u-control="digitalvalue" microID="${id}"></hdw-digitalvalue>
-    <hdw-switch class="card" u-control="switch" id="${id}" microID="${id}"></hdw-switch>
-
-    <hdw-air class="card" u-control="air" id="${id}" microID="${id}"></hdw-air>
-    <hdw-reference class="card" u-control="reference" id="${id}" microID="${id}"></hdw-reference>
-    <hdw-schedule class="card" u-control="schedule" id="${id}" microID="${id}"></hdw-schedule>
-    <hdw-scenes class="card" u-control="scene" microID="${id}"></hdw-scenes>
-
-    <div class="card" u-control="dstime" id="${id}" u-is="dstime" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <div class="form-grid">
-          <label>ReadTime:</label><input u-value="readtime" type="time" step="1" />
-          <label>Now:</label><output u-text="now"></output>
-          <label>set Time:</label><output class="now"></output>
-        </div>
-        <div class="footer">
-          <button style="float:right">set</button>
-        </div>
-      </div>
-    </div>
-
-
-    <hdw-value class="card" u-control="value" id="${id}" microID="${id}"></hdw-value>
-
-    <hdw-select class="card" u-control="select" id="${id}" microID="${id}"></hdw-select>
-
     <div class="card" u-control="rfcodes" microID="${id}" u-is="generic">
       <u-include ref="#cardHeader"></u-include>
       <div class="main">
@@ -131,8 +102,6 @@
         <pre>[<span u-text="value" style="user-select: text;"></span>]</pre>
       </div>
     </div>
-
-    <hdw-color class="card" u-control="color" id="${id}" microID="${id}"></hdw-color>
 
     <div class="card" u-control="stripe" id="${id}" u-is="generic" microID="${id}">
       <u-include ref="#cardHeader"></u-include>
@@ -147,8 +116,6 @@
         <button u-action="mode" value="flow">flow</button>
       </div>
     </div>
-
-    <hdw-light class="card" u-control="light" id="${id}" microID="${id}"></hdw-light>
 
     <div class="card" u-control="tm1637" id="${id}" u-is="generic" microID="${id}">
       <u-include ref="#cardHeader"></u-include>
@@ -221,8 +188,6 @@
       </div>
     </div>
 
-    <hdw-log class="card" u-control="log" microID="${id}"></hdw-log>
-
   </div>
 
   <script type="module">
@@ -281,6 +246,24 @@
       });
     }
 
+    const cardDocument = document.implementation.createHTMLDocument('');
+
+    function insertSfcCard(tag, path) {
+      if (typeof tag !== 'string' || !customElements.get(tag)) {
+        const message = `Board component "${tag}" for ${path} is not registered.`;
+        console.error(message);
+        document.querySelector('u-toast').error(message);
+        return;
+      }
+
+      // Creating the host in an inert document lets light-DOM SFCs upgrade on insertion.
+      const card = cardDocument.createElement(tag);
+      card.className = 'card';
+      card.id = path;
+      card.setAttribute('microid', path);
+      panelObj.appendChild(card);
+    }
+
     function createCard(path) {
       if (!path) return;
       path = path.toLowerCase();
@@ -289,12 +272,14 @@
       const p = { icon: t, id: path, type: t };
       const def = uElements.defs[t];
       if (toBool(params.sys) || (def && toBool(def.sys) == false)) {
+        if (def && Object.prototype.hasOwnProperty.call(def, 'sfc')) {
+          insertSfcCard(def.sfc, path);
+          return;
+        }
         if (def && def.icon) p.icon = def.icon;
         let e = micro.insertTemplate(panelObj, t, p);
-        if (!e) {
-          t = def?.ui || 'generic';
-          micro.insertTemplate(panelObj, t, p);
-        }
+        if (!e && def?.ui) e = micro.insertTemplate(panelObj, def.ui, p);
+        if (!e) insertSfcCard('hdw-generic', path);
       }
     }
 

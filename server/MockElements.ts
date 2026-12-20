@@ -243,12 +243,14 @@ export function register(registry: RegistryClass) {
   registry.registerType('timer', MockTimer);
 
   registry.registerType('digitalout', MockStandard);
+  registry.registerType('pwmout', MockStandard);
   registry.registerType('neo', MockStandard);
   registry.registerType('color', MockStandard);
   registry.registerType('my9291', MockStandard);
   registry.registerType('p9813', MockStandard);
   registry.registerType('scene', MockStandard);
   registry.registerType('select', MockStandard);
+  registry.registerType('rfsend', MockStandard);
 
   registry.registerType('bl0937', MockBL0937);
 }

@@ -1,0 +1,36 @@
+<!--
+  File: hdw-pwmout.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for PWM outputs: display the current value and range.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main" style="display:flex;align-items:center;gap:1rem">
+    <div style="flex:1"><span u-text="value"></span> / <span u-text="range"></span></div>
+    <u-vmeter max="255" style="width:3rem;flex:0 0 3rem"></u-vmeter>
+  </div>
+</template>
+
+<script>
+  export default class HDWPWMOut extends HDWGeneric {
+    _meter;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._meter = this.querySelector('u-vmeter');
+      if (!this._meter) throw new Error('hdw-pwmout requires a u-vmeter.');
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'value') {
+        if (value === '') this._meter.removeAttribute('value');
+        else this._meter.setAttribute('value', value);
+      } else if (key === 'range') {
+        this._meter.setAttribute('max', value === '' ? '255' : value);
+      }
+    }
+  }
+</script>

@@ -237,11 +237,6 @@ function toSeconds(v) {
   }
   return ret;
 }
-function setTextContent(el, txt) {
-  if (el && el.textContent !== txt) {
-    el.textContent = txt;
-  }
-}
 function setAttr(el, name, value) {
   if (el && el.getAttribute(name) !== value) {
     el.setAttribute(name, value);
@@ -815,41 +810,6 @@ InputWidgetClass = __decorateClass([
   MicroControl("input")
 ], InputWidgetClass);
 
-// src/PWMoutWidget.ts
-var PWMOutWidgetClass = class extends GenericWidgetClass {
-  _range;
-  _last;
-  connectedCallback() {
-    super.connectedCallback();
-    hub.subscribe(this.microid + "?*", this.newValue.bind(this));
-    this._range = 255;
-    this._last = "";
-  }
-  newValue(_path, key, value) {
-    if (!value) {
-    } else if (key === "range") {
-      this._range = Number(value);
-    } else if (key === "value") {
-      if (this._last !== value) {
-        const o = this.querySelector(".ux-levelbar");
-        const h = o.offsetHeight;
-        let bh = h * Number(value) / this._range;
-        if (bh > h - 1) {
-          bh = h - 1;
-        }
-        if (bh < 1) {
-          bh = 1;
-        }
-        o.style.borderBottomWidth = bh + "px";
-        this._last = value;
-      }
-    }
-  }
-};
-PWMOutWidgetClass = __decorateClass([
-  MicroControl("pwmout")
-], PWMOutWidgetClass);
-
 // src/TimerWidget.ts
 var TimerWidgetClass = class extends GenericWidgetClass {
   wt = 0;
@@ -1134,38 +1094,6 @@ var DisplayWidgetClass = class extends GenericWidgetClass {
 DisplayWidgetClass = __decorateClass([
   MicroControl("display")
 ], DisplayWidgetClass);
-
-// src/DSTimeWidget.ts
-var DSTimeWidgetClass = class extends GenericWidgetClass {
-  _nowObj;
-  connectedCallback() {
-    super.connectedCallback();
-    this._nowObj = this.querySelector(".setnow");
-    window.setInterval(function() {
-      setTextContent(this._nowObj, this.isoDate());
-    }.bind(this), 200);
-  }
-  // connectedCallback()
-  on_click(e) {
-    const src = e.target;
-    if (src && src.classList.contains("setnow")) {
-      this.dispatchAction("time", this.isoDate());
-    } else {
-      super.on_click(e);
-    }
-  }
-  isoDate() {
-    function pad02(num) {
-      return (num < 10 ? "0" : "") + num;
-    }
-    const d = /* @__PURE__ */ new Date();
-    const ds = d.getFullYear() + "-" + pad02(d.getMonth() + 1) + "-" + pad02(d.getDate()) + " " + pad02(d.getHours()) + ":" + pad02(d.getMinutes()) + ":" + pad02(d.getSeconds());
-    return ds;
-  }
-};
-DSTimeWidgetClass = __decorateClass([
-  MicroControl("dstime")
-], DSTimeWidgetClass);
 
 // src/micro.ts
 var obs = new MutationObserver(function(mutationsList, _observer) {

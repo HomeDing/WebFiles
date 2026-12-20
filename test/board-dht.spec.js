@@ -98,6 +98,68 @@ test('system elements use the SFC generic fallback', async ({ page }) => {
   await expect(panel.locator('hdw-value[microid="/value/target"]')).toHaveCount(1);
 });
 
+test('prefers SFC mappings and preserves legacy template fallback', async ({ page }) => {
+  await page.route('**/elements.json', async route => {
+    const response = await route.fetch();
+    const definitions = await response.json();
+    definitions.sample = { sfc: 'hdw-value', ui: 'dallas' };
+    definitions.legacyalias = { ui: 'dallas' };
+    definitions.legacytype = { ui: 'dallas' };
+    definitions.unknownalias = { ui: 'missing-template' };
+    await route.fulfill({ response, json: definitions });
+  });
+  await page.route('**/board-templates.htm', async route => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await route.fulfill({
+      response,
+      body: body +
+        '<div u-control="sample" microID="${id}">Wrong template</div>' +
+        '<div class="card" u-control="legacytype" microID="${id}">Type template</div>',
+    });
+  });
+  await page.goto('/board.htm');
+  await expect(page.locator('#panl hdw-value[microid="/value/target"]')).toHaveCount(1);
+  await page.evaluate(() => {
+    window.datahub.publish('sample.first', { title: 'Mapped', value: '12' });
+    window.datahub.publish('legacyalias.first', { temperature: '21' });
+    window.datahub.publish('legacytype.first', { value: '1' });
+    window.datahub.publish('unknownalias.first', { value: '7' });
+    window.datahub.publish('sample.first', { value: '13' });
+  });
+
+  const mapped = page.locator('#panl hdw-value[microid="/sample/first"]');
+  await expect(mapped).toHaveCount(1);
+  await expect(mapped).toHaveClass('card');
+  await expect(mapped).toHaveId('/sample/first');
+  await expect(mapped).not.toHaveAttribute('u-control');
+  await expect(mapped.locator('input')).toHaveValue('13');
+  await expect(page.locator('#panl [u-control="dallas"][microid="/legacyalias/first"] [u-text="temperature"]')).toHaveText('21');
+  await expect(page.locator('#panl [u-control="legacytype"][microid="/legacytype/first"]')).toHaveText('Type template');
+  await expect(page.locator('#panl hdw-generic[microid="/unknownalias/first"] output')).toHaveText('7');
+});
+
+test('reports an unregistered SFC instead of using a legacy template', async ({ page }) => {
+  await page.route('**/elements.json', async route => {
+    const response = await route.fetch();
+    const definitions = await response.json();
+    definitions.dht.sfc = 'hdw-not-registered';
+    await route.fulfill({ response, json: definitions });
+  });
+  await page.route('**/board-templates.htm', async route => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await route.fulfill({
+      response,
+      body: body + '<div u-control="dht" microID="${id}">Wrong template</div>',
+    });
+  });
+  await page.goto('/board.htm');
+  await expect(page.locator('u-toast')).toContainText('Board component "hdw-not-registered" for /dht/on is not registered.');
+  await expect(page.locator('#panl [microid="/dht/on"]')).toHaveCount(0);
+  await expect(page.locator('#panl hdw-value[microid="/value/target"]')).toHaveCount(1);
+});
+
 test('reports a rejected action', async ({ page }) => {
   await page.route('**/api/state/value/target?value=26', route =>
     route.fulfill({ status: 500, body: 'failure' }));

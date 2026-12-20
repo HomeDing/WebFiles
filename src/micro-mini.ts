@@ -33,12 +33,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // core set of Widgets
 import { BL0937WidgetClass } from "./BL0937Widget";
 import { InputWidgetClass } from "./InputWidget";
-import { PWMOutWidgetClass } from "./PWMoutWidget";
 import { TimerWidgetClass } from "./TimerWidget";
 
 BL0937WidgetClass;
 InputWidgetClass;
-PWMOutWidgetClass;
 TimerWidgetClass;
 
 // extends to the full set of Widgets
@@ -48,7 +46,6 @@ TimerWidgetClass;
 // import { DisplayLineWidgetClass } from "./DisplayLineWidget";
 // import { DisplayTextWidgetClass } from "./DisplayTextWidget";
 // import { DisplayWidgetClass } from "./DisplayWidget";
-// import { DSTimeWidgetClass } from "./DSTimeWidget";
 
 // DisplayButtonWidgetClass;
 // DisplayDotWidgetClass;
@@ -56,6 +53,5 @@ TimerWidgetClass;
 // DisplayLineWidgetClass;
 // DisplayTextWidgetClass;
 // DisplayWidgetClass;
-// DSTimeWidgetClass;
 
 // End.

@@ -1,0 +1,16 @@
+{
+  "pwmout": {
+    "led": {
+      "title": "LED",
+      "description": "PWM output",
+      "pin": "D4",
+      "range": 255,
+      "value": 42
+    },
+    "default": {
+      "title": "Default range",
+      "pin": "D5",
+      "value": 127
+    }
+  }
+}

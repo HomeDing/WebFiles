@@ -1,0 +1,5 @@
+{
+  "device/0": { "active": "true" },
+  "dstime/rtc": { "active": "true" },
+  "ntptime/network": { "active": "true" }
+}

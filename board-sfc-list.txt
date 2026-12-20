@@ -3,12 +3,17 @@
 sfc/u-include.sfc
 sfc/u-linechart.sfc
 sfc/u-piechart.sfc
+sfc/u-vmeter.sfc
 sfc/u-toast.sfc
 sfc/u-datahub.sfc
 sfc/u-form-json.sfc
 sfc/u-form-dialog.sfc
 
 hdw\hdw-generic
+hdw\hdw-dstime
+hdw\hdw-ntptime
+hdw\hdw-rfsend
+hdw\hdw-pwmout
 hdw\hdw-color
 hdw\hdw-select
 hdw\hdw-light
