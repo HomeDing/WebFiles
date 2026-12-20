@@ -31,8 +31,8 @@ $u-card-gap: 16px;
   // horizontal cards have fixed height and are stretched to the total width of the card-container.
 
   // Design of cards, colors borders, paddings
-  --card-back: light-dark(white, black);
-  --card-color: var(--main-color);
+  --card-back: var(--back);
+  --card-color: var(--color);
   --card-head: hsl(#{base.$u-hue} 20% 80%);
   --card-head-active: #{hsl(base.$u-hue, 60%, 70%)};
   --card-head-text: black;

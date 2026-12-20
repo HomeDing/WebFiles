@@ -55,12 +55,25 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --hue: 220deg;
   --brand-color: hsl(var(--hue) 80% 30%);
 
-    // standard colors used for <html>
-  --back: light-dark(hsl(var(--hue) 2% 85%), hsl(var(--hue) 2% 10%));
-  --color: light-dark(hsl(var(--hue) 0 10%), hsl(var(--hue) 0 90%));
+  --brand-50: hsl(var(--hue) 100% 98%); // #f4f8ff;
+  --brand-100: hsl(var(--hue) 76% 93%); // #E0E9FB;
+  --brand-200: hsl(var(--hue) 72% 85%); // #BDD0F4;
+  --brand-300: hsl(var(--hue) 65% 74%); // #92AEE8;
+  --brand-400: hsl(var(--hue) 57% 59%); // #5d84d2;
+  --brand-500: hsl(var(--hue) 50% 50%); // #406abf;
+  --brand-600: hsl(var(--hue) 59% 43%); // #2e58af;
+  --brand-700: hsl(var(--hue) 58% 37%); // #284C95;
+  --brand-800: hsl(var(--hue) 57% 31%); // #22407C;
+  --brand-900: hsl(var(--hue) 50% 27%); // #223967;
+  --brand-950: hsl(var(--hue) 47% 18%); // #182743;
 
-  --link-color: light-dark(hsl(220deg 90% 40%), hsl(220deg 90% 60%));
-  --link-color-hover: light-dark(hsl(170deg 90% 40%), hsl(170deg 90% 60%));
+
+  // standard colors used for <html>
+  --back: light-dark(var(--brand-100), var(--brand-900));
+  --color: light-dark(var(--brand-950), var(--brand-100));
+
+  --link-color: light-dark(var(--brand-800), var(--brand-200));
+  --link-color-hover: light-dark(hsl(150deg 57% 31%), hsl(150deg 72% 85%));
 
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);

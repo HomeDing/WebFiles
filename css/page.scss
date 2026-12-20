@@ -29,8 +29,9 @@ $u-sidebar-width: 14em;
   --header-color: var(--color);
 
   // --main-back: light-dark(white, black);
-  --main-back: light-dark(hsl(#{base.$u-hue} 0 90%), hsl(#{base.$u-hue} 0 10%));
-  --main-color: var(--color);
+  // --main-back: light-dark(hsl(#{base.$u-hue} 0 90%), hsl(#{base.$u-hue} 0 10%));
+  --main-back: light-dark(var(--brand-50), var(--brand-950));
+   --main-color: var(--color);
   --main-width: #{$u-main-width};
 
   --navbar-back: #{base.$u-primary};
