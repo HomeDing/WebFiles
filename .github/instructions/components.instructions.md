@@ -244,7 +244,7 @@ node app.js -m=false -d -c=<case>   # simulator on http://localhost:3123/board.h
 
 ## 7. Migration inventory (remaining legacy widgets → SFC)
 
-Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`, `dstime`, `ntptime`, `rfsend`.
+Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`, `dstime`, `ntptime`, `rfsend`, `pwmout`.
 
 Use `docu/convertWidgets.md` as the official procedure:
 
@@ -282,7 +282,7 @@ Suggested order: template-only cards first, then behavioral widgets, then the di
 | Legacy `ValueWidget` (`u-is="value"`) | Removed | No active selector remains: `board.htm` uses `hdw-value`, while `ding.htm`'s `u-control="value"` template uses `generic` and nested `input`. |
 | `InputWidget` (`input`, nested `u-is="input"`) | `hdw-input` (UComponent) or `hdw-onoff` | Range/switch/checkbox, `.up`/`.down` buttons, toggle. Emit a bubbling `change` so that HDWGeneric's `onchange` dispatches it. |
 | `SelectWidget` (`select`) | `hdw-select` | Migrated for the bulb scene selector; reads nested options from DataHub and dispatches `index` on change. |
-| `PWMoutWidget` (`pwmout`) | `hdw-pwmout` | `.ux-levelbar` border-bottom-width proportional to value/range. |
+| `PWMoutWidget` (`pwmout`) | `hdw-pwmout` | Migrated; uses `u-vmeter` to display the value relative to the configured range. |
 | `BL0937Widget` (`bl0937`) | `hdw-bl0937` | Shows the current or the voltage row depending on `mode`. Mode switch action. |
 | `ColorWidget` (`color`) | `hdw-color` | Migrated for the bulb color card. Preserves `wwrrggbb` normalization, color/white/brightness/duration actions, and `config=wrgb` white controls using DataHub. |
 | `DSTimeWidget` (`dstime`) | `hdw-dstime` | Migrated; the set button sends browser-local `time`, and the browser-time interval is cleared on disconnect. |
@@ -343,7 +343,7 @@ Integration checklist: which files to update when adding a component, and when t
 Verification: the npm commands, the local device simulator, and a browser checklist.
 Migration plan for every remaining widget, in three waves:
 Wave 1: the template-only cards.
-Wave 2: the remaining widgets with behavior (timer, input, pwmout, bl0937, modal), with the behavior each must keep.
+Wave 2: the remaining widgets with behavior (timer, input, bl0937, modal), with the behavior each must keep.
 Wave 3: the display family last.
 Fix these first: while reading the code I found gaps that the migrated widgets would trip over. The skill lists them as things to fix before migrating:
 
