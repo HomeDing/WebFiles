@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './board-fixture.js';
 
 test('RF senders show configured actions and send on and off values', async ({ page, request }) => {
   const errors = [];

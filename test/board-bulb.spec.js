@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './board-fixture.js';
 
 test('bulb board renders DataHub-backed cards and dispatches bulb actions', async ({ page }) => {
   const errors = [];

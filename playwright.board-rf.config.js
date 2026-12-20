@@ -13,10 +13,4 @@ export default defineConfig({
     channel: 'msedge',
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: `node.exe .\\app.js --case=rf --port=${port}`,
-    url: `${baseURL}/api/state`,
-    reuseExistingServer: false,
-    timeout: 30000,
-  },
 });

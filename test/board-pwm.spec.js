@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './board-fixture.js';
 
 test('PWM cards display simulator values with a meter on the right', async ({ page, request }) => {
   const errors = [];

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './board-fixture.js';
 
 test('time cards render system state and DSTime sends browser time', async ({ page }) => {
   const errors = [];

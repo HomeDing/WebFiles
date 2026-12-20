@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from './board-fixture.js';
 
 test('renders DHT cards and synchronizes data hub updates', async ({ page }) => {
   const errors = [];
