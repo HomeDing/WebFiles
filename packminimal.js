@@ -114,12 +114,12 @@ logInfo(`Starting...`);
 // array with files that get copied as they are
 const assets = [
   { m: 'xml', src: 'browserconfig.xml' },
-  { m: 'json', src: 'site.min.webmanifest', tar: 'site.webmanifest'},
+  { m: 'json', src: 'site.min.webmanifest', tar: 'site.webmanifest' },
   { m: 'xml', src: 'favicon.svg' },
   // { m: 'xml', src: 'icons-mini.svg', tar:'icons.svg'},
   { m: 'css', src: 'css/iot.scss', tar: 'iotstyle.css' },
+  { m: 'm', src: 'board.htm' },
   { m: 'js', src: 'micro-mini.js', tar: 'micro.js' },
-  { m: 'm', src: 'ding.htm' },
   { m: 'm', src: 'microide.htm' },
   { m: 'm', src: 'updateicons.min.htm', tar: 'updateicons.htm' }
 ];

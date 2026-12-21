@@ -142,7 +142,6 @@ const assets = [
   { m: 'm', src: 'board.htm' },
   { m: 'm', src: 'board-new.htm' },
   { m: 'm', src: 'board-templates.htm' },
-  { m: 'm', src: 'ding.htm' },
   { m: 'c', src: 'elements.json' },
   { m: 'm', src: 'log.htm' },
   { m: 'm', src: 'panel.htm' },
