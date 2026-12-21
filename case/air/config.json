@@ -20,10 +20,25 @@
   },
   "dht": {
     "on": {
-      "title": "DHT22 sensor"
+      "title": "DHT22 sensor",
+      "readtime": "60s",
+      "ontemperature": "log/temp?value=$v,reference/temp?value=$v",
+      "onhumidity": "log/hum?value=$v"
+    }
+  },
+  "dallas": {
+    "s2": {
+      "title": "Dallas sensor",
+      "temperature": "21.50",
+      "readtime": "60s"
     }
   },
   "log": {
+    "temp": {
+      "description": "Temperature log",
+      "filename": "/log-temp.txt",
+      "linetype": "bezier"
+    },
     "aq": {
       "description": "Air Quality Log",
       "filename": "/aq.txt",
@@ -37,6 +52,36 @@
     "pm": {
       "filename": "/pmlog.txt",
       "description": "PM Log"
+    }
+  },
+  "reference": {
+    "temp": {
+      "title": "Target temperature",
+      "reference": "20",
+      "value": "21",
+      "inverse": "true",
+      "onreference": "digitalout/heater?value=$v"
+    }
+  },
+  "digitalout": {
+    "heater": {
+      "title": "Heater",
+      "pin": "D0",
+      "inverse": "true"
+    }
+  },
+  "value": {
+    "target": {
+      "title": "Target temperature",
+      "min": "12",
+      "max": "40",
+      "value": "21",
+      "onvalue": "reference/temp?reference=$v"
+    }
+  },
+  "button": {
+    "manual": {
+      "title": "Manual"
     }
   }
 }

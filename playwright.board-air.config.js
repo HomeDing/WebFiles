@@ -5,12 +5,13 @@ const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: './test',
-  testMatch: 'board-dht.spec.js',
+  testMatch: 'board-air.spec.js',
   workers: 1,
   use: {
     baseURL,
     browserName: 'chromium',
     channel: 'msedge',
+    timezoneId: 'UTC',
     trace: 'retain-on-failure',
   },
 });

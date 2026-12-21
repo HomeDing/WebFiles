@@ -51,6 +51,45 @@ test('time cards render system state and DSTime sends browser time', async ({ pa
   expect(errors).toEqual([]);
 });
 
+test('timer card renders configuration and sends timer actions', async ({ page }) => {
+  await page.goto('/board.htm');
+  const timer = page.locator('#panl hdw-timer[microid="/timer/main"]');
+  await expect(timer).toHaveCount(1);
+  await expect(timer.locator('input[value="timer"]')).toBeChecked();
+
+  await timer.evaluate(element => {
+    const bar = element.querySelector('.u-bar');
+    bar.style.width = '400px';
+  });
+  await page.evaluate(() => {
+    window.datahub.publish('timer.main', {
+      waittime: '10',
+      pulsetime: '20',
+      cycletime: '40',
+      time: '15',
+      mode: 'timer',
+      value: 1
+    });
+  });
+  await expect(timer.locator('.pulse')).toHaveCSS('left', '100px');
+  await expect(timer.locator('.pulse')).toHaveCSS('width', '200px');
+  await expect(timer.locator('.current')).toHaveCSS('width', '150px');
+
+  const modeAction = page.waitForRequest(request => {
+    const url = new URL(request.url());
+    return url.pathname === '/api/state/timer/main' && url.searchParams.get('mode') === 'on';
+  });
+  await timer.locator('input[value="on"]').check();
+  await modeAction;
+
+  const startAction = page.waitForRequest(request => {
+    const url = new URL(request.url());
+    return url.pathname === '/api/state/timer/main' && url.searchParams.get('start') === '1';
+  });
+  await timer.locator('button[u-action="start"]').click();
+  await startAction;
+});
+
 test('DSTime clears its clock timer on disconnect and restarts it on reconnect', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2031-02-03T04:05:06Z'));
   await page.goto('/board.htm#sys=true');

@@ -42,6 +42,33 @@
     "humidity": "33.35",
     "pressure":"99.784",
     "gas":"72724"
+  },
+  "dallas/s2": {
+    "active": "true",
+    "temperature": "21.50"
+  },
+  "log/temp": {
+    "active": "true",
+    "value": "21.50"
+  },
+  "reference/temp": {
+    "active": "true",
+    "reference": "20",
+    "value": "21"
+  },
+  "digitalout/heater": {
+    "active": "true",
+    "value": "0"
+  },
+  "value/target": {
+    "active": "true",
+    "value": "21",
+    "min": "12",
+    "max": "40"
+  },
+  "button/manual": {
+    "active": "true",
+    "title": "Manual"
   }
 
 }

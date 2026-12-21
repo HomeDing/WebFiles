@@ -20,8 +20,8 @@
   <script src="/sfc/loader.js"></script>
   <script>
     window.boardComponentsLoaded = window.loadComponent('board-bundle.sfc', '/')
-    // .then(() => window.loadComponent('hdw-generic', '/hdw'))
-    ;
+      // .then(() => window.loadComponent('hdw-generic', '/hdw'))
+      ;
   </script>
   <style>
     svg.setconfig {
@@ -108,7 +108,8 @@
       <div class="block form-grid">
         <label>mode:</label><output u-text="mode"></output>
         <label>duration:</label>
-        <div><input type="range" max="20000" step="100" u-value="duration" u-units="ms"><output u-value="duration"></output></div>
+        <div><input type="range" max="20000" step="100" u-value="duration" u-units="ms"><output
+            u-value="duration"></output></div>
         <label>Effect Length:</label>
         <div><input type="range" max="255" u-value="effectlength"><output u-value="effectlength"></output></div>
       </div>
@@ -188,6 +189,25 @@
       </div>
     </div>
 
+    <div class="card" u-control="dallas" id="${id}" microID="${id}" u-is="generic">
+      <u-include ref="#cardHeader"></u-include>
+      <hr />
+      <div class="main" style="display: flex;">
+        <div style="flex: 1">
+          <div style="font-size: 2rem"><span u-text="temperature"></span>&deg;C</div>
+          <div>Temperature</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Display -->
+
+    <div class="card" u-control="displaylcd" u-is="generic" microID="${id}">
+      <div class="main">
+        <div class="display" grid="10" style="height: 2em;width: 20ch;font-family: monospace"></div>
+      </div>
+    </div>
+
   </div>
 
   <script type="module">
@@ -242,7 +262,7 @@
           if (path.split('/').length === 3) createCard(path);
           return;
         }
-          datahub.publish(path.replace(/^\/+/, '').replaceAll('/', '.').toLowerCase(), { [key]: value });
+        datahub.publish(path.replace(/^\/+/, '').replaceAll('/', '.').toLowerCase(), { [key]: value });
       });
     }
 
@@ -340,7 +360,6 @@
       var pState = fetchJSON('/api/state').then(json => uElements.state = json);
 
       params = getHashParams({ sys: false });
-      var p0 = micro.loadFile('/board-templates.htm');
 
       // create new card
       datahub.subscribe('*.*', function(path, value) {
@@ -354,7 +373,7 @@
         document.querySelector("meta[name=application-name]").content = value;
       });
 
-      Promise.all([p0, p2, p3, p4, pState]).then(function() {
+      Promise.all([p2, p3, p4, pState]).then(function() {
         if (uElements.env) {
           hub.write('env', JSON.stringify(uElements.env));
           publishData(datahub, uElements.env);

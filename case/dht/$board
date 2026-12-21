@@ -1,8 +1,0 @@
-{"device/0": {"active":"true","name":"newnode","title":"","description":"plain nodemcu","safemode":"false","sd":"true","nextboot":"20731"},
-"ota/0": {"active":"true"},
-"ssdp/0": {"active":"true"},
-"ntptime/0": {"active":"true","now":"2020-07-21 13:14:18"},
-"dht/on": {"active":"true","temperature":"21.40","humidity":"49.20"},
-"log/temp": {"active":"true","value":"40.40"},
-"log/hum": {"active":"true","value":"19.20"},
-"value/target":{"active":"true","value":"40"}}

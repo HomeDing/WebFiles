@@ -22,6 +22,7 @@ hdw\hdw-value
 hdw\hdw-air
 hdw\hdw-reference
 hdw\hdw-schedule
+hdw\hdw-timer
 hdw\hdw-switch
 hdw\hdw-digitalvalue
 hdw\hdw-onoff

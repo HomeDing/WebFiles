@@ -1,0 +1,77 @@
+<!--
+  File: hdw-timer.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for timer elements: display progress and control timer mode.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <form method="dialog" class="main">
+    <span class="u-bool ux-value" u-active="value"></span>
+    <fieldset class="block btn-group">
+      <legend>Mode</legend>
+      <label><input name="mode" u-value="mode" type="radio" value="off">Off</label>
+      <label><input name="mode" u-value="mode" type="radio" value="on">On</label>
+      <label><input name="mode" u-value="mode" type="radio" value="timer">Timer</label>
+    </fieldset>
+    <div class="u-bar">
+      <span class="pulse"></span>
+      <span class="current"></span>
+    </div>
+  </form>
+  <div class="footer form-actions">
+    <button u-action="start" value="1">Start</button>
+    <button u-action="next" value="1">Next</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWTimer extends HDWGeneric {
+    _waitTime = 0;
+    _pulseTime = 0;
+    _cycleTime = 0;
+    _time = 0;
+
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._bar = this.querySelector('.u-bar');
+      if (!this._bar) throw new Error('hdw-timer requires a .u-bar element.');
+      super.connectedCallback();
+    }
+
+    toSeconds(value) {
+      const text = String(value).trim().toLowerCase();
+      if (text.endsWith('h')) return parseInt(text, 10) * 3600;
+      if (text.endsWith('m')) return parseInt(text, 10) * 60;
+      if (text.endsWith('s')) return parseInt(text, 10);
+      if (text.includes(':')) {
+        const parts = text.split(':').map(part => Number(part));
+        return parts.length === 3
+          ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+          : parts.length === 2 ? parts[0] * 60 + parts[1] : 0;
+      }
+      return Number(text) || 0;
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'waittime') this._waitTime = this.toSeconds(value);
+      else if (key === 'pulsetime') this._pulseTime = this.toSeconds(value);
+      else if (key === 'cycletime') this._cycleTime = this.toSeconds(value);
+      else if (key === 'time') this._time = this.toSeconds(value);
+
+      if (this._cycleTime < this._waitTime + this._pulseTime) {
+        this._cycleTime = this._waitTime + this._pulseTime;
+      }
+
+      if (this._cycleTime > 0 && this._bar) {
+        const scale = this._bar.clientWidth / this._cycleTime;
+        const pulse = this._bar.querySelector('.pulse');
+        const current = this._bar.querySelector('.current');
+        pulse.style.left = Math.floor(this._waitTime * scale) + 'px';
+        pulse.style.width = Math.floor(this._pulseTime * scale) + 'px';
+        current.style.width = Math.floor(this._time * scale) + 'px';
+      }
+    }
+  }
+</script>

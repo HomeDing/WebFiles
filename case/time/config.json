@@ -1,1 +1,13 @@
-{}
+{
+  "timer": {
+    "main": {
+      "title": "Pump timer",
+      "mode": "timer",
+      "restart": "true",
+      "waittime": "10",
+      "pulsetime": "20",
+      "cycletime": "40",
+      "value": 0
+    }
+  }
+}

@@ -84,6 +84,34 @@ export class MockDHT extends VirtualBaseElement {
 } // MockReference
 
 
+export class MockDallas extends VirtualBaseElement {
+  private _nextRead = Date.now();
+  private _lastTemperature: string | undefined;
+  private _defaultConfig = { temperature: '21.50', readtime: 60 };
+
+  setConfig(bus: EventBusClass, config: { [key: string]: any }) {
+    super.setConfig(bus, config, this._defaultConfig);
+    this.state.temperature = String(this.config.temperature);
+  }
+
+  loop() {
+    const now = Date.now();
+    super.loop();
+
+    if (now > this._nextRead) {
+      const readTime = Number(String(this.config.readtime).replace(/s$/, '')) || 60;
+      this.state.temperature = String(this.config.temperature);
+      this._nextRead = now + readTime * 1000;
+    }
+
+    if (this.state.temperature !== this._lastTemperature) {
+      this.eventBus.queueEvents(this.config.ontemperature, this.state.temperature);
+      this._lastTemperature = this.state.temperature;
+    }
+  }
+} // MockDallas
+
+
 export class MockValue extends VirtualBaseElement {
   private _defaultConfig = { step: 1, value: 0 };
 
@@ -196,12 +224,32 @@ export class MockRFCodes extends MockStandard {
 export class MockTimer extends VirtualBaseElement {
   restart = false;
   startTime = Date.now();
+  waitTime = 20;
+  pulseTime = 20;
+  cycleTime = 60;
 
   setConfig(bus: EventBusClass, config: { [key: string]: any }) {
     super.setConfig(bus, config);
     this.restart = Boolean(config.restart);
+    this.waitTime = this.durationToSeconds(config.waittime ?? 20);
+    this.pulseTime = this.durationToSeconds(config.pulsetime ?? 20);
+    this.cycleTime = this.durationToSeconds(config.cycletime ?? 60);
+    this.cycleTime = Math.max(this.cycleTime, this.waitTime + this.pulseTime);
     this.state.value = config.value || 0;
     this.state.mode = config.mode || 'timer';
+  }
+
+  durationToSeconds(value: unknown): number {
+    const text = String(value).trim().toLowerCase();
+    if (text.endsWith('h')) return parseInt(text, 10) * 3600;
+    if (text.endsWith('m')) return parseInt(text, 10) * 60;
+    if (text.endsWith('s')) return parseInt(text, 10);
+    if (text.includes(':')) {
+      const parts = text.split(':').map(part => Number(part));
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+    }
+    return Number(text) || 0;
   }
 
   async doAction(action: { [key: string]: any }) {
@@ -221,13 +269,13 @@ export class MockTimer extends VirtualBaseElement {
     } else {
       const d = (Date.now() - this.startTime) / 1000;
       this.state.time = d;
-      if (d < 20) {
+      if (d < this.waitTime) {
         this.state.value = 0;
-      } else if (d < 40) {
+      } else if (d < this.waitTime + this.pulseTime) {
         this.state.value = 1;
       } else {
         this.state.value = 0;
-        if ((d > 60) && (this.restart)) {
+        if ((d > this.cycleTime) && (this.restart)) {
           this.startTime = Date.now();
         }
       }
@@ -266,8 +314,10 @@ export function register(registry: RegistryClass) {
   registry.registerType('ntptime', MockTime);
   registry.registerType('reference', MockReference);
   registry.registerType('dht', MockDHT);
+  registry.registerType('dallas', MockDallas);
 
   registry.registerType('switch', MockSwitch);
+  registry.registerType('button', MockStandard);
   registry.registerType('value', MockValue);
   registry.registerType('timer', MockTimer);
 

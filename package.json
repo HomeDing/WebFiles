@@ -50,7 +50,7 @@
     "build": "npm run build:ts && npm run build:ts-mini && npm run build:css && npm run build:server",
     "full-test": "npm audit && npm run typecheck:ts && npm run test:css",
     "test": "npm run typecheck:ts && npm run test:css",
-    "test:board:dht": "playwright test --config playwright.board-dht.config.js",
+    "test:board:air": "playwright test --config playwright.board-air.config.js",
     "test:board:bulb": "playwright test --config playwright.board-bulb.config.js",
     "test:board:time": "playwright test --config playwright.board-time.config.js",
     "test:board:rf": "playwright test --config playwright.board-rf.config.js",

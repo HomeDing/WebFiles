@@ -61,7 +61,7 @@ rendered UI while moving component-specific layout and behavior into the SFC.
 - Run the relevant Node.js case server and test the actual case `env.json`/`config.json`.
 - Check initial hub replay, live data updates, multiple instances, one visible
   aggregated card, no-data behavior, and the action request/response.
-- Run `npm run test:board:dht` for the DHT board integration tests.  They require
+- Run `npm run test:board:air` for the air board integration tests.  They require
   Microsoft Edge and start their own simulator on port 3123; stop any existing server on
   that port first, or set `BOARD_TEST_PORT` to an available port.  Name additional board
   test scripts `test:board:<case>`.

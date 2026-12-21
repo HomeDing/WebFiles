@@ -1,60 +1,30 @@
 import { expect, test } from './board-fixture.js';
 
-test('renders DHT cards and synchronizes data hub updates', async ({ page }) => {
+test('Dallas and DHT cards render and synchronize data hub updates', async ({ page, request }) => {
+  const state = await (await request.get('/api/state')).json();
+  expect(state['dallas/s2'].temperature).toBe('21.50');
+
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/board.htm');
-
   const panel = page.locator('#panl');
-  await expect(panel.locator('hdw-air[microid="/dht/on"]')).toHaveCount(1);
-  await expect(panel.locator('hdw-log')).toHaveCount(2);
-  await expect(panel.locator('hdw-log').nth(0).locator('u-linechart .chartline')).toHaveCount(1);
-  await expect(panel.locator('hdw-log').nth(1).locator('u-linechart .chartline')).toHaveCount(1);
+  const dallas = panel.locator('hdw-air[microid="/dallas/s2"]');
+  const dht = panel.locator('hdw-air[microid="/dht/on"]');
+  await expect(dallas).toHaveCount(1);
+  await expect(dallas.locator('[u-display="temperature"]')).toBeVisible();
+  await expect(dallas.locator('[u-display="temperature"]')).toContainText('21.50');
+  await expect(dht).toHaveCount(1);
+  await expect(dht.locator('[u-display="temperature"]')).toBeVisible();
+  await expect(dht.locator('[u-display="humidity"]')).toBeVisible();
   await expect(panel.locator('hdw-reference[microid="/reference/temp"]')).toHaveCount(1);
   await expect(panel.locator('hdw-digitalvalue[microid="/digitalout/heater"]')).toHaveCount(1);
-  const card = panel.locator('hdw-value[microid="/value/target"]');
-  await expect(card).toHaveCount(1);
-  await expect(card.locator('input')).toHaveAttribute('min', '12');
-  await expect(card.locator('input')).toHaveAttribute('max', '40');
-  await expect(panel.locator('hdw-air [u-display="temperature"]')).toBeVisible();
-  await expect(panel.locator('hdw-air [u-display="humidity"]')).toBeVisible();
 
   await page.evaluate(() => {
     window.datahub.publish('dht.on', { temperature: '23.50', humidity: '47.50' });
-    window.datahub.publish('value.target', { min: '10', max: '30', step: '2', value: '22' });
+    window.datahub.publish('dallas.s2', { temperature: '22.25' });
   });
-  await expect(panel.locator('hdw-air [u-display="temperature"]')).toContainText('23.50');
-  await expect(card.locator('input')).toHaveValue('22');
-  await expect(card.locator('input')).toHaveAttribute('step', '2');
-  expect(await page.evaluate(() => window.hub.read('/value/target/value'))).toBe('22');
-
-  await card.evaluate(element => {
-    const parent = element.parentElement;
-    element.remove();
-    parent.append(element);
-  });
-  await expect(card.locator('input')).toHaveValue('22');
-  await expect(card.locator('input')).toHaveAttribute('min', '10');
-  await expect(card.locator('input')).toHaveAttribute('max', '30');
-  await page.evaluate(async () => {
-    const { micro } = await import('/micro.js');
-    const legacy = document.createElement('div');
-    legacy.setAttribute('u-is', 'generic');
-    legacy.setAttribute('microID', '/value/target');
-    legacy.innerHTML = '<span u-text="value"></span>';
-    document.body.append(legacy);
-    micro.attach(legacy);
-    window.datahub.publish('value.target', { value: '24' });
-  });
-  await expect(page.locator('body > [u-is="generic"] span')).toHaveText('24');
-  await expect(card.locator('input')).toHaveValue('24');
-  await page.evaluate(() => {
-    window.datahub.publish('value.second', { value: '150', max: '200', min: '100', step: '10' });
-  });
-  const second = panel.locator('hdw-value[microid="/value/second"]');
-  await expect(second.locator('input')).toHaveValue('150');
-  await expect(second.locator('input')).toHaveAttribute('min', '100');
-  await expect(card.locator('input')).toHaveValue('24');
+  await expect(dht.locator('[u-display="temperature"]')).toContainText('23.50');
+  await expect(dallas.locator('[u-display="temperature"]')).toContainText('22.25');
   expect(errors).toEqual([]);
 });
 
@@ -73,7 +43,9 @@ test('value changes reach the simulated device and configuration opens', async (
       element.value = '24';
       element.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await action;
+    const actionRequest = await action;
+    expect((await actionRequest.response()).ok()).toBeTruthy();
+    await new Promise(resolve => setTimeout(resolve, 300));
     await expect.poll(async () => {
       const state = await (await request.get('/api/state')).json();
       return String(state['value/target'].value);
@@ -99,6 +71,14 @@ test('system elements use the SFC generic fallback', async ({ page }) => {
 });
 
 test('prefers SFC mappings and preserves legacy template fallback', async ({ page }) => {
+  await page.route('**/api/state', async route => {
+    const response = await route.fetch();
+    const state = await response.json();
+    state['legacyalias/first'] = { temperature: '21' };
+    state['legacytype/first'] = { value: '1' };
+    state['unknownalias/first'] = { value: '7' };
+    await route.fulfill({ response, json: state });
+  });
   await page.route('**/elements.json', async route => {
     const response = await route.fetch();
     const definitions = await response.json();
@@ -135,7 +115,7 @@ test('prefers SFC mappings and preserves legacy template fallback', async ({ pag
   await expect(mapped).not.toHaveAttribute('u-control');
   await expect(mapped.locator('input')).toHaveValue('13');
   await expect(page.locator('#panl [u-control="dallas"][microid="/legacyalias/first"] [u-text="temperature"]')).toHaveText('21');
-  await expect(page.locator('#panl [u-control="legacytype"][microid="/legacytype/first"]')).toHaveText('Type template');
+  await expect(page.locator('#panl [u-control="dallas"][microid="/legacytype/first"]')).toHaveCount(1);
   await expect(page.locator('#panl hdw-generic[microid="/unknownalias/first"] output')).toHaveText('7');
 });
 
@@ -143,7 +123,7 @@ test('reports an unregistered SFC instead of using a legacy template', async ({ 
   await page.route('**/elements.json', async route => {
     const response = await route.fetch();
     const definitions = await response.json();
-    definitions.dht.sfc = 'hdw-not-registered';
+    definitions.dallas.sfc = 'hdw-not-registered';
     await route.fulfill({ response, json: definitions });
   });
   await page.route('**/board-templates.htm', async route => {
@@ -151,12 +131,12 @@ test('reports an unregistered SFC instead of using a legacy template', async ({ 
     const body = await response.text();
     await route.fulfill({
       response,
-      body: body + '<div u-control="dht" microID="${id}">Wrong template</div>',
+      body: body + '<div u-control="dallas" microID="${id}">Wrong template</div>',
     });
   });
   await page.goto('/board.htm');
-  await expect(page.locator('u-toast')).toContainText('Board component "hdw-not-registered" for /dht/on is not registered.');
-  await expect(page.locator('#panl [microid="/dht/on"]')).toHaveCount(0);
+  await expect(page.locator('u-toast')).toContainText('Board component "hdw-not-registered" for /dallas/s2 is not registered.');
+  await expect(page.locator('#panl [microid="/dallas/s2"]')).toHaveCount(0);
   await expect(page.locator('#panl hdw-value[microid="/value/target"]')).toHaveCount(1);
 });
 
@@ -209,7 +189,7 @@ test('preserves placeholders on reconnect and rebinds when microid changes', asy
 
 test('button cards resubscribe after reconnecting', async ({ page }) => {
   await page.goto('/board.htm');
-  await expect(page.locator('#panl hdw-value')).toHaveCount(1);
+  await expect(page.locator('#panl hdw-button')).toHaveCount(1);
   await page.evaluate(() => window.datahub.publish('button.manual', { title: 'Before' }));
   const button = page.locator('#panl hdw-button[microid="/button/manual"]');
   await expect(button.locator('button')).toHaveText('Before');

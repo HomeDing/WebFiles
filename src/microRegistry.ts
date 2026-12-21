@@ -25,28 +25,6 @@ export class MicroRegistry {
     window.addEventListener('DOMContentLoaded', this.init.bind(this));
   }
 
-  /**
-   * Load html templates into container.
-   * @param {string} url file with templates
-   */
-  loadFile(url: string): Promise<void> {
-    // const scope = this;
-
-    const ret = fetch(url)
-      .then(raw => raw.text())
-      .then(htm => {
-        const f = document.createRange().createContextualFragment(htm);
-
-        if (!this._tco) { this._tco = document.getElementById('u-templates'); }
-        if (!this._tco) { this._tco = createHTMLElement(document.body, 'div', { id: 'u-templates' }); }
-
-        if (this._tco) {
-          this._tco.appendChild(f);
-        }
-      });
-    return ret;
-  } // loadFile()
-
   // extend the element by the registered behavior mixin.
   // The "u-is" attribute specifies what mixin should be used.
   attach(elem: HTMLElement): void {

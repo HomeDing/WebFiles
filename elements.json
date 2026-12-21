@@ -51,7 +51,6 @@
   },
 
   "and": {
-    "ui": "digitalvalue",
     "sfc": "hdw-digitalvalue",
     "properties": ["invert"],
     "actions": ["value[n]"],
@@ -59,7 +58,6 @@
   },
 
   "or": {
-    "ui": "digitalvalue",
     "sfc": "hdw-digitalvalue",
     "properties": ["invert"],
     "actions": ["value[n]"],
@@ -74,14 +72,12 @@
   },
 
   "digitalin": {
-    "ui": "digitalvalue",
     "sfc": "hdw-digitalvalue",
     "properties": ["pin", "invert", "pullup"],
     "events": ["onvalue", "onhigh", "onlow"]
   },  
   
   "digitalout": {
-    "ui": "digitalvalue",
     "sfc": "hdw-digitalvalue",
     "properties": ["pin", "invert"],
     "actions": ["on", "off", "value"]
@@ -93,7 +89,6 @@
   },
 
   "touch": {
-    "ui": "digitalvalue",
     "sfc": "hdw-digitalvalue",
     "properties": ["pin", "reference"],
     "events": ["onvalue", "onhigh", "onlow"]
@@ -224,19 +219,18 @@
   },
 
   "display":{
-    "ui": "display",
     "sfc": "hdw-display",
     "properties": ["width", "height", "rotation", "busmode", "address", "spimosi", "spimiso", "spiclk", "cspin", "dcpin", "color", "background", "border", "invert", "resetpin", "lightpin"],
     "actions" : ["brightness", "page", "addpage", "clear"],
     "events": ["onpage"]
   },
 
-  "displayssd1306":{ "extends": "display", "ui": "display", "sfc": "hdw-display" },
-  "displaysh1106": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
-  "displayst7735": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
-  "displayst7789": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
-  "displayst7796": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
-  "displaygc9a01": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displayssd1306":{ "extends": "display", "sfc": "hdw-display" },
+  "displaysh1106": { "extends": "display", "sfc": "hdw-display" },
+  "displayst7735": { "extends": "display", "sfc": "hdw-display" },
+  "displayst7789": { "extends": "display", "sfc": "hdw-display" },
+  "displayst7796": { "extends": "display", "sfc": "hdw-display" },
+  "displaygc9a01": { "extends": "display", "sfc": "hdw-display" },
 
   "displaytouchcst816": { "icon": "default", "sys": "true",
     "properties": ["address", "width", "height", "rotation", "interruptpin", "resetpin"],
@@ -252,7 +246,7 @@
     "properties": ["width", "height", "rotation", "interruptpin", "resetpin"]
   },
 
-  "displayesp32panel": { "extends": "display", "ui": "display", "sfc": "hdw-display" },
+  "displayesp32panel": { "extends": "display", "sfc": "hdw-display" },
 
   "tm1637": {
     "properties": ["datapin", "clockpin"],
@@ -279,42 +273,42 @@
     "events": ["onvoltage", "oncurrent", "onpower"]
   },  
 
-  "dht": { "extends": "sensor", "ui": "air", "sfc": "hdw-air",
+  "dht": { "extends": "sensor", "sfc": "hdw-air",
     "properties": ["pin", "type", "powerpin", "powerinvert"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "aht20": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "aht20": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "am2320": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "am2320": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "sht20": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "sht20": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity"]
   },
 
-  "dallas": { "extends": "sensor", 
+  "dallas": { "extends": "sensor", "sfc": "hdw-air",
     "properties": ["pin"],
     "events": ["ontemperature"]
   },
 
-  "bme680": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "bme680": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity", "onpressure", "ongas"]
   },  
 
-  "bmp280": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "bmp280": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onpressure"]
   },  
 
-  "scd4x": { "extends": "sensor", "icon": "dht", "ui": "air", "sfc": "hdw-air",
+  "scd4x": { "extends": "sensor", "icon": "dht", "sfc": "hdw-air",
     "properties": ["address"],
     "events": ["ontemperature", "onhumidity", "onco2"]
   },
@@ -349,7 +343,7 @@
   },
 
   "my9291": {
-    "icon": "light", "ui": "light", "sfc": "hdw-light", "extends": "light",
+    "icon": "light", "sfc": "hdw-light", "extends": "light",
     "properties": ["datapin", "clockpin"]
   },
 
@@ -408,6 +402,7 @@
   },
 
   "timer": {
+    "sfc": "hdw-timer",
     "properties": ["mode", "waittime", "pulsetime", "cycletime", "restart"],
     "actions": ["start", "stop", "next"],
     "events": ["onon", "onoff", "onvalue"]
