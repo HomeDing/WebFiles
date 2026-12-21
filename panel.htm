@@ -79,6 +79,7 @@
 
 <body class="sitelayout fillscreen" style="--layout-gap:0">
   <u-toast></u-toast>
+  <u-datahub></u-datahub>
   <header>
     <h1>Flow Workspace</h1>
   </header>
@@ -122,14 +123,13 @@
   </main>
 
   <script type="module">
-    import { hub, micro, fetchJSON, fetchText, getHashParams, toBool } from '/micro.js';
-    window.hub = hub;
+    import { fetchJSON, fetchText, getHashParams, toBool } from '/micro.js';
     window.getHashParams = getHashParams;
     window.toBool = toBool;
 
     var params = getHashParams({ sys: false });
 
-    var allComponentsLoaded = window.loadComponent(['u-toast', 'u-form-json', 'u-form-dialog']);
+    var allComponentsLoaded = window.loadComponent(['u-datahub', 'u-toast', 'u-form-json', 'u-form-dialog']);
 
     // calc the current event/mouse/touch position
     function getSVGPos(panel, evt) {
@@ -645,6 +645,8 @@
 
     // create / update all svg objects edges to current position of nodes
     window.addEventListener('load', async function() {
+      await allComponentsLoaded;
+
       // get configuration data
       var p2 = fetchJSON('/elements.json').then(json => uElements.defs = json);
       var p3 = fetchJSON('/env.json').then(json => uElements.env = json);
@@ -653,8 +655,8 @@
 
       // start when all data is available
       Promise.all([p2, p3, p4, p5]).then(function() {
-        hub.write('env', JSON.stringify(uElements.env));
-        hub.write('config', JSON.stringify(uElements.config));
+        window.datahub.publish('env', uElements.env);
+        window.datahub.publish('config', uElements.config);
         createNodes(uElements.env);
         createNodes(uElements.config);
 

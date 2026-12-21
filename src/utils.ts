@@ -1,7 +1,6 @@
 // some utils
 
 import { jsonFind, jsonLocate } from "./JsonParse";
-import { hub } from "./microHub";
 
 // convert a string to a boolean value where Boolean(v) doesn't cover everything.
 export function toBool(s: string | null) {
@@ -53,19 +52,22 @@ export function setAttr(el: HTMLElement, name: string, value: string) {
 
 /** find configuration file for the element (type/id) */
 export function findConfig(id: string): { fName: string, config: any } {
-  let c: any, config: any, fName: string;
+  const datahub = (window as any).datahub;
+  if (!datahub || typeof datahub.get !== 'function') {
+    throw new Error('findConfig requires u-datahub');
+  }
 
   // try a env configuration first
-  fName = '/env.json';
-  c = JSON.parse(hub.read('env'));
-  config = jsonFind(c, id);
+  let fName = '/env.json';
+  let c = datahub.get('env');
+  if (!c) c = {};
+  let config = jsonFind(c, id);
 
   if (!config) {
     // not a env configuration
     fName = '/config.json';
-    const r = hub.read('config');
-    console.log(r);
-    c = JSON.parse(r);
+    c = datahub.get('config');
+    if (!c) c = {};
     config = jsonLocate(c, id);
   }
 

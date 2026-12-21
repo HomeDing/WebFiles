@@ -72,20 +72,14 @@ This component groups configured scenes into one card.
           }
         });
         this._dataHub.replay('scene');
-      } else if (window.hub) {
-        this._hub = window.hub;
-        this._subId = this._hub.subscribe('/scene/*?*', this.newData.bind(this));
-        this._hub.replay(this._subId);
       } else {
-        throw new Error('hdw-scenes requires window.datahub or window.hub.');
+        throw new Error('hdw-scenes requires window.datahub.');
       }
     }
 
     disconnectedCallback() {
       if (this._dataHub && this._subId !== undefined) {
         this._dataHub.unsubscribe(this._subId);
-      } else if (this._hub && this._subId !== undefined) {
-        this._hub.unsubscribe(this._subId);
       }
       this._subId = undefined;
     }

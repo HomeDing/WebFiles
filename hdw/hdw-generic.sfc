@@ -106,15 +106,13 @@ board.
           });
         }
       } else {
-        this._dataHub = null;
-        this.subId = hub.subscribe(this._microid + '?*', this.newData.bind(this));
-        hub.replay(this.subId);
+        throw new Error('hdw-generic requires window.datahub.');
       }
     }
 
     _unsubscribeData() {
       if (this.subId !== undefined) {
-        (this._dataHub || hub).unsubscribe(this.subId);
+        this._dataHub?.unsubscribe(this.subId);
         this.subId = undefined;
       }
     }

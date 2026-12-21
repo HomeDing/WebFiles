@@ -8,3 +8,4 @@ desktop.ini
 certs
 /config.json
 sfc
+test-results/**

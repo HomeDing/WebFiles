@@ -88,8 +88,7 @@
   </template>
 
   <script type="module">
-    import { hub, micro, fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse, debounce } from '/micro.js';
-    window.hub = hub;
+    import { fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse, debounce } from '/micro.js';
     window.setAttr = setAttr;
     window.toBool = toBool;
     window.debounce = debounce;
@@ -116,21 +115,6 @@
     var sysObj = document.getElementById('sysButton');
     var params = { sys: false };
     var timer;
-
-    // Legacy controls still import this hub. Keep its cache synchronized from
-    // the data hub until those controls have been migrated.
-    function connectLegacyHub(datahub) {
-      datahub.subscribe('**', (path, value) => {
-        const parts = path.split('.');
-        if (value !== null && typeof value === 'object') {
-          hub.publishValue('/' + parts.join('/'), '', '');
-        } else if (parts.length > 1) {
-          const key = parts.pop();
-          const legacyPath = '/' + parts.join('/').replace(/\/(\d+)(?=\/|$)/g, '[$1]');
-          hub.publishValue(legacyPath, key, value == null ? '' : String(value));
-        }
-      });
-    }
 
     function publishData(datahub, object) {
       jsonParse(object, (path, key, value) => {
@@ -184,7 +168,6 @@
         ret = fetchText("./board-new.htm")
           .then(txt => {
             document.body.appendChild(document.createRange().createContextualFragment(txt));
-            document.querySelectorAll('[u-is]').forEach(el => micro.attach(el));
           });
       }
       return (ret);
@@ -225,7 +208,6 @@
     function loaded() {
       const datahub = window.datahub;
       if (!datahub) throw new Error('board requires u-datahub');
-      connectLegacyHub(datahub);
 
       // load templates from other file.
       var p2 = fetchJSON('/elements.json').then(json => uElements.defs = json);
@@ -249,7 +231,7 @@
 
       Promise.all([p2, p3, p4, pState]).then(function() {
         if (uElements.env) {
-          hub.write('env', JSON.stringify(uElements.env));
+          datahub.publish('env', uElements.env);
           publishData(datahub, uElements.env);
         }
 
@@ -259,7 +241,7 @@
           for (var t in c) for (var i in c[t]) {
             if (!c[t][i].title) c[t][i].title = t + '/' + i;
           }
-          hub.write('config', JSON.stringify(c));
+          datahub.publish('config', c);
           publishData(datahub, c);
         }
 

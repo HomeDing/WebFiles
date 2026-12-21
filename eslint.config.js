@@ -30,12 +30,9 @@ export default [
     },
     "languageOptions": {
       "globals": {
-        "micro": "readonly",
-        "MicroControl": "readonly",
         "toBool": "readonly",
         "toSeconds": "readonly",
         "createHTMLElement": "readonly",
-        "GenericWidgetClass": "readonly",
         "hub": "readonly",
         "jsonFind": "readonly",
         "updateState": "readonly",

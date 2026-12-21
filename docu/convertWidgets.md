@@ -33,9 +33,8 @@ rendered UI while moving component-specific layout and behavior into the SFC.
    the live shared instance; elements under `#u-templates` are not rendered controls.
 
 4. **Use the correct data hub and lifecycle.** `board.htm` publishes element data to the
-   SFC `window.datahub`; its paths and callbacks differ from the legacy `window.hub`.
-   The board mirrors updates to the legacy hub for widgets and dialogs not yet migrated.
-   Other pages can still use the legacy hub.  Initialize subscriptions only when the
+   SFC `window.datahub`; its paths and callbacks use dot notation.
+   Initialize subscriptions only when the
    component is live and its template DOM is ready; subscribe before reading current
    state, and unsubscribe on disconnect.  Keep SFC event-handler names lowercase, such
    as `onclick`.

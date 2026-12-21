@@ -15,7 +15,7 @@ This is a **hybrid monorepo**:
 
 1. **Device Discovery** → `server/Discover.ts` uses mDNS to locate HomeDing devices on the network
 2. **Config Proxy** → `server/ProxyElement.ts` and `server/MockElements.ts` map real device configs to UI
-3. **Client Rendering** → `src/micro.ts` (Widget registry) + `src/microHub.ts` (data pub/sub) render dynamic UIs from configs
+3. **Client Rendering** → `src/micro.ts` (utilities) + SFC `u-datahub` render dynamic UIs from configs
 4. **SFC Components** → Portal uses `/sfc/*.sfc` files (Web Components) for reusable UI pieces
 
 ## When to Look First
@@ -25,7 +25,7 @@ This is a **hybrid monorepo**:
 | Understand widget system   | `src/GenericWidget.ts`, `src/micro.ts`                     |
 | Portal server architecture | `server/HomeDingServer.ts`, `app.js`                       |
 | Style implementation       | `css/css.instructions.md`, `css/*.scss`                    |
-| Data publish/subscribe     | `src/microHub.ts`                                          |
+| Data publish/subscribe | `u-datahub.sfc` |
 | Device discovery           | `server/Discover.ts`                                       |
 | SFC (Web Components)       | `sfc/.github/copilot-instructions.md` (separate subsystem) |
 | Build pipeline             | `package.json` (scripts section)                           |
@@ -69,10 +69,7 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 ``` txt
 ├── src/                      # Client-side TypeScript → micro.js
-│   ├── micro.ts              # Widget registry & lifecycle
-│   ├── microHub.ts           # Data hub (pub/sub)
-│   ├── GenericWidget.ts      # Base widget class
-│   ├── *Widget.ts # Remaining specialized legacy widgets
+│   ├── micro.ts              # Public utilities and hub entry
 │   └── utils.ts              # Shared utilities
 ├── server/                   # Node.js Portal server
 │   ├── HomeDingServer.ts     # Main Express app + routing
@@ -93,16 +90,15 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 ## Core Conventions & Patterns
 
-### 1. Widget System (Client-Side Binding)
+### 1. Widget System (SFC)
 
-* **All interactive UI elements** extend `GenericWidgetClass` (decorator: `@MicroControl('name')`).
-* Widgets bind to HTML **attributes** (e.g., `u-text`, `u-value`, `u-active`, `u-action`) for declarative data binding.
-* Data changes propagate via **hub.subscribe()** (example: `hub.subscribe('device/light/led?*', handler)`).
-* Example from `src/GenericWidget.ts`: `u-text="key"` substitutes element text; `u-value="key"` updates input field value.
+* Interactive element cards are SFC components in `hdw/hdw-*.sfc`.
+* Cards bind to HTML attributes (e.g., `u-text`, `u-value`, `u-active`, `u-action`) for declarative data binding.
+* Data changes propagate via `window.datahub.subscribe()`.
 
 ### 2. Hub (Data Pub/Sub)
 
-* `window.hub` is a global singleton (see `src/microHub.ts`).
+* `window.datahub` is the shared singleton data store for SFC components.
 * Paths use `/` as delimiter (e.g., `device/0/light/led/value`).
 * **Subscribe patterns:** `device/0/light/*/value` (wildcard single segment), `device/**/value` (recursive).
 * Used to sync device state → UI and vice versa.
@@ -149,7 +145,7 @@ compatibility guidance are documented in [CSS implementation instructions](../cs
 ## Critical Files (Don't Break)
 
 * **`src/micro.ts`** — Widget registry initialization; breaking this breaks all UI binding.
-* **`src/microHub.ts`** — Data hub API (`publish`, `subscribe`, `get`); many components depend on exact behavior.
+* **`u-datahub.sfc`** — SFC data hub API (`publish`, `subscribe`, `get`, `replay`).
 * **`server/HomeDingServer.ts`** — Express app setup; affects all portal routing.
 
 ## Testing Before Merge
@@ -166,7 +162,7 @@ npm run build:css && npm run test:css        # SCSS lint
 
 ## Agent-Specific Guidelines
 
-1. **Preserve public APIs:** `window.hub` and `window.sfc` (from `/sfc/` subproject) are used by external configs and device code; breaking changes require version bump.
+1. **Preserve public APIs:** `window.datahub` and `window.sfc` (from `/sfc/` subproject) are used by external configs and device code; breaking changes require version bump.
 2. **Bundle size matters:** Device distributions must fit constraints (`dist` ≤ 1 MB, `dist-mini` ≤ 128 KB). Use `npm run pack:*` to check footprints.
 3. **mDNS discovery is optional:** Portal works with or without device discovery; keep
    `server/Discover.ts` changes backward compatible.

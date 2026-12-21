@@ -1,6 +1,6 @@
 ---
 name: homeding-webfiles-ui
-applyTo: "*.sfc,src/*Widget.ts, src/microRegistry.ts, src/microHub.ts"
+applyTo: "*.sfc,src/*Widget.ts"
 description: >-
   Implement, fix and migrate web UI components (cards/widgets) for the embedded webserver of HomeDing devices
   in the HomeDing/WebFiles repository. New components are Single File Components (SFC, mathertel/sfc) in
@@ -23,28 +23,27 @@ This skill covers the browser side of HomeDing devices: the files in
 
 | Part | Location | Role |
 | --- | --- | --- |
-| Legacy micro framework | `src/micro.ts`, `src/micro-mini.ts`, `src/microRegistry.ts`, `src/microHub.ts`, `src/*Widget.ts` | Built by esbuild into `micro.js` (full) / `micro-mini.js` (minimal). Provides the hub, template registry and `u-is` mixin widgets. |
+| Micro utilities | `src/micro.ts`, `src/micro-mini.ts` | Built by esbuild into `micro.js` (full) / `micro-mini.js` (minimal). Provides utilities; SFC components provide the current UI and data hub. |
 | SFC loader | `sfc/` (git submodule of mathertel/sfc), `sfc/loader.js` | `window.loadComponent(list, base)`, base class `UComponent`, generic `u-*` components. |
 | HomeDing SFC widgets | `hdw/hdw-*.sfc` | Cards for element types. `hdw-generic.sfc` (class `HDWGeneric`) is the base class. |
 | Bundle list | `board-sfc-list.txt` | Ordered list packed into `board-bundle.sfc` (`npm run sfc:board`). |
-| Dashboard page | `board.htm` (+ `board-templates.htm`, `board-new.htm`) | Creates cards from SFC mappings or legacy templates. |
+| Dashboard page | `board.htm` (+ `board-new.htm`) | Creates cards from SFC mappings or `hdw-generic`. |
 | Element metadata | `elements.json` | Per type: `sfc` (component tag), `ui` (legacy template name), `icon`, `sys`, `extends`, properties/actions/events. |
 | Styles | `css/*.scss` → `iotstyle.css` | Generated CSS. Never edit `iotstyle.css` / `docstyle.css` by hand. |
 | Simulator | `server/`, `app.js`, `case/<name>/` | Express portal that mocks the device (`env.json`, `config.json`, `$board` state). |
 
 ### Runtime flow on `board.htm`
 
-1. `board.htm` imports `micro.js` and exposes `window.hub`, `window.setAttr`, `window.toBool` and `window.debounce`.
+1. `board.htm` imports `micro.js` and exposes `window.setAttr`, `window.toBool` and `window.debounce`.
 2. `/sfc/loader.js` loads, then `window.boardComponentsLoaded = window.loadComponent('board-bundle.sfc', '/')` runs.
    `DOMContentLoaded` waits for this promise before it calls `loaded()`.
-3. `/api/state` is polled every 4 s and published to `window.datahub`; updates are mirrored to the legacy hub.
+3. `/api/state` is polled every 4 s and published to `window.datahub`.
    `window.updateState()` forces a refresh about 200 ms after an action.
 4. For every new element path without a `[microID="<path>"]` node, an explicit `elements.json[type].sfc` mapping
    creates that SFC directly, with `microid`, `id`, and `class="card"`. A missing registered component is reported.
    Elements marked `sys` are hidden unless the URL hash has `#sys=true`.
-5. Without an `sfc` mapping, the board calls `micro.insertTemplate` for the element type, then its `ui` name. It
-   creates `hdw-generic` if neither template exists. `insertTemplate` clones a `#u-templates [u-control]` host and
-   attaches the legacy `u-is` behavior. `u-control` is not needed on directly created SFCs.
+5. Without an `sfc` mapping, the board creates `hdw-generic` directly. `u-control` and `u-is` legacy template
+   infrastructure are no longer used.
 
 ### Data hubs
 
@@ -52,8 +51,7 @@ This skill covers the browser side of HomeDing devices: the files in
 - API: `subscribe(match, cb(path, key, value), replay = false)` returns an id, plus `replay(id)`, `unsubscribe(id)`,
   `publishObj(obj)`, `publishValue(path, key, value)`, `read(path)` and `write(path, key, value)`.
 - `board.htm` uses the SFC `window.datahub` with dot-separated paths and `(path, value)` callbacks. `HDWGeneric`
-  subscribes there, reads existing data after subscribing, and unsubscribes on disconnect. The board mirrors updates
-  into `window.hub` for legacy controls; other pages can still use the legacy hub directly.
+  subscribes there, reads existing data after subscribing, and unsubscribes on disconnect.
 
 ### Device REST API used by UI code
 
@@ -102,7 +100,7 @@ Rules:
    contains `/` an action URL with `${v}` replaced. It sends requests in sequence and calls `updateState()`. When you
    call `fetch` directly, **check `response.ok`** and report errors (for example with `u-toast`). Preserve action
    semantics and encode each value once.
-10. **Globals available on board pages:** `hub`, `datahub`, `toBool`, `setAttr`, `debounce` and `updateState`. Do not
+10. **Globals available on board pages:** `datahub`, `toBool`, `setAttr`, `debounce` and `updateState`. Do not
     depend on `getHashParams` (it is not global). Use `window.` explicitly if lint complains.
 11. **Logging:** use `console.debug` only (console/debugger statements are stripped when packing). Don't leave `debugger`.
 12. **Reuse u-components** from the shared bundle rather than writing your own: `u-include` (card header via
@@ -251,7 +249,7 @@ Use `docu/convertWidgets.md` as the official procedure:
 1. Understand the behavior.
 2. Move the markup into `<template light>`.
 3. Keep any special behavior, such as aggregation, inside the component.
-4. On `board.htm`, use `window.datahub`; retain the legacy hub fallback for other pages. Subscribe before reading
+4. On `board.htm`, use `window.datahub`. Subscribe before reading
    current data, unsubscribe on disconnect, and use lowercase handlers.
 5. Preserve the action URLs and check the responses.
 6. Update all integration points.
@@ -303,11 +301,11 @@ handle the case where the display card is created after the item card (wait for 
 
 When all rows are migrated:
 
-- `micro.ts` / `micro-mini.ts` keep only the hub, the template insertion and the utilities.
+- `micro.ts` / `micro-mini.ts` keep only the hub and utilities.
 - No `u-is` remains in `board*.htm`.
 - `GenericWidget.ts` and `microControls.ts` can be removed.
 
-The board already uses `window.datahub`; migrate other pages and retire the legacy hub separately.
+The board already uses `window.datahub`; no legacy hub remains.
 
 ## 8. Do / Don't
 
