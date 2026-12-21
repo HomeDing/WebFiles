@@ -442,9 +442,6 @@
         if (!obj) {
           obj = edgesGroup.ownerDocument.createElementNS("http://www.w3.org/2000/svg", 'path');
           edgesGroup.appendChild(obj);
-          // obj.addEventListener('click', function(evt) {
-          //   // how to delete an edge ?
-          // });
         }
         obj.setAttribute("d", `M ${aPos.x + 6},${aPos.y} C ${aPos.x + XPref},${aPos.y} ${ePos.x - XPref},${ePos.y} ${ePos.x - 18},${ePos.y} L ${ePos.x - 6},${ePos.y}`);
         return obj;
@@ -458,7 +455,6 @@
       shiftNodes() {
         for (let n = 0; n < ITERATE; n++) {
           if (!this.moveNodes()) {
-            console.log("shiftNodes:", n);
             break;
           }
         };
@@ -754,7 +750,6 @@
               value: '$v'
 
             };
-            // debugger;
             dlg.showModal(d).then(data => {
               console.debug('panel', 'action dialog result', data);
 

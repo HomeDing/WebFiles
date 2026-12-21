@@ -33,7 +33,6 @@ export default [
         "toBool": "readonly",
         "toSeconds": "readonly",
         "createHTMLElement": "readonly",
-        "hub": "readonly",
         "jsonFind": "readonly",
         "updateState": "readonly",
         "jsonLocate": "readonly"

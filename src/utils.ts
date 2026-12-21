@@ -39,11 +39,6 @@ export function toSeconds(v: string): number {
 } // toSeconds()
 
 
-// set text content only if the value is different to avoid unnecessary DOM updates.
-export function setTextContent(el: HTMLElement, txt: string) {
-  if (el && (el.textContent !== txt)) { el.textContent = txt; }
-} // setTextContent
-
 // set an attribute only if the value is different to avoid unnecessary DOM updates.
 export function setAttr(el: HTMLElement, name: string, value: string) {
   if (el && (el.getAttribute(name) !== value)) { el.setAttribute(name, value); }
@@ -108,26 +103,6 @@ export function debounce(func: () => void, wait = 20) {
     }, wait);
   };
 } // debounce()
-
-
-// /** This is a function level decorator.
-//  *  As long as the function is called the execution is reduced to one execution only during timeout period.
-//  */
-// function throttle(timeout: number = 50): MethodDecorator {
-//   return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
-//     let timerID: number = 0;
-//     const fFunc = descriptor.value;
-//     descriptor.value = function (...args) {
-//       if (!timerID) {
-//         timerID = setTimeout(() => {
-//           timerID = 0; fFunc.apply(this, args);
-//         }, timeout);
-//         fFunc.apply(this, args);
-//       }
-//     };
-//     return descriptor;
-//   };
-// } // throttle()
 
 
 // return actual parameters in hash part of URL as object
