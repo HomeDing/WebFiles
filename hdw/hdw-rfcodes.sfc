@@ -1,0 +1,28 @@
+<!--
+  File: hdw-rfcodes.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for rfcodes elements: display and resend the last received RF code.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main form-grid">
+    <label>Received code:</label><output class="rf-code" u-text="received"></output>
+  </div>
+  <div class="footer form-actions">
+    <button type="button" data-send-received u-display="received" style="display:none">Send received code</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWRFCodes extends HDWGeneric {
+    onclick(event) {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-send-received]')) {
+        this.dispatchAction('value', this.data.received);
+        return;
+      }
+      super.onclick(event);
+    }
+  }
+</script>

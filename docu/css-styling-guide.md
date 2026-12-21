@@ -362,26 +362,6 @@ Cards are the primary UI component for IoT dashboards.
 </div>
 ```
 
-### Input Controls with Icons
-
-```html
-<!-- Volume/brightness control -->
-<div u-is="input">
-  <svg class="down icon"><use href="/icons.svg#minus" /></svg>
-  <input type="range" min="0" max="100" />
-  <svg class="up icon"><use href="/icons.svg#plus" /></svg>
-</div>
-
-<!-- Toggle/switch control -->
-<div u-is="input" u-active="power">
-  <span class="down">Off</span>
-  <input class="switch" type="range" min="0" max="1" />
-  <span class="up">On</span>
-</div>
-
-<!-- Color hue slider -->
-<input type="range" class="band hue" />
-```
 
 ### Boolean Indicators
 
@@ -579,7 +559,7 @@ body {
             <h3 u-text="title">Main Light</h3>
           </div>
           <div class="main">
-            <div u-is="input" u-active="value">
+            <div class="btn-group" u-active="value">
               <span class="down">Off</span>
               <input class="switch" type="range" u-value="brightness" />
               <span class="up">On</span>

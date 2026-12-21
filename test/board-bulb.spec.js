@@ -69,11 +69,3 @@ test('bulb board renders DataHub-backed cards and dispatches bulb actions', asyn
 
   expect(errors).toEqual([]);
 });
-
-test('scene card retains the legacy hub fallback on ding.htm', async ({ page }) => {
-  await page.goto('/ding.htm');
-
-  const scene = page.locator('#panl hdw-scenes');
-  await expect(scene.locator('button[data-scene-id="scene/warm"]')).toHaveText('warm');
-  expect(await page.evaluate(() => window.datahub)).toBeFalsy();
-});

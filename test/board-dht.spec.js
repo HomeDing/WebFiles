@@ -222,33 +222,6 @@ test('button cards resubscribe after reconnecting', async ({ page }) => {
   await expect(button.locator('button')).toHaveText('After');
 });
 
-test('generic cards rebind with the legacy hub', async ({ page }) => {
-  await page.goto('/ding.htm');
-  await page.waitForFunction(() => window.hub && customElements.get('hdw-generic'));
-  await page.evaluate(async () => {
-    const { micro } = await import('/micro.js');
-    document.querySelector('#u-templates').insertAdjacentHTML(
-      'beforeend', '<hdw-generic u-control="test-card" microid="${id}"></hdw-generic>');
-    micro.insertTemplate(document.querySelector('#panl'), 'test-card', { id: '/test/first' });
-    window.hub.publishValue('/test/first', 'value', 'before');
-  });
-  const card = page.locator('#panl hdw-generic[u-control="test-card"]');
-  await expect(card.locator('output')).toHaveText('before');
-  await card.evaluate(element => {
-    element.setAttribute('microid', '/test/second');
-    window.hub.publishValue('/test/second', 'value', 'after');
-    window.hub.publishValue('/test/first', 'value', 'stale');
-  });
-  await expect(card.locator('output')).toHaveText('after');
-  await card.evaluate(element => {
-    const parent = element.parentElement;
-    element.remove();
-    parent.append(element);
-    window.hub.publishValue('/test/second', 'value', 'reconnected');
-  });
-  await expect(card.locator('output')).toHaveText('reconnected');
-});
-
 test('dispatches action lists in order with encoded values and continues after errors', async ({ page }) => {
   await page.goto('/board.htm');
   const card = page.locator('#panl hdw-value[microid="/value/target"]');

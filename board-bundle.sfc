@@ -34,6 +34,9 @@
 <sfc tag='hdw-rfsend'>
 <template light><u-include ref='#cardHeader'></u-include><div class='block form-actions'><button type='button'u-display='codeon'u-action='value'value='1'style='display:none'>on</button> <button type='button'u-display='codeoff'u-action='value'value='0'style='display:none'>off</button></div></template><script>export default class HDWRFSend extends HDWGeneric{}</script>
 </sfc>
+<sfc tag='hdw-rfcodes'>
+<template light><u-include ref='#cardHeader'></u-include><div class='main form-grid'><label>Received code:</label><output class='rf-code'u-text='received'></output></div><div class='footer form-actions'><button type='button'data-send-received u-display='received'style='display:none'>Send received code</button></div></template><script>export default class HDWRFCodes extends HDWGeneric{onclick(e){const t=e.target;t instanceof Element&&t.closest("[data-send-received]")?this.dispatchAction("value",this.data.received):super.onclick(e)}}</script>
+</sfc>
 <sfc tag='hdw-pwmout'>
 <template light><u-include ref='#cardHeader'></u-include><div class='main'style='display:flex;align-items:center;gap:1rem'><div style='flex:1'><span u-text='value'></span> / <span u-text='range'></span></div><u-vmeter max='255'style='width:3rem;flex:0 0 3rem'></u-vmeter></div></template><script>export default class HDWPWMOut extends HDWGeneric{_meter;connectedCallback(){if(!this.closest("#u-templates")){if(this._meter=this.querySelector("u-vmeter"),!this._meter)throw new Error("hdw-pwmout requires a u-vmeter.");super.connectedCallback()}}newData(e,t,r){super.newData(e,t,r),"value"===t?""===r?this._meter.removeAttribute("value"):this._meter.setAttribute("value",r):"range"===t&&this._meter.setAttribute("max",""===r?"255":r)}}</script>
 </sfc>

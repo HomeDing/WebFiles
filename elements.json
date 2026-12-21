@@ -164,6 +164,7 @@
   },
 
   "rfcodes": {
+    "sfc": "hdw-rfcodes",
     "properties": ["pinrx", "pintx", "received"],
     "actions": ["value"],
     "events": ["onvalue"]

@@ -34,11 +34,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // core set of Widgets
 import { BL0937WidgetClass } from "./BL0937Widget";
-import { InputWidgetClass } from "./InputWidget";
 import { TimerWidgetClass } from "./TimerWidget";
 
 BL0937WidgetClass;
-InputWidgetClass;
 TimerWidgetClass;
 
 // extends to the full set of Widgets

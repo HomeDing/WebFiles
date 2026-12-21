@@ -55,5 +55,13 @@
       "codeOff": "BFF000F000FF0B",
       "description": "Dampfabzugshaube"
     }
+  },
+  "rfcodes": {
+    "i1": {
+      "pinrx": "D2",
+      "pintx": "D1",
+      "received": "rf-demo-code",
+      "description": "RF code receiver"
+    }
   }
 }

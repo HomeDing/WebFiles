@@ -195,7 +195,7 @@ For `board.htm`, map every applicable element type to the registered component i
 "sample": { "sfc": "hdw-sample" }
 ```
 
-Keep `ui` mappings for legacy consumers. Other pages such as `ding.htm` may still need a host element in
+Keep `ui` mappings for legacy consumers. Other pages that still use `micro.insertTemplate` may need a host element in
 `#u-templates` with `u-control`, `microID`, and any page-specific attributes.
 
 ## 4. Integration checklist (new component or migration)
@@ -244,7 +244,7 @@ node app.js -m=false -d -c=<case>   # simulator on http://localhost:3123/board.h
 
 ## 7. Migration inventory (remaining legacy widgets → SFC)
 
-Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`, `dstime`, `ntptime`, `rfsend`, `pwmout`.
+Already SFC: `generic` (base), `value`, `air`, `switch`, `onoff`, `digitalvalue`, `reference`, `schedule`, `scenes`, `button`, `log`, `dstime`, `ntptime`, `rfsend`, `rfcodes`, `pwmout`.
 
 Use `docu/convertWidgets.md` as the official procedure:
 
@@ -262,7 +262,6 @@ Suggested order: template-only cards first, then behavioral widgets, then the di
 
 | Template (`u-control`) | Page | Target SFC | Notes |
 | --- | --- | --- | --- |
-| `generic` | ding.htm | `hdw-generic` host | The board fallback is already SFC; preserve the other page's header and behavior when migrating it. |
 | `dallas` | board-templates.htm | `hdw-dallas` | Temperature display. |
 | `rfcodes` | board.htm | `hdw-rfcodes` | |
 | `stripe` | board.htm | `hdw-stripe` | Also used for `neo` and `apa102` through `ui`. Consider using a shared `hdw-color` later. |
@@ -272,15 +271,14 @@ Suggested order: template-only cards first, then behavioral widgets, then the di
 | `radio` | board.htm | `hdw-radio` | Test case `radio`. |
 | `my` | board.htm | `hdw-my` | |
 | `displaylcd` | board-templates.htm | `hdw-displaylcd` | |
-| `device` (ding.htm) | ding.htm | `hdw-device` | ding.htm still uses the old `u-is="include"`. Switch it to `u-include`. |
 
 ### Wave 2: behavioral widgets (`src/*Widget.ts`)
 
 | Legacy widget | Target SFC | Behavior to preserve |
 | --- | --- | --- |
-| `TimerWidget` (`timer`, form template in board-templates.htm and ding.htm) | `hdw-timer` | `toSeconds()` for waittime/pulsetime/cycletime/time. Draw the `.u-bar .pulse` / `.current` widths from these values. Keep the start/stop/next actions. Consider `u-duration`. |
-| Legacy `ValueWidget` (`u-is="value"`) | Removed | No active selector remains: `board.htm` uses `hdw-value`, while `ding.htm`'s `u-control="value"` template uses `generic` and nested `input`. |
-| `InputWidget` (`input`, nested `u-is="input"`) | `hdw-input` (UComponent) or `hdw-onoff` | Range/switch/checkbox, `.up`/`.down` buttons, toggle. Emit a bubbling `change` so that HDWGeneric's `onchange` dispatches it. |
+| `TimerWidget` (`timer`, form template in board-templates.htm) | `hdw-timer` | `toSeconds()` for waittime/pulsetime/cycletime/time. Draw the `.u-bar .pulse` / `.current` widths from these values. Keep the start/stop/next actions. Consider `u-duration`. |
+| Legacy `ValueWidget` (`u-is="value"`) | Removed | No active selector remains; `board.htm` uses `hdw-value`. |
+| `hdw-input` (UComponent) or `hdw-onoff` | Range/switch/checkbox, `.up`/`.down` buttons, toggle. Emit a bubbling `change` so that HDWGeneric's `onchange` dispatches it. |
 | `SelectWidget` (`select`) | `hdw-select` | Migrated for the bulb scene selector; reads nested options from DataHub and dispatches `index` on change. |
 | `PWMoutWidget` (`pwmout`) | `hdw-pwmout` | Migrated; uses `u-vmeter` to display the value relative to the configured range. |
 | `BL0937Widget` (`bl0937`) | `hdw-bl0937` | Shows the current or the voltage row depending on `mode`. Mode switch action. |
@@ -307,7 +305,7 @@ handle the case where the display card is created after the item card (wait for 
 When all rows are migrated:
 
 - `micro.ts` / `micro-mini.ts` keep only the hub, the template insertion and the utilities.
-- No `u-is` remains in `board*.htm` / `ding.htm`.
+- No `u-is` remains in `board*.htm`.
 - `GenericWidget.ts` and `microControls.ts` can be removed.
 
 The board already uses `window.datahub`; migrate other pages and retire the legacy hub separately.

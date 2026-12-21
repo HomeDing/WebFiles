@@ -185,6 +185,12 @@ export class MockStandard extends VirtualBaseElement {
   }
 } // class MockStandard
 
+export class MockRFCodes extends MockStandard {
+  setConfig(bus: EventBusClass, config: { [key: string]: any }) {
+    super.setConfig(bus, config);
+    this.state.received = config.received ?? '';
+  }
+} // class MockRFCodes
 
 // support changing the state by action - some properties
 export class MockTimer extends VirtualBaseElement {
@@ -274,6 +280,7 @@ export function register(registry: RegistryClass) {
   registry.registerType('scene', MockStandard);
   registry.registerType('select', MockStandard);
   registry.registerType('rfsend', MockStandard);
+  registry.registerType('rfcodes', MockRFCodes);
 
   registry.registerType('bl0937', MockBL0937);
 

@@ -13,6 +13,7 @@ hdw\hdw-generic
 hdw\hdw-dstime
 hdw\hdw-ntptime
 hdw\hdw-rfsend
+hdw\hdw-rfcodes
 hdw\hdw-pwmout
 hdw\hdw-color
 hdw\hdw-select
