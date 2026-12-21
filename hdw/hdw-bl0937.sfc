@@ -1,0 +1,45 @@
+<!--
+  File: hdw-bl0937.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for BL0937 power measurement elements.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <table style="width:100%;font-size:2rem">
+      <tr>
+        <td><span u-text="power"></span> W</td>
+        <td class="current-cell" style="display:none"><span u-text="current"></span> mA</td>
+        <td class="voltage-cell" style="display:none"><span u-text="voltage"></span> V</td>
+        <td><span u-text="energy"></span> Wh</td>
+      </tr>
+    </table>
+    <div class="form-actions">
+      mode:
+      <button u-action="mode" value="current">current</button>
+      <button u-action="mode" value="voltage">voltage</button>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default class HDWBL0937 extends HDWGeneric {
+    connectedCallback() {
+      if (this.closest('#u-templates')) return;
+      this._currentCell = this.querySelector('.current-cell');
+      this._voltageCell = this.querySelector('.voltage-cell');
+      super.connectedCallback();
+    }
+
+    newData(path, key, value) {
+      super.newData(path, key, value);
+      if (key === 'mode') this.updateMode(value);
+    }
+
+    updateMode(mode) {
+      if (this._currentCell) this._currentCell.style.display = mode === 'current' ? '' : 'none';
+      if (this._voltageCell) this._voltageCell.style.display = mode === 'voltage' ? '' : 'none';
+    }
+  }
+</script>

@@ -214,6 +214,7 @@
   },
 
   "displaylcd": {
+    "sfc": "hdw-displaylcd",
     "properties": ["address", "height"],
     "events": ["onpage"]
   },
@@ -249,6 +250,7 @@
   "displayesp32panel": { "extends": "display", "sfc": "hdw-display" },
 
   "tm1637": {
+    "sfc": "hdw-tm1637",
     "properties": ["datapin", "clockpin"],
     "actions": ["value", "enable", "brightness"]
   },
@@ -258,17 +260,18 @@
   },
 
   "bl0937": {
+    "sfc": "hdw-bl0937",
     "properties": ["address", "selpin", "cfpin", "cf1pin", "cycletime", 
        "mode", "powerfactor", "poweradjust", "currentfactor", "currentadjust", "voltagefactor", "voltageadjust"],
     "events": ["onvoltage", "oncurrent", "onpower"]
   },  
 
-  "ina219": { "extends": "sensor", "ui": "ina2xx",
+  "ina219": { "extends": "sensor", "sfc": "hdw-ina2xx",
     "properties": ["address", "gain", "mode", "samples", "range"],
     "events": ["onvoltage", "oncurrent", "onpower"]
   },  
 
-  "ina226": { "extends": "sensor", "ui": "ina2xx",
+  "ina226": { "extends": "sensor", "sfc": "hdw-ina2xx",
     "properties": ["address", "gain", "mode", "samples", "range"],
     "events": ["onvoltage", "oncurrent", "onpower"]
   },  
@@ -353,18 +356,26 @@
   },
 
   "stripe": {
+    "sfc": "hdw-stripe",
     "properties": ["count"],
     "actions": ["value", "enable", "mode", "brightness", "duration", "effectlength"]
   },
 
   "apa102": {
-    "icon": "neo", "ui": "stripe",  "extends": "stripe",
+    "icon": "neo", "sfc": "hdw-stripe", "extends": "stripe",
     "properties": ["datapin", "clockpin"]
   },
 
   "neo": {
-    "icon": "neo", "ui": "stripe", "extends": "stripe",
+    "icon": "neo", "sfc": "hdw-stripe", "extends": "stripe",
     "properties": ["datapin", "config"]
+  },
+
+  "radio": {
+    "sfc": "hdw-radio",
+    "properties": ["frequency", "volume", "stationname", "rssi", "snr", "mono", "mute", "bassboost"],
+    "actions": ["frequency", "volume", "mute", "seek", "mono", "bassboost"],
+    "events": ["onfrequency", "onvolume", "onstationname", "onrssi"]
   },
 
   "alarm": {

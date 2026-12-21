@@ -20,7 +20,6 @@
   <script src="/sfc/loader.js"></script>
   <script>
     window.boardComponentsLoaded = window.loadComponent('board-bundle.sfc', '/')
-      // .then(() => window.loadComponent('hdw-generic', '/hdw'))
       ;
   </script>
   <style>
@@ -88,128 +87,6 @@
     </div>
   </template>
 
-  <div id="u-templates" style="display:none">
-
-    <div u-control="modal" u-is="modal">
-      <div class="modalBack" u-action="close"></div>
-      <div class="modalFrame" class="modal-object"></div>
-    </div>
-
-    <div class="card" u-control="rfcodes" microID="${id}" u-is="generic">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <div><label>Last Code:</label></div>
-        <pre>[<span u-text="value" style="user-select: text;"></span>]</pre>
-      </div>
-    </div>
-
-    <div class="card" u-control="stripe" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>mode:</label><output u-text="mode"></output>
-        <label>duration:</label>
-        <div><input type="range" max="20000" step="100" u-value="duration" u-units="ms"><output
-            u-value="duration"></output></div>
-        <label>Effect Length:</label>
-        <div><input type="range" max="255" u-value="effectlength"><output u-value="effectlength"></output></div>
-      </div>
-      <div class="footer form-actions">
-        <button u-action="mode" value="flow">flow</button>
-      </div>
-    </div>
-
-    <div class="card" u-control="tm1637" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <div style="text-align: center;"><span u-text="value" style="font-size:4rem;font-style: italic;"></span></div>
-        <div class="form-grid"><label>brightness:</label><output u-text="brightness"></output></div>
-      </div>
-    </div>
-
-    <div class="card" u-control="ina2xx" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>Voltage:</label><output u-text="voltage"></output>
-        <label>Current:</label><output u-text="current"></output>
-        <label>Power:</label><output u-text="power"></output>
-      </div>
-    </div>
-
-    <div class="card" u-control="bl0937" id="${id}" u-is="bl0937" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="main">
-        <table style="width:100%;font-size:2rem">
-          <tr>
-            <td>
-              <span u-text="power"></span> W
-            </td>
-            <td style="display:none">
-              <span u-text="current"></span> mA
-            </td>
-            <td style="display:none">
-              <span u-text="voltage"></span> V
-            </td>
-            <td>
-              <span u-text="energy"></span> Wh
-            </td>
-          </tr>
-        </table>
-        mode: <button u-action="mode" value="current">current</button>
-        <button u-action="mode" value="voltage">voltage</button>
-      </div>
-    </div>
-
-    <div class="card" u-control="radio" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>Frequency:</label>
-        <span>
-          <output u-text="frequency" style="width: 7ch;"></output>
-          <button u-action="seek" value="0">&lt;&lt;</button>
-          <button u-action="seek" value="1">&gt;&gt;</button>
-        </span>
-        <label>RSSI:</label><output u-text="rssi"></output>
-        <label>SNR:</label><output u-text="snr"></output>
-        <label>station:</label><output u-text="stationname"></output>
-      </div>
-      <div class="footer form-actions">
-        <button u-action="frequency" value="9440">hr1</button>
-        <button u-action="frequency" value="8930">hr3</button>
-        <button u-action="frequency" value="10300">AB</button>
-        <button u-action="frequency" value="8840">B2</button>
-      </div>
-
-    </div>
-
-    <div class="card" u-control="my" id="${id}" u-is="generic" microID="${id}">
-      <u-include ref="#cardHeader"></u-include>
-      <div class="block form-grid">
-        <label>Pin:</label><output u-text="pin"></output>
-        <label>Interval:</label><output u-text="interval"></output>
-      </div>
-    </div>
-
-    <div class="card" u-control="dallas" id="${id}" microID="${id}" u-is="generic">
-      <u-include ref="#cardHeader"></u-include>
-      <hr />
-      <div class="main" style="display: flex;">
-        <div style="flex: 1">
-          <div style="font-size: 2rem"><span u-text="temperature"></span>&deg;C</div>
-          <div>Temperature</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Display -->
-
-    <div class="card" u-control="displaylcd" u-is="generic" microID="${id}">
-      <div class="main">
-        <div class="display" grid="10" style="height: 2em;width: 20ch;font-family: monospace"></div>
-      </div>
-    </div>
-
-  </div>
-
   <script type="module">
     import { hub, micro, fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse, debounce } from '/micro.js';
     window.hub = hub;
@@ -233,7 +110,6 @@
     };
     window.uElements = uElements;
 
-    // (function() { // allows variable names to be packed by minifier
     const REFRESH_INTERVAL = 4000;
     var panelObj = document.querySelector('#panl');
     var addObj = document.getElementById('addButton');
@@ -297,9 +173,7 @@
           return;
         }
         if (def && def.icon) p.icon = def.icon;
-        let e = micro.insertTemplate(panelObj, t, p);
-        if (!e && def?.ui) e = micro.insertTemplate(panelObj, def.ui, p);
-        if (!e) insertSfcCard('hdw-generic', path);
+        insertSfcCard('hdw-generic', path);
       }
     }
 
@@ -405,7 +279,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       window.boardComponentsLoaded.then(loaded);
     });
-    // })();
   </script>
 </body>
 

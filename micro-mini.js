@@ -1,13 +1,182 @@
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __decorateClass = (decorators, target, key, kind) => {
-  var result = kind > 1 ? void 0 : kind ? __getOwnPropDesc(target, key) : target;
-  for (var i = decorators.length - 1, decorator; i >= 0; i--)
-    if (decorator = decorators[i])
-      result = (kind ? decorator(target, key, result) : decorator(result)) || result;
-  if (kind && result) __defProp(target, key, result);
-  return result;
+// src/microRegistry.ts
+var MicroRegistry = class {
+  /** Templates Container Object */
+  _tco = null;
+  _registry = {};
+  // all registered mixins by name.
+  _state = 1 /* PREP */;
+  /// A list with all objects that are attached to any behavior
+  _unloadedList = [];
+  List = [];
+  constructor() {
+    this._state = 2 /* INIT */;
+    window.addEventListener("DOMContentLoaded", this.init.bind(this));
+  }
+  // extend the element by the registered behavior mixin.
+  // The "u-is" attribute specifies what mixin should be used.
+  attach(elem) {
+    if (this._state === 3 /* LOADED */) {
+      const cn = elem.getAttribute("u-is");
+      if (cn) {
+        const bc = this._registry[cn];
+        if (bc) {
+          this.loadBehavior(elem, bc);
+        }
+      }
+    } else {
+      this._unloadedList.push(elem);
+    }
+  }
+  // attach()
+  /**
+   * replace placeholders like ${name} with the corresponding value in text nodes and attributes.
+   * @param {Node} obj
+   * @param {Object} props
+   */
+  _setPlaceholders(obj, props) {
+    function fill(val) {
+      Object.getOwnPropertyNames(props).forEach((p) => val = val.replace(new RegExp("\\$\\{" + p + "\\}", "g"), props[p]));
+      return val;
+    }
+    if (props) {
+      if (obj.nodeType === Node.TEXT_NODE) {
+        if (obj.textContent) {
+          obj.textContent = fill(obj.textContent);
+        }
+      } else if (obj.nodeType === Node.ELEMENT_NODE) {
+        const attr = obj.attributes;
+        for (let i = 0; i < attr.length; i++) {
+          const v = attr[i].value;
+          if (v.indexOf("${") >= 0) {
+            if (!obj[attr[i].name]) {
+              obj.setAttribute(attr[i].name, fill(v));
+            } else if (obj[attr[i].name].baseVal !== void 0) {
+              obj[attr[i].name].baseVal = fill(v);
+            } else {
+              obj.setAttribute(attr[i].name, fill(v));
+            }
+          }
+        }
+        obj.childNodes.forEach((c) => {
+          this._setPlaceholders(c, props);
+        });
+      }
+    }
+  }
+  // _setPlaceholders
+  // verify that element is not hidden by styles and scrolled into the visible area.
+  isVisible(el) {
+    let vis = false;
+    if (el.offsetWidth > 0 && el.offsetHeight > 0) {
+      const rect = el.getBoundingClientRect();
+      vis = rect.top <= window.innerHeight && rect.bottom >= 0;
+    }
+    return vis;
+  }
+  // isVisible()
+  // load the image when image is visible
+  loadDataImage(imgElem) {
+    if (imgElem.dataset["src"] && this.isVisible(imgElem)) {
+      imgElem.src = imgElem.dataset["src"];
+    }
+  }
+  /**
+   * Insert a new control based on a template into the root object and activate behavior.
+   * @param {HTMLObjectElement} root parent object for the new control
+   * @param {string} controlName
+   * @param {Object} props
+   */
+  insertTemplate(root, controlName, props) {
+    let e = null;
+    if (root && controlName && this._tco) {
+      const te = this._tco.querySelector('[u-control="' + controlName.toLowerCase() + '"]');
+      if (te) {
+        e = te.cloneNode(true);
+      }
+      if (e) {
+        e.params = props;
+        this._setPlaceholders(e, props);
+        root.appendChild(e);
+        root.querySelectorAll("[u-is]").forEach((el) => micro.attach(el));
+        this._setPlaceholders(e, props);
+        root.querySelectorAll("[data-src]:not([src])").forEach((el) => this.loadDataImage(el));
+      }
+    }
+    return e;
+  }
+  // insertTemplate()
+  getMethods(obj) {
+    const fSet = /* @__PURE__ */ new Set();
+    do {
+      Object.getOwnPropertyNames(obj).filter((item) => typeof obj[item] === "function").forEach((item) => fSet.add(item));
+    } while (obj = Object.getPrototypeOf(obj));
+    return fSet;
+  }
+  // getMethods
+  // attach events, methods and default-values to a html object (using the english spelling)
+  loadBehavior(obj, behavior) {
+    const b = behavior;
+    const oc = obj;
+    if (!obj) {
+      console.error("loadBehavior: obj argument is missing.");
+    } else if (!behavior) {
+      console.error("loadBehavior: behavior argument is missing.");
+    } else if (oc._attachedBehavior === behavior) {
+    } else {
+      for (const a of obj.attributes) {
+        if (!obj[a.name]) {
+          obj[a.name] = a.value;
+        }
+      }
+      for (const p of this.getMethods(b)) {
+        if (p === "on_touchstart") {
+          obj.addEventListener(p.substring(3), b[p].bind(obj), { passive: true });
+        } else if (p.substring(0, 3) === "on_") {
+          obj.addEventListener(p.substring(3), b[p].bind(obj), false);
+        } else if (p.substring(0, 2) === "on") {
+          obj.addEventListener(p.substring(2), b[p].bind(obj), false);
+        } else if (b[p] == null || b[p].constructor !== Function) {
+          if (!obj[p]) {
+            obj[p] = b[p];
+          }
+        } else {
+          obj[p] = b[p];
+        }
+      }
+      oc._attachedBehavior = behavior;
+      if (obj.parentElement !== this._tco) {
+        oc.connectedCallback();
+        this.List.push(obj);
+      }
+    }
+  }
+  // loadBehavior
+  // define a micro control mixin in the registry.
+  define(name, mixin) {
+    this._registry[name] = mixin;
+  }
+  // defer initialization of controls after DOM is loaded
+  init() {
+    this._state = 3 /* LOADED */;
+    if (!this._tco) {
+      this._tco = document.getElementById("u-templates");
+    }
+    document.querySelectorAll("[u-is]").forEach((el) => micro.attach(el));
+    this._unloadedList.forEach((el) => {
+      const cn = el.getAttribute("u-is");
+      if (cn) {
+        const bc = this._registry[cn];
+        if (bc) {
+          this.loadBehavior(el, bc);
+        }
+        this.List.push(el);
+      }
+    });
+    this._unloadedList = [];
+  }
+  // init()
 };
+var micro = new MicroRegistry();
 
 // src/JsonParse.ts
 function jsonParse(obj, cbFunc) {
@@ -195,22 +364,6 @@ function toBool(s) {
       return Boolean(s);
   }
 }
-function toSeconds(v) {
-  let ret;
-  v = v.toLowerCase();
-  if (v.endsWith("h")) {
-    ret = parseInt(v, 10) * 60 * 60;
-  } else if (v.endsWith("m")) {
-    ret = parseInt(v, 10) * 60;
-  } else if (v.endsWith("s")) {
-    ret = parseInt(v, 10);
-  } else if (v.includes(":")) {
-    ret = (Date.parse("1.1.1970 " + v) - Date.parse("1.1.1970")) / 1e3;
-  } else {
-    ret = Number(v);
-  }
-  return ret;
-}
 function setAttr(el, name, value) {
   if (el && el.getAttribute(name) !== value) {
     el.setAttribute(name, value);
@@ -260,465 +413,6 @@ async function fetchText(url, options) {
   const p = fetch(url, options).then((raw) => raw.text());
   return p;
 }
-
-// src/microRegistry.ts
-var MicroRegistry = class {
-  /** Templates Container Object */
-  _tco = null;
-  _registry = {};
-  // all registered mixins by name.
-  _state = 1 /* PREP */;
-  /// A list with all objects that are attached to any behavior
-  _unloadedList = [];
-  List = [];
-  constructor() {
-    this._state = 2 /* INIT */;
-    window.addEventListener("DOMContentLoaded", this.init.bind(this));
-  }
-  /**
-   * Load html templates into container.
-   * @param {string} url file with templates
-   */
-  loadFile(url) {
-    const ret = fetch(url).then((raw) => raw.text()).then((htm) => {
-      const f = document.createRange().createContextualFragment(htm);
-      if (!this._tco) {
-        this._tco = document.getElementById("u-templates");
-      }
-      if (!this._tco) {
-        this._tco = createHTMLElement(document.body, "div", { id: "u-templates" });
-      }
-      if (this._tco) {
-        this._tco.appendChild(f);
-      }
-    });
-    return ret;
-  }
-  // loadFile()
-  // extend the element by the registered behavior mixin.
-  // The "u-is" attribute specifies what mixin should be used.
-  attach(elem) {
-    if (this._state === 3 /* LOADED */) {
-      const cn = elem.getAttribute("u-is");
-      if (cn) {
-        const bc = this._registry[cn];
-        if (bc) {
-          this.loadBehavior(elem, bc);
-        }
-      }
-    } else {
-      this._unloadedList.push(elem);
-    }
-  }
-  // attach()
-  /**
-   * replace placeholders like ${name} with the corresponding value in text nodes and attributes.
-   * @param {Node} obj
-   * @param {Object} props
-   */
-  _setPlaceholders(obj, props) {
-    function fill(val) {
-      Object.getOwnPropertyNames(props).forEach((p) => val = val.replace(new RegExp("\\$\\{" + p + "\\}", "g"), props[p]));
-      return val;
-    }
-    if (props) {
-      if (obj.nodeType === Node.TEXT_NODE) {
-        if (obj.textContent) {
-          obj.textContent = fill(obj.textContent);
-        }
-      } else if (obj.nodeType === Node.ELEMENT_NODE) {
-        const attr = obj.attributes;
-        for (let i = 0; i < attr.length; i++) {
-          const v = attr[i].value;
-          if (v.indexOf("${") >= 0) {
-            if (!obj[attr[i].name]) {
-              obj.setAttribute(attr[i].name, fill(v));
-            } else if (obj[attr[i].name].baseVal !== void 0) {
-              obj[attr[i].name].baseVal = fill(v);
-            } else {
-              obj.setAttribute(attr[i].name, fill(v));
-            }
-          }
-        }
-        obj.childNodes.forEach((c) => {
-          this._setPlaceholders(c, props);
-        });
-      }
-    }
-  }
-  // _setPlaceholders
-  // verify that element is not hidden by styles and scrolled into the visible area.
-  isVisible(el) {
-    let vis = false;
-    if (el.offsetWidth > 0 && el.offsetHeight > 0) {
-      const rect = el.getBoundingClientRect();
-      vis = rect.top <= window.innerHeight && rect.bottom >= 0;
-    }
-    return vis;
-  }
-  // isVisible()
-  // load the image when image is visible
-  loadDataImage(imgElem) {
-    if (imgElem.dataset["src"] && this.isVisible(imgElem)) {
-      imgElem.src = imgElem.dataset["src"];
-    }
-  }
-  /**
-   * Insert a new control based on a template into the root object and activate behavior.
-   * @param {HTMLObjectElement} root parent object for the new control
-   * @param {string} controlName
-   * @param {Object} props
-   */
-  insertTemplate(root, controlName, props) {
-    let e = null;
-    if (root && controlName && this._tco) {
-      const te = this._tco.querySelector('[u-control="' + controlName.toLowerCase() + '"]');
-      if (te) {
-        e = te.cloneNode(true);
-      }
-      if (e) {
-        e.params = props;
-        this._setPlaceholders(e, props);
-        root.appendChild(e);
-        root.querySelectorAll("[u-is]").forEach((el) => micro.attach(el));
-        this._setPlaceholders(e, props);
-        root.querySelectorAll("[data-src]:not([src])").forEach((el) => this.loadDataImage(el));
-      }
-    }
-    return e;
-  }
-  // insertTemplate()
-  getMethods(obj) {
-    const fSet = /* @__PURE__ */ new Set();
-    do {
-      Object.getOwnPropertyNames(obj).filter((item) => typeof obj[item] === "function").forEach((item) => fSet.add(item));
-    } while (obj = Object.getPrototypeOf(obj));
-    return fSet;
-  }
-  // getMethods
-  // attach events, methods and default-values to a html object (using the english spelling)
-  loadBehavior(obj, behavior) {
-    const b = behavior;
-    const oc = obj;
-    if (!obj) {
-      console.error("loadBehavior: obj argument is missing.");
-    } else if (!behavior) {
-      console.error("loadBehavior: behavior argument is missing.");
-    } else if (oc._attachedBehavior === behavior) {
-    } else {
-      for (const a of obj.attributes) {
-        if (!obj[a.name]) {
-          obj[a.name] = a.value;
-        }
-      }
-      for (const p of this.getMethods(b)) {
-        if (p === "on_touchstart") {
-          obj.addEventListener(p.substring(3), b[p].bind(obj), { passive: true });
-        } else if (p.substring(0, 3) === "on_") {
-          obj.addEventListener(p.substring(3), b[p].bind(obj), false);
-        } else if (p.substring(0, 2) === "on") {
-          obj.addEventListener(p.substring(2), b[p].bind(obj), false);
-        } else if (b[p] == null || b[p].constructor !== Function) {
-          if (!obj[p]) {
-            obj[p] = b[p];
-          }
-        } else {
-          obj[p] = b[p];
-        }
-      }
-      oc._attachedBehavior = behavior;
-      if (obj.parentElement !== this._tco) {
-        oc.connectedCallback();
-        this.List.push(obj);
-      }
-    }
-  }
-  // loadBehavior
-  // define a micro control mixin in the registry.
-  define(name, mixin) {
-    this._registry[name] = mixin;
-  }
-  // defer initialization of controls after DOM is loaded
-  init() {
-    this._state = 3 /* LOADED */;
-    if (!this._tco) {
-      this._tco = document.getElementById("u-templates");
-    }
-    document.querySelectorAll("[u-is]").forEach((el) => micro.attach(el));
-    this._unloadedList.forEach((el) => {
-      const cn = el.getAttribute("u-is");
-      if (cn) {
-        const bc = this._registry[cn];
-        if (bc) {
-          this.loadBehavior(el, bc);
-        }
-        this.List.push(el);
-      }
-    });
-    this._unloadedList = [];
-  }
-  // init()
-};
-var micro = new MicroRegistry();
-function MicroControl(isSelector) {
-  return function(target) {
-    micro.define(isSelector, new target());
-    return target;
-  };
-}
-
-// src/microControls.ts
-var MicroControlClass = class {
-  _attachedBehavior = void 0;
-  connectedCallback() {
-  }
-  /// <summary>remove all textnodes from the control to avoid unwanted spaces.</summary>
-  _clearWhitespace() {
-    let obj = this.firstChild;
-    while (obj) {
-      const nextObj = obj.nextSibling;
-      if (obj.nodeType === 3) {
-        obj.parentNode?.removeChild(obj);
-      }
-      obj = nextObj;
-    }
-  }
-  // _clearWhitespace
-};
-
-// src/GenericWidget.ts
-var GenericWidgetIDCounter = 102;
-var GenericWidgetClass = class extends MicroControlClass {
-  microid;
-  data;
-  actions;
-  subId;
-  uid(obj) {
-    if (!obj.id) {
-      obj.id = "o" + GenericWidgetIDCounter++;
-    }
-    return obj.id;
-  }
-  connectedCallback() {
-    super.connectedCallback();
-    this.querySelectorAll("label:not([for])+input").forEach((iObj) => {
-      const lObj = iObj.previousElementSibling;
-      lObj.htmlFor = this.uid(iObj);
-    });
-    this.querySelectorAll("label:not([for])+div input").forEach((iObj) => {
-      const lObj = iObj.parentElement?.previousElementSibling;
-      lObj.htmlFor = this.uid(iObj);
-    });
-    if (!this.microid) {
-      this.microid = "";
-    }
-    this.data = { id: this.microid };
-    this.actions = [];
-    this.subId = hub.subscribe(this.microid + "?*", this.newData.bind(this));
-    hub.replay(this.subId);
-  }
-  // connectedCallback
-  // visualize any new data for the widget.
-  newData(_path, key, value) {
-    this.data[key] = value;
-    const ic = this.querySelector("h1,h3,img");
-    if (ic) {
-      setAttr(
-        ic,
-        "title",
-        JSON.stringify(this.data, null, 1).replace("{\n", "").replace("\n}", "")
-      );
-    }
-    if (key === "active") {
-      this.classList.toggle("active", toBool(value));
-    }
-    ["span", "div"].forEach((elType) => {
-      this.querySelectorAll(`${elType}[u-active='${key}']`).forEach(function(elem) {
-        const b = toBool(value);
-        setAttr(elem, "value", b ? "1" : "0");
-        setAttr(elem, "title", b ? "active" : "not active");
-        elem.classList.toggle("active", b);
-      });
-    });
-    this.querySelectorAll(`*[u-display='${key}']`).forEach((elem) => {
-      elem.style.display = value ? "" : "none";
-    });
-    this.querySelectorAll(`*[u-text='${key}']`).forEach((elem) => {
-      if (elem.textContent !== value) {
-        elem.textContent = value;
-      }
-    });
-    ["input", "output", "select"].forEach((elType) => {
-      this.querySelectorAll(`${elType}[u-value='${key}']`).forEach((elem) => {
-        if (elem.type === "radio") {
-          elem.checked = elem.value === value;
-        } else if (elem.value !== value) {
-          elem.value = value ? value : "";
-        }
-      });
-    });
-    this.querySelectorAll(`span[u-color='${key}']`).forEach(function(elem) {
-      let col = value ? value.replace(/^x/, "#") : "#888";
-      col = col.replace(/^#\S{2}(\S{6})$/, "#$1");
-      elem.style.backgroundColor = col;
-    });
-  }
-  // newData()
-  dispatchNext() {
-    if (this.actions) {
-      const a = this.actions.shift();
-      if (a) {
-        const aa = a.split("=");
-        const aUrl = aa[0] + "=" + encodeURIComponent(aa[1]);
-        fetch(aUrl).then(() => {
-          if (this.actions.length > 0) {
-            debounce(this.dispatchNext.bind(this))();
-          } else if ("updateState" in window) {
-            try {
-              window.updateState();
-            } catch {
-            }
-          }
-        });
-      }
-    }
-  }
-  // dispatchNext()
-  // send an action to the board and dispatch to the element
-  dispatchAction(prop, val) {
-    let action = void 0;
-    if (prop && val) {
-      if (prop.includes("/")) {
-        prop = prop.replace("${v}", encodeURI(val));
-        prop.split(",").forEach((a) => {
-          if (!a.startsWith("/")) {
-            a = "/" + a;
-          }
-          action = "/api/state" + a;
-        });
-      } else {
-        action = `/api/state${this.microid}?${prop}=${encodeURI(val)}`;
-      }
-      if (action) {
-        if (this.actions.length == 0 || action !== this.actions[this.actions.length - 1]) {
-          this.actions.push(action);
-        }
-        ;
-      }
-      debounce(this.dispatchNext.bind(this))();
-    }
-  }
-  // dispatchAction()
-  showSys() {
-    const p = getHashParams({ sys: false }).sys;
-    return toBool(p);
-  }
-  // send changed value of property as an action to the board
-  on_change(e) {
-    const src = e.target;
-    const units = src.getAttribute("u-units");
-    this.dispatchAction(src.getAttribute("u-value"), src.value + (units ? units : ""));
-  }
-  // send an action to the board
-  // + change config mode
-  on_click(event) {
-    const chain = [];
-    let n = event.target;
-    while (n) {
-      chain.push(n);
-      if (n === this) {
-        break;
-      }
-      n = n.parentElement;
-    }
-    chain.every((p) => {
-      let ret = false;
-      if (p.getAttribute("u-action")) {
-        this.dispatchAction(p.getAttribute("u-action"), p.getAttribute("value") || "1");
-      } else if (p.classList.contains("setconfig")) {
-        const dlg = document.querySelector("#configElement");
-        const ti = this.microid.split("/");
-        dlg.showModal({ ...this.data, type: ti[1], id: ti[2] });
-      } else if (p.classList.contains("setactive")) {
-        this.dispatchAction(toBool(this.data.active) ? "stop" : "start", "1");
-      } else if (p.classList.contains("fullscreen")) {
-        this.requestFullscreen();
-      } else {
-        ret = true;
-      }
-      return ret;
-    });
-  }
-};
-GenericWidgetClass = __decorateClass([
-  MicroControl("generic")
-], GenericWidgetClass);
-
-// src/BL0937Widget.ts
-var BL0937WidgetClass = class extends GenericWidgetClass {
-  connectedCallback() {
-    super.connectedCallback();
-    this.data = { id: this.microid };
-    hub.replay(this.subId);
-  }
-  // connectedCallback
-  // visualize any new data for the widget.
-  newData(path, key, value) {
-    super.newData(path, key, value);
-    if (key === "mode") {
-      ["current", "voltage"].forEach((m) => {
-        const td = this.querySelector(`[u-text="${m}"]`);
-        td.parentElement.style.display = m === value ? "" : "none";
-      });
-    }
-  }
-};
-BL0937WidgetClass = __decorateClass([
-  MicroControl("bl0937")
-], BL0937WidgetClass);
-
-// src/TimerWidget.ts
-var TimerWidgetClass = class extends GenericWidgetClass {
-  wt = 0;
-  pt = 0;
-  ct = 0;
-  time = 0;
-  connectedCallback() {
-    super.connectedCallback();
-    this.wt = 0;
-    this.pt = 0;
-    this.ct = 0;
-    this.time = 0;
-  }
-  newData(path, key, value) {
-    super.newData(path, key, value);
-    if (key === "waittime") {
-      this.wt = toSeconds(value);
-    } else if (key === "pulsetime") {
-      this.pt = toSeconds(value);
-    } else if (key === "cycletime") {
-      this.ct = toSeconds(value);
-    } else if (key === "time") {
-      this.time = toSeconds(value);
-    }
-    if (this.ct < this.wt + this.pt) {
-      this.ct = this.wt + this.pt;
-    }
-    if (this.ct > 0) {
-      const el = this.querySelector(".u-bar");
-      const f = el.clientWidth / this.ct;
-      const pto = el.querySelector(".pulse");
-      pto.style.left = Math.floor(this.wt * f) + "px";
-      pto.style.width = Math.floor(this.pt * f) + "px";
-      const cto = el.querySelector(".current");
-      cto.style.width = Math.floor(this.time * f) + "px";
-    }
-  }
-  // newData()}
-};
-TimerWidgetClass = __decorateClass([
-  MicroControl("timer")
-], TimerWidgetClass);
 
 // src/micro-mini.ts
 var obs = new MutationObserver(function(mutationsList, _observer) {

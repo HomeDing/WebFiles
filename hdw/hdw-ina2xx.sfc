@@ -1,0 +1,19 @@
+<!--
+  File: hdw-ina2xx.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for INA219 and INA226 power measurement elements.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-grid">
+    <label>Voltage:</label><output u-text="voltage"></output>
+    <label>Current:</label><output u-text="current"></output>
+    <label>Power:</label><output u-text="power"></output>
+  </div>
+</template>
+
+<script>
+  export default class HDWINA2xx extends HDWGeneric {
+  }
+</script>

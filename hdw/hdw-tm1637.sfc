@@ -1,0 +1,22 @@
+<!--
+  File: hdw-tm1637.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for TM1637 numeric display elements.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main">
+    <div style="text-align:center;">
+      <span u-text="value" style="font-size:4rem;font-style:italic;"></span>
+    </div>
+    <div class="form-grid">
+      <label>Brightness:</label><output u-text="brightness"></output>
+    </div>
+  </div>
+</template>
+
+<script>
+  export default class HDWTM1637 extends HDWGeneric {
+  }
+</script>

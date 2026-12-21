@@ -72,7 +72,7 @@ npm run pack:icons       # Generate icons.svg from icon sources
 │   ├── micro.ts              # Widget registry & lifecycle
 │   ├── microHub.ts           # Data hub (pub/sub)
 │   ├── GenericWidget.ts      # Base widget class
-│   ├── *Widget.ts            # Specialized widgets (ButtonWidget, TimerWidget, etc.)
+│   ├── *Widget.ts # Remaining specialized legacy widgets
 │   └── utils.ts              # Shared utilities
 ├── server/                   # Node.js Portal server
 │   ├── HomeDingServer.ts     # Main Express app + routing

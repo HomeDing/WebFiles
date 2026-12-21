@@ -1,0 +1,31 @@
+<!--
+  File: hdw-radio.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for radio tuner elements.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-grid">
+    <label>Frequency:</label>
+    <span>
+      <output u-text="frequency" style="width:7ch;"></output>
+      <button u-action="seek" value="0">&lt;&lt;</button>
+      <button u-action="seek" value="1">&gt;&gt;</button>
+    </span>
+    <label>RSSI:</label><output u-text="rssi"></output>
+    <label>SNR:</label><output u-text="snr"></output>
+    <label>Station:</label><output u-text="stationname"></output>
+  </div>
+  <div class="footer form-actions">
+    <button u-action="frequency" value="9440">hr1</button>
+    <button u-action="frequency" value="8930">hr3</button>
+    <button u-action="frequency" value="10300">AB</button>
+    <button u-action="frequency" value="8840">B2</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWRadio extends HDWGeneric {
+  }
+</script>

@@ -1,6 +1,5 @@
 // file: microRegistry.ts
 
-import {createHTMLElement} from "./utils";
 import { MicroControlClass } from "./microControls";
 
 enum MicroState {

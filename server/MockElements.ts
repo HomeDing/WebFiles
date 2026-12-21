@@ -167,6 +167,7 @@ export class MockBL0937 extends VirtualBaseElement {
 
   setConfig(bus: EventBusClass, config: { [key: string]: any }) {
     super.setConfig(bus, config, this._defaultConfig);
+    this.state.mode = String(this.config.mode ?? 'voltage');
   }
 
   async getState(): Promise<unknown> {
@@ -308,6 +309,43 @@ export class MockDisplay extends VirtualBaseElement {
 } // class MockDisplay
 
 
+export class MockTM1637 extends VirtualBaseElement {
+  setConfig(bus: EventBusClass, config: { [key: string]: any }) {
+    super.setConfig(bus, config);
+    this.state.value = String(config.value ?? '--:--');
+    this.state.brightness = String(config.brightness ?? 4);
+  }
+
+  async doAction(action: { [key: string]: any }) {
+    if (action.value != null) this.state.value = String(action.value);
+    if (action.brightness != null) this.state.brightness = String(action.brightness);
+    super.doAction(action);
+  }
+} // MockTM1637
+
+
+export class MockRadio extends VirtualBaseElement {
+  setConfig(bus: EventBusClass, config: { [key: string]: any }) {
+    super.setConfig(bus, config);
+    this.state.frequency = String(config.frequency ?? 8930);
+    this.state.volume = String(config.volume ?? 0);
+    this.state.stationname = String(config.stationname ?? '');
+    this.state.rssi = String(config.rssi ?? 63);
+    this.state.snr = String(config.snr ?? 0);
+  }
+
+  async doAction(action: { [key: string]: any }) {
+    if (action.frequency != null) this.state.frequency = String(action.frequency);
+    if (action.volume != null) this.state.volume = String(action.volume);
+    if (action.seek != null) {
+      const step = Number(action.seek) === 1 ? 10 : -10;
+      this.state.frequency = String(Number(this.state.frequency) + step);
+    }
+    super.doAction(action);
+  }
+} // MockRadio
+
+
 export function register(registry: RegistryClass) {
   registry.registerType('device', MockDevice);
   registry.registerType('dstime', MockTime);
@@ -320,6 +358,9 @@ export function register(registry: RegistryClass) {
   registry.registerType('button', MockStandard);
   registry.registerType('value', MockValue);
   registry.registerType('timer', MockTimer);
+  registry.registerType('tm1637', MockTM1637);
+  registry.registerType('radio', MockRadio);
+  registry.registerType('displaylcd', MockDisplay);
 
   registry.registerType('digitalout', MockStandard);
   registry.registerType('pwmout', MockStandard);

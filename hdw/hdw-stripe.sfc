@@ -1,0 +1,30 @@
+<!--
+  File: hdw-stripe.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for LED stripe elements.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="block form-grid">
+    <label>Mode:</label><output u-text="mode"></output>
+    <label>Duration:</label>
+    <div>
+      <input type="range" max="20000" step="100" u-value="duration" u-units="ms">
+      <output u-value="duration"></output>
+    </div>
+    <label>Effect Length:</label>
+    <div>
+      <input type="range" max="255" u-value="effectlength">
+      <output u-value="effectlength"></output>
+    </div>
+  </div>
+  <div class="footer form-actions">
+    <button u-action="mode" value="flow">flow</button>
+  </div>
+</template>
+
+<script>
+  export default class HDWStripe extends HDWGeneric {
+  }
+</script>

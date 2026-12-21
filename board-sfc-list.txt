@@ -15,6 +15,12 @@ hdw\hdw-ntptime
 hdw\hdw-rfsend
 hdw\hdw-rfcodes
 hdw\hdw-pwmout
+hdw\hdw-bl0937
+hdw\hdw-stripe
+hdw\hdw-tm1637
+hdw\hdw-ina2xx
+hdw\hdw-radio
+hdw\hdw-displaylcd
 hdw\hdw-color
 hdw\hdw-select
 hdw\hdw-light

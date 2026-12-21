@@ -276,7 +276,6 @@ Suggested order: template-only cards first, then behavioral widgets, then the di
 
 | Legacy widget | Target SFC | Behavior to preserve |
 | --- | --- | --- |
-| `TimerWidget` (`timer`, form template in board-templates.htm) | `hdw-timer` | `toSeconds()` for waittime/pulsetime/cycletime/time. Draw the `.u-bar .pulse` / `.current` widths from these values. Keep the start/stop/next actions. Consider `u-duration`. |
 | Legacy `ValueWidget` (`u-is="value"`) | Removed | No active selector remains; `board.htm` uses `hdw-value`. |
 | `hdw-input` (UComponent) or `hdw-onoff` | Range/switch/checkbox, `.up`/`.down` buttons, toggle. Emit a bubbling `change` so that HDWGeneric's `onchange` dispatches it. |
 | `SelectWidget` (`select`) | `hdw-select` | Migrated for the bulb scene selector; reads nested options from DataHub and dispatches `index` on change. |

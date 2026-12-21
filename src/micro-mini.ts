@@ -30,13 +30,6 @@ document.addEventListener('DOMContentLoaded', function() {
   window.setTimeout(f, 40);
 });
 
-// core set of Widgets
-import { BL0937WidgetClass } from "./BL0937Widget";
-import { TimerWidgetClass } from "./TimerWidget";
-
-BL0937WidgetClass;
-TimerWidgetClass;
-
 // extends to the full set of Widgets
 
 // End.

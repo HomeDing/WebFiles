@@ -1,7 +1,6 @@
 {
   "template": { "0": { "active":1}},
   "p9813": { "0": { "active":1}},
-  "my": { "0": { "active":1}},
   "diag": { "0": { "active":1}},
   "value": { "0": { "active":1}},
   "button": { "0": { "active":1}},
@@ -14,7 +13,6 @@
   "map": { "0": { "active":1}},
   "time": { "0": { "active":1}},
   "alarm": { "0": { "active":1}},
-  "timer": { "0": { "active":1}},
   "schedule": { "0": { "active":1}},
   "digitalin": { "0": { "active":1}},
   "digitalsignal": { "0": { "active":1}},
