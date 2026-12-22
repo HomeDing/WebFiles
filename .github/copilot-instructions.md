@@ -1,27 +1,36 @@
 # Copilot Instructions — HomeDing WebFiles
 
-**Purpose:** Orient AI coding agents to be immediately productive in this monorepo containing embedded device UI, portal server, and SFC component system.
+**Purpose:** Orient AI coding agents to be immediately productive in this monorepo
+containing embedded device UI, portal server, and SFC component system.
 
-* **Don't use:** Exclude any information from the file `_temp.md` (project raw ideas and notes) , any
-  back files `*.bak` and files from the `_back` folder (older versions of files).
+* **Don't use:** Exclude any information from the file `_temp.md` (project raw ideas and
+  notes) , any back files `*.bak` and files from the `_back` folder (older versions of
+  files).
 
 
 ## Big Picture Architecture
 
 This is a **hybrid monorepo**:
 
-* **Client-side UI** (`/src`, `/sfc`) — compiled into `micro.js` and deployed to embedded HomeDing devices or Node.js portal
+* **Client-side UI** (`/src`, `/sfc`) — compiled into `micro.js` and deployed to
+  embedded HomeDing devices or Node.js portal
 * **Portal Server** (`/server`) — Express-based Node.js server for discovering and managing local HomeDing devices
-* **SFC Subsystem** (`/sfc` subproject) — tiny Single File Component runtime (Web Components) used by portal and devices
-* **Device simulations** (`/case`) — device simulation configs (e.g., `case-display/`, `case-rf/`)
+* **SFC Subsystem** (`/sfc` subproject) — tiny Single File Component runtime (Web
+  Components) used by portal and devices
+* **Device simulations** (`/case`) — device simulation configs (e.g., `case-display/`,
+  `case-rf/`)
 
 
 ### Key Data Flow
 
-1. **Device Discovery** → `server/Discover.ts` uses mDNS to locate HomeDing devices on the network
-2. **Config Proxy** → `server/ProxyElement.ts` and `server/MockElements.ts` map real device configs to UI
-3. **Client Rendering** → `src/micro.ts` (utilities) + SFC `u-datahub` render dynamic UIs from configs
-4. **SFC Components** → Portal uses `/sfc/*.sfc` files (Web Components) for reusable UI pieces
+1. **Device Discovery** → `server/Discover.ts` uses mDNS to locate HomeDing devices on
+   the network
+2. **Config Proxy** → `server/ProxyElement.ts` and `server/MockElements.ts` map real
+   device configs to UI
+3. **Client Rendering** → `src/micro.ts` (utilities) + SFC `u-datahub` render dynamic
+   UIs from configs
+4. **SFC Components** → Portal uses `/sfc/*.sfc` files (Web Components) for reusable UI
+   pieces
 
 
 ## When to Look First
@@ -103,7 +112,8 @@ npm run pack:icons       # Generate icons.svg from icon sources
 ### 1. Widget System (SFC)
 
 * Interactive element cards are SFC components in `hdw/hdw-*.sfc`.
-* Cards bind to HTML attributes (e.g., `u-text`, `u-value`, `u-active`, `u-action`) for declarative data binding.
+* Cards bind to HTML attributes (e.g., `u-text`, `u-value`, `u-active`, `u-action`) for
+  declarative data binding.
 * Data changes propagate via `window.datahub.subscribe()`.
 
 
@@ -111,29 +121,35 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 * `window.datahub` is the shared singleton data store for SFC components.
 * Paths use `/` as delimiter (e.g., `device/0/light/led/value`).
-* **Subscribe patterns:** `device/0/light/*/value` (wildcard single segment), `device/**/value` (recursive).
+* **Subscribe patterns:** `device/0/light/*/value` (wildcard single segment),
+  `device/**/value` (recursive).
 * Used to sync device state → UI and vice versa.
 
 
 ### 3. Server Routes (Portal)
 
 * **Express Router** defined in `server/HomeDingServer.ts`.
-* Routes map to device APIs: `/api/device/:id/...` proxies to real device or MockElements.
-* **Config proxying:** requests to `/config` or `/env.json` route to `ProxyElement.ts` for real devices or `MockElements.ts` for simulation.
+* Routes map to device APIs: `/api/device/:id/...` proxies to real device or
+  MockElements.
+* **Config proxying:** requests to `/config` or `/env.json` route to `ProxyElement.ts`
+  for real devices or `MockElements.ts` for simulation.
 
 
 ### 4. CSS
 
-`docstyle.css` and `iotstyle.css` are generated from Sass modules in `css/`; make style changes in `css/`, not in the generated files.
-CSS architecture, Sass modules, design tokens, implementation conventions, build and test commands, and device
-compatibility guidance are documented in [CSS implementation instructions](../css/css.instructions.md).
+`docstyle.css` and `iotstyle.css` are generated from Sass modules in `css/`; make style
+changes in `css/`, not in the generated files.  CSS architecture, Sass modules, design
+tokens, implementation conventions, build and test commands, and device compatibility
+guidance are documented in
+[CSS implementation instructions](../css/css.instructions.md).
 
 
 ### 5. SFC (Single File Components) — Separate System
 
 * Web Components loaded dynamically; see `sfc/` subproject for details.
 * Used by portal for reusable UI widgets (e.g., `u-toast.sfc`, `u-form-*.sfc`).
-* **Important:** SFC subsystem has its own `copilot-instructions.md` — refer to it for modifications.
+* **Important:** SFC subsystem has its own `copilot-instructions.md` — refer to it for
+  modifications.
 
 
 ## When Modifying Key Areas
@@ -163,7 +179,8 @@ compatibility guidance are documented in [CSS implementation instructions](../cs
 
 ## Critical Files (Don't Break)
 
-* **`src/micro.ts`** — Widget registry initialization; breaking this breaks all UI binding.
+* **`src/micro.ts`** — Widget registry initialization; breaking this breaks all UI
+  binding.
 * **`u-datahub.sfc`** — SFC data hub API (`publish`, `subscribe`, `get`, `replay`).
 * **`server/HomeDingServer.ts`** — Express app setup; affects all portal routing.
 
@@ -183,11 +200,14 @@ npm run build:css && npm run test:css        # SCSS lint
 
 ## Agent-Specific Guidelines
 
-1. **Preserve public APIs:** `window.datahub` and `window.sfc` (from `/sfc/` subproject) are used by external configs and device code; breaking changes require version bump.
-2. **Bundle size matters:** Device distributions must fit constraints (`dist` ≤ 1 MB, `dist-mini` ≤ 128 KB). Use `npm run pack:*` to check footprints.
+1. **Preserve public APIs:** `window.datahub` and `window.sfc` (from `/sfc/` subproject)
+   are used by external configs and device code; breaking changes require version bump.
+2. **Bundle size matters:** Device distributions must fit constraints (`dist` ≤ 1 MB,
+   `dist-mini` ≤ 128 KB).  Use `npm run pack:*` to check footprints.
 3. **mDNS discovery is optional:** Portal works with or without device discovery; keep
    `server/Discover.ts` changes backward compatible.
 
 ---
 
-**If unclear:** Check `README.md` for project goals, or ask about specific widget behaviors in `src/` or server routing in `server/`.
+**If unclear:** Check `README.md` for project goals, or ask about specific widget
+behaviors in `src/` or server routing in `server/`.
