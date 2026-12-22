@@ -67,7 +67,8 @@ blockquote {
 }
 
 .markdown-alert.markdown-alert-important {
-  border-color: hsl(var(--important-hue) 90% 40%);;
+  border-color: hsl(var(--important-hue) 90% 40%);
+  ;
 }
 
 .markdown-alert.markdown-alert-warning {
@@ -80,13 +81,13 @@ blockquote {
   border-color: hsl(var(--caution-hue) 90% 40%);
   background-color: hsl(var(--caution-hue) 60% 85%);
   color: black;
-}  
+}
 
 .markdown-alert.markdown-alert-question {
   border-color: hsl(var(--question-hue) 90% 40%);
   background-color: hsl(var(--question-hue) 60% 85%);
   color: black;
-}  
+}
 
 // mark links to external sites
 
@@ -169,6 +170,10 @@ h4 {
   min-height: 1em;
 }
 
+ul.nostyle {
+  list-style: none;
+  padding-inline-start: 0;
+}
 
 @media print {
   html,

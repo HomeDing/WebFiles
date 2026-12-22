@@ -33,11 +33,14 @@ $u-card-gap: 16px;
   // Design of cards, colors borders, paddings
   --card-back: var(--back);
   --card-color: var(--color);
-  --card-head: hsl(#{base.$u-hue} 20% 80%);
-  --card-head-active: #{hsl(base.$u-hue, 60%, 70%)};
+  --card-line: var(--brand-500);
+  --card-head: hsl(from var(--brandback) h 0 l / alpha);
+  --card-head-active: var(--brandback);
   --card-head-text: black;
 
   --card-border: none;
+  --card-shadow: 0.1em 0.1em 0.8em rgb(from var(--card-line) r g b / 60%), 0 0 0.2em rgb(from var(--card-line) r g b / 60%);
+
   --card-padding: 0.5em;
   --card-image-size: 120px;
   --card-icon-size: 2.75em;
@@ -131,6 +134,7 @@ $u-card-gap: 16px;
   position: relative;
   width: var(--card-width);
   height: var(--card-height);
+  color: var(--card-color);
 
   // used a card grid for normal cards (not horizonal)
   display: grid;
@@ -143,6 +147,7 @@ $u-card-gap: 16px;
   background-color: var(--card-back);
   border: var(--card-border);
   border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
 
   @media print {
     border: 1px solid var(--color);

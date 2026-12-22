@@ -24,14 +24,26 @@ $u-sidebar-width: 14em;
 
 :root {
   --sidebar-width: #{$u-sidebar-width};
+  --sidebar-back: var(--back);
+  --sidebar-color: var(--color);
+  --sidebar-line: var(--line);
+  --sidebar-border: var(--border);
+  --sidebar-radius: 0;
+  --sidebar-shadow: var(--shadow);
 
   --header-back: var(--back);
   --header-color: var(--color);
+  --header-line: var(--line);
+  --header-border: var(--border);
+  --header-radius: 0;
+  --header-shadow: var(--shadow);
 
-  // --main-back: light-dark(white, black);
-  // --main-back: light-dark(hsl(#{base.$u-hue} 0 90%), hsl(#{base.$u-hue} 0 10%));
-  --main-back: light-dark(var(--brand-50), var(--brand-950));
-   --main-color: var(--color);
+  --main-back: var(--back);
+  --main-color: var(--color);
+  --main-line: var(--line);
+  --main-border: var(--border);
+  --main-radius: 0;
+  --main-shadow: var(--shadow);
   --main-width: #{$u-main-width};
 
   --navbar-back: #{base.$u-primary};
@@ -40,11 +52,19 @@ $u-sidebar-width: 14em;
 
   --footer-back: var(--back);
   --footer-color: var(--color);
+  --footer-line: var(--line);
+  --footer-border: var(--border);
+  --footer-radius: 0;
+  --footer-shadow: var(--shadow);
 
   // menu element
-  --menu-back: light-dark(white, black);
-  --menu-color: light-dark(black, white);
-  --menu-top: 6.8em;
+  --menu-back: var(--back);
+  --menu-color: var(--color);
+  --menu-line: var(--menu-color);
+  --menu-border: 1px solid var(--menu-line);
+  --menu-radius: 0;
+  --menu-shadow: var(--shadow);
+  --menu-top: 6em;
   --menu-width: 14em;
   --menu-padding: var(--layout-padding);
 
@@ -74,7 +94,8 @@ body.sitelayout {
 
   >header {
     grid-area: header;
-    margin-bottom: var(--layout-gap);
+
+    // margin-bottom: var(--layout-gap);
   }
 
   >.navbar {
@@ -107,6 +128,9 @@ body.sitelayout {
     padding: var(--layout-padding);
     background-color: var(--header-back);
     color: var(--header-color);
+    border: var(--header-border);
+    border-radius: var(--header-radius);
+    box-shadow: var(--header-shadow);
 
     @media print {
       display: none !important;
@@ -163,7 +187,7 @@ body.sitelayout {
     >img,
     >svg {
       align-self: center;
-      margin:0;
+      margin: 0;
       padding: 0;
       min-width: 1.25em;
       height: 1lh;
@@ -193,8 +217,11 @@ body.sitelayout {
   }
 
   .sidebar {
-    color: var(--main-color);
-    background-color: var(--main-back);
+    color: var(--sidebar-color);
+    background-color: var(--sidebar-back);
+    border: var(--sidebar-border);
+    border-radius: var(--sidebar-radius);
+    box-shadow: var(--sidebar-shadow);
     padding: var(--layout-padding);
     width: var(--sidebar-width);
 
@@ -206,6 +233,9 @@ body.sitelayout {
   main {
     background-color: var(--main-back);
     color: var(--main-color);
+    border: var(--main-border);
+    border-radius: var(--main-radius);
+    box-shadow: var(--main-shadow);
     padding: var(--layout-padding) 0;
     container-name: main;
     container-type: inline-size;
@@ -214,6 +244,9 @@ body.sitelayout {
   footer {
     background-color: var(--footer-back);
     color: var(--footer-color);
+    border: var(--footer-border);
+    border-radius: var(--footer-radius);
+    box-shadow: var(--footer-shadow);
     padding: var(--layout-padding);
   }
 
@@ -226,7 +259,9 @@ body.sitelayout {
 .menu {
   position: absolute;
   display: block;
-  border: 1px solid var(--menu-color);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-shadow);
   background-color: var(--menu-back);
   color: var(--menu-color);
   width: var(--menu-width);

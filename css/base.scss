@@ -5,8 +5,6 @@
 // ===== Colors =====
 // hue of 220 is signature of this style
 
-@use 'sass:color';
-
 // the u-hue value is the main color of the style
 $u-hue: 220deg;
 
@@ -55,6 +53,7 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --hue: 220deg;
   --brand-color: hsl(var(--hue) 80% 30%);
 
+  --brand-00: white;
   --brand-50: hsl(var(--hue) 100% 98%); // #f4f8ff;
   --brand-100: hsl(var(--hue) 76% 93%); // #E0E9FB;
   --brand-200: hsl(var(--hue) 72% 85%); // #BDD0F4;
@@ -66,29 +65,45 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --brand-800: hsl(var(--hue) 57% 31%); // #22407C;
   --brand-900: hsl(var(--hue) 50% 27%); // #223967;
   --brand-950: hsl(var(--hue) 47% 18%); // #182743;
-
+  --brand-999: black;
 
   // standard colors used for <html>
-  --back: light-dark(var(--brand-100), var(--brand-900));
+  --page-back: light-dark(var(--brand-50), var(--brand-950));
+  --page-color: red;
+
+  // default for all visual containers
+  --back: light-dark(var(--brand-00), var(--brand-950));
+  --brandback: light-dark(var(--brand-200), var(--brand-800));
   --color: light-dark(var(--brand-950), var(--brand-100));
+  --line: var(--brand-500);
+  --border: none;
+  --radius: var(--border-radius);
+  --shadow: none;
 
   --link-color: light-dark(var(--brand-800), var(--brand-200));
   --link-color-hover: light-dark(hsl(150deg 57% 31%), hsl(150deg 72% 85%));
 
   --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%);
-  --success-line: hsl(var(--success-hue) 90% 40%);
+  --success-line: hsl(var(--success-hue) 50% 50%);
   --success-color: black;
 
   --warning-hue: 36deg;
   --warning-back: hsl(var(--warning-hue) 90% 75%);
-  --warning-line: hsl(var(--warning-hue) 90% 40%);
+  --warning-line: hsl(var(--warning-hue) 50% 50%);
   --warning-color: black;
 
   --error-hue: 0deg;
   --error-back: hsl(var(--error-hue) 90% 75%);
-  --error-line: hsl(var(--error-hue) 90% 40%);
+  --error-line: hsl(var(--error-hue) 50% 50%);
   --error-color: black;
+
+  --info-box-back: light-dark(var(--brand-50), var(--brand-950));
+  --info-box-color: var(--color);
+  --info-box-line: var(--brand-500);
+  --info-box-border: none;
+  --info-box-radius: var(--border-radius);
+  --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
 
   --disabled: gray;
   --brand-connect: #00cc00;
@@ -100,7 +115,7 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
 
   --text-gap: var(--gap-s);
 
-  --input-padding-block: 0.5rem;
+  --input-padding-block: 0.25rem;
   --input-padding-inline: 0.5rem;
   --input-border-width: 2px;
 
@@ -139,7 +154,7 @@ body {
   font-size: 1rem;
   line-height: 1.2;
   color: var(--color);
-  background-color: var(--back);
+  background-color: var(--page-back);
 }
 
 // apply a natural box layout model to all elements, but allowing components to change
@@ -182,42 +197,49 @@ h1 {
 }
 
 
-
-
 .info-box {
   margin: var(--layout-padding);
   padding: var(--layout-padding);
-  border: 2px solid var(--color);
-  border-radius: var(--border-radius);
+  background-color: var(--info-box-back);
+  color: var(--info-box-color);
+  border: var(--info-box-border);
+  border-radius: var(--info-box-radius);
   font-family: sans-serif;
-}
+  box-shadow: var(--info-box-shadow);
 
-.success,
-.valid {
-  border-color: var(--success-line);
-  background-color: var(--success-back);
-  color: var(--success-color);
-}
+  &.success,
+  &.valid {
+    --info-box-back: var(--success-back);
+    --info-box-color: var(--success-color);
+    --info-box-line: var(--success-line);
+    --info-box-border: 1px solid var(--info-box-line);
+    --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
+  }
 
-.warning,
-.invalid {
-  border-color: var(--warning-line);
-  background-color: var(--warning-back);
-  color: var(--warning-color);
-}
+  &.warning,
+  &.invalid {
+    --info-box-back: var(--warning-back);
+    --info-box-color: var(--warning-color);
+    --info-box-line: var(--warning-line);
+    --info-box-border: 1px solid var(--info-box-line);
+    --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
+  }
 
-.error {
-  border-color: var(--error-line);
-  background-color: var(--error-back);
-  color: var(--error-color);
-}
+  &.error {
+    --info-box-back: var(--error-back);
+    --info-box-color: var(--error-color);
+    --info-box-line: var(--error-line);
+    --info-box-border: 1px solid var(--info-box-line);
+    --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
+  }
 
-.tip {
-  border-color: var(--success-line);
-}
+  &.tip {
+    border-color: var(--success-line);
+  }
 
-.question {
-  border-color: var(--warning-line);
+  & .question {
+    border-color: var(--warning-line);
+  }
 }
 
 .noprint {

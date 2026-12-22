@@ -4,10 +4,10 @@
 :root {
   --table-hue: 220deg;
   --table-border: light-dark(black, white);
-  --table-bg-head: light-dark(hsl(var(--table-hue) 60 70%), hsl(var(--table-hue) 60 30%));
-  --table-color: light-dark(hsl(var(--table-hue) 0 0%), hsl(var(--table-hue) 0 100%));
-  --table-bg-body: light-dark(hsl(var(--table-hue) 20% 95%), hsl(var(--table-hue) 20% 5%));
-  --table-bg-body2: light-dark(hsl(var(--table-hue) 20% 85%), hsl(var(--table-hue) 20% 15%));
+  --table-bg-head: var(--brandback);
+  --table-color: var(--color);
+  --table-bg-body: light-dark(var(--brand-50), var(--brand-950));
+  --table-bg-body2: light-dark(var(--brand-100), var(--brand-900));
 }
 
 // Tables
@@ -39,6 +39,7 @@ table {
     vertical-align: top;
     padding: 0.2em 0.6em;
     border-bottom: 1px solid var(--table-border);
+    color: var(--table-color);
   }
 
   th {

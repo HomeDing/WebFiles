@@ -2,6 +2,10 @@
 
 **Purpose:** Orient AI coding agents to be immediately productive in this monorepo containing embedded device UI, portal server, and SFC component system.
 
+* **Don't use:** Exclude any information from the file `_temp.md` (project raw ideas and notes) , any
+  back files `*.bak` and files from the `_back` folder (older versions of files).
+
+
 ## Big Picture Architecture
 
 This is a **hybrid monorepo**:
@@ -11,12 +15,14 @@ This is a **hybrid monorepo**:
 * **SFC Subsystem** (`/sfc` subproject) — tiny Single File Component runtime (Web Components) used by portal and devices
 * **Device simulations** (`/case`) — device simulation configs (e.g., `case-display/`, `case-rf/`)
 
+
 ### Key Data Flow
 
 1. **Device Discovery** → `server/Discover.ts` uses mDNS to locate HomeDing devices on the network
 2. **Config Proxy** → `server/ProxyElement.ts` and `server/MockElements.ts` map real device configs to UI
 3. **Client Rendering** → `src/micro.ts` (utilities) + SFC `u-datahub` render dynamic UIs from configs
 4. **SFC Components** → Portal uses `/sfc/*.sfc` files (Web Components) for reusable UI pieces
+
 
 ## When to Look First
 
@@ -33,6 +39,7 @@ This is a **hybrid monorepo**:
 **Don't use:** Exclude any information from the file `_temp.md` (project raw ideas and
 notes) , any back files `*.bak` and files from the `_back` folder (older versions of
 files).
+
 
 ## Build & Dev Workflow (Explicit Commands)
 
@@ -65,6 +72,7 @@ npm run pack:icons       # Generate icons.svg from icon sources
 
 **Key:** `npm run dev` combines frontend asset watchers in parallel for rapid iteration. Always use `npm run start` to start the web server.
 
+
 ## Project Structure
 
 ``` txt
@@ -88,13 +96,16 @@ npm run pack:icons       # Generate icons.svg from icon sources
 └── dist/, dist-mini/         # Build artifacts (packed for deployment)
 ```
 
+
 ## Core Conventions & Patterns
+
 
 ### 1. Widget System (SFC)
 
 * Interactive element cards are SFC components in `hdw/hdw-*.sfc`.
 * Cards bind to HTML attributes (e.g., `u-text`, `u-value`, `u-active`, `u-action`) for declarative data binding.
 * Data changes propagate via `window.datahub.subscribe()`.
+
 
 ### 2. Hub (Data Pub/Sub)
 
@@ -103,11 +114,13 @@ npm run pack:icons       # Generate icons.svg from icon sources
 * **Subscribe patterns:** `device/0/light/*/value` (wildcard single segment), `device/**/value` (recursive).
 * Used to sync device state → UI and vice versa.
 
+
 ### 3. Server Routes (Portal)
 
 * **Express Router** defined in `server/HomeDingServer.ts`.
 * Routes map to device APIs: `/api/device/:id/...` proxies to real device or MockElements.
 * **Config proxying:** requests to `/config` or `/env.json` route to `ProxyElement.ts` for real devices or `MockElements.ts` for simulation.
+
 
 ### 4. CSS
 
@@ -115,13 +128,16 @@ npm run pack:icons       # Generate icons.svg from icon sources
 CSS architecture, Sass modules, design tokens, implementation conventions, build and test commands, and device
 compatibility guidance are documented in [CSS implementation instructions](../css/css.instructions.md).
 
+
 ### 5. SFC (Single File Components) — Separate System
 
 * Web Components loaded dynamically; see `sfc/` subproject for details.
 * Used by portal for reusable UI widgets (e.g., `u-toast.sfc`, `u-form-*.sfc`).
 * **Important:** SFC subsystem has its own `copilot-instructions.md` — refer to it for modifications.
 
+
 ## When Modifying Key Areas
+
 
 ### Adding a New Widget Type
 
@@ -130,11 +146,13 @@ compatibility guidance are documented in [CSS implementation instructions](../cs
 3. Implement `connectedCallback()` and `newData()` methods.
 4. Rebuild: `npm run build:ts`.
 
+
 ### Adding Portal Server Routes
 
 1. Edit `server/HomeDingServer.ts` — add route to `this._api`.
 2. For device discovery, use `this._deviceRegistry` or `this._discovery`.
 3. Rebuild: `npm run build:server`.
+
 
 ### Device Simulation (Testing Without Hardware)
 
@@ -142,11 +160,13 @@ compatibility guidance are documented in [CSS implementation instructions](../cs
 2. Update `server/MockElements.ts` to implement matching element behaviors.
 3. Start portal with simulation: `npm run start -- --case case-display`.
 
+
 ## Critical Files (Don't Break)
 
 * **`src/micro.ts`** — Widget registry initialization; breaking this breaks all UI binding.
 * **`u-datahub.sfc`** — SFC data hub API (`publish`, `subscribe`, `get`, `replay`).
 * **`server/HomeDingServer.ts`** — Express app setup; affects all portal routing.
+
 
 ## Testing Before Merge
 
@@ -159,6 +179,7 @@ npm run build:ts && npm run test:ts   # TypeScript syntax + lint
 npm run build:server && npm run test:server  # Server lint
 npm run build:css && npm run test:css        # SCSS lint
 ```
+
 
 ## Agent-Specific Guidelines
 

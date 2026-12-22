@@ -23,7 +23,7 @@ input,
 input[type='checkbox'],
 input[type='radio'],
 label {
-  display: inline-flex;
+  display: inline-block;
   vertical-align: bottom;
   align-items: center;
   gap: var(--text-gap);
@@ -54,12 +54,8 @@ label {
 
 input,
 select {
-  border-color: var(--color);
-}
-
-input,
-select {
   width: 22ch;
+  border-color: var(--color);
   border-radius: var(--border-radius);
 }
 
@@ -132,6 +128,10 @@ input.band {
   &.saturation {
     background: linear-gradient(to right, black 0%, white 100%);
   }
+}
+
+output {
+  padding-block: calc(var(--input-padding-block) + var(--input-border-width));
 }
 
 *:focus-visible {

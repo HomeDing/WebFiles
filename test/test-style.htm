@@ -67,7 +67,7 @@
     .brandblock {
       display: inline-block;
       width: 4.1em;
-      height:2.4em;
+      height: 2.4em;
     }
 
     .card .main .e-icon {
@@ -83,7 +83,7 @@
 
 </head>
 
-<body class="sitelayout" >
+<body class="sitelayout">
   <header>
     <svg class="icon">
       <use href="/icons.svg#device" />
@@ -115,14 +115,16 @@
 
   <nav class="sidebar">
     <code>&lt;nav.sidebar&gt;</code><br>
-    <li><a href="./test-style.htm">test-style</a></li>
-    <li><a href="./test-page.htm">test-page</a></li>
-    <li><a href="./test-docstyle.htm">test-docstyle</a></li>
-    <li><a href="./test-cards.htm">test-cards</a></li>
-    <li><a href="./test-dialog.htm">test-dialog</a></li>
-    <li><a href="./test-element.htm">test-element</a></li>
-    <li><a href="./test-gaugechart.htm">gaugechart</a></li>
-    <li><a href="./test-piechart.htm">piechart</a></li>
+    <ul class="nostyle">
+      <li><a href="./test-style.htm">test-style</a></li>
+      <li><a href="./test-page.htm">test-page</a></li>
+      <li><a href="./test-docstyle.htm">test-docstyle</a></li>
+      <li><a href="./test-cards.htm">test-cards</a></li>
+      <li><a href="./test-dialog.htm">test-dialog</a></li>
+      <li><a href="./test-element.htm">test-element</a></li>
+      <li><a href="./test-gaugechart.htm">gaugechart</a></li>
+      <li><a href="./test-piechart.htm">piechart</a></li>
+    </ul>
   </nav>
 
   <main>
@@ -149,22 +151,22 @@
       <li>--focus: <u-color cssvar="focus"></u-color></li>
     </ul>
 
-        <h2>Palette</h2>
+    <h2>Palette</h2>
 
-        <span class="brandblock" style="background-color:var(--brand-50) ; color:black">50</span>
-        <span class="brandblock" style="background-color:var(--brand-100); color:black">100</span>
-        <span class="brandblock" style="background-color:var(--brand-200); color:black">200</span>
-        <span class="brandblock" style="background-color:var(--brand-300); color:black">300</span>
-        <span class="brandblock" style="background-color:var(--brand-400); color:black">400</span>
-        <span class="brandblock" style="background-color:var(--brand-500); color:black">500</span>
-        <span class="brandblock" style="background-color:var(--brand-600); color:white">600</span>
-        <span class="brandblock" style="background-color:var(--brand-700); color:white">700</span>
-        <span class="brandblock" style="background-color:var(--brand-800); color:white">800</span>
-        <span class="brandblock" style="background-color:var(--brand-900); color:white">900</span>
-        <span class="brandblock" style="background-color:var(--brand-950); color:white">950</span>
+    <span class="brandblock" style="background-color:var(--brand-50) ; color:black">50</span>
+    <span class="brandblock" style="background-color:var(--brand-100); color:black">100</span>
+    <span class="brandblock" style="background-color:var(--brand-200); color:black">200</span>
+    <span class="brandblock" style="background-color:var(--brand-300); color:black">300</span>
+    <span class="brandblock" style="background-color:var(--brand-400); color:black">400</span>
+    <span class="brandblock" style="background-color:var(--brand-500); color:black">500</span>
+    <span class="brandblock" style="background-color:var(--brand-600); color:white">600</span>
+    <span class="brandblock" style="background-color:var(--brand-700); color:white">700</span>
+    <span class="brandblock" style="background-color:var(--brand-800); color:white">800</span>
+    <span class="brandblock" style="background-color:var(--brand-900); color:white">900</span>
+    <span class="brandblock" style="background-color:var(--brand-950); color:white">950</span>
 
-        <p>light: Use 950 on 50</p>
-        <p>dark: Use 100 on 900</p>
+    <p>light: Use 950 on 50</p>
+    <p>dark: Use 100 on 900</p>
     <table id="colorsample">
       <thead>
         <tr>
@@ -322,18 +324,28 @@
           </p>
           <p><a href="updateicons.htm">Update FavIcons</a> <a href="/panel.htm">Panel</a></p>
 
-          <progress style="display:inline-block;width:100%;height:2rem;transform:rotate(90)" value="0.6"></progress>
-
-          <div style="min-height: 1rem">
-            <div class="ux-levelbar ux-value" style="width: 50%"></div>
-          </div>
-
         </div>
         <div class="footer form-actions">
           <button>action</button><button disabled>disabled</button>
         </div>
       </div>
 
+      <div class="card active">
+        <div class="header">
+          <svg>
+            <use href="/icons.svg#timer" />
+          </svg>
+          <h3>.header</h3>
+        </div>
+        <div class="main">
+          <h3>Small</h3>
+          <span class="u-bool ux-value border" value="1" u-active="value"></span>
+          <div class="form-grid">
+            <label>enter:</label><input />
+            <label>result:</label><output>out-text.</output>
+          </div>
+        </div>
+      </div>
 
       <div class="card">
         <div class="header">
