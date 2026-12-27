@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio devices and sessions</title>
+  <link rel="icon" type="image/png" href="/favicon48.png" sizes="48x48">
+  <link Content-Type="text/css" href="/docstyle.css" rel="stylesheet" />
+</head>
+
+<body class="sitelayout fillscreen">
+  <header>
+    <h1>Audio devices and sessions</h1>
+  </header>
+  <nav class='navbar'>
+    <a href='/goding-index.htm'>Home</a>
+    <a href='/goding-midi-info.htm'>MIDI-Info</a>
+    <a href='/goding-audio-info.htm'>Audio-Info</a>
+  </nav>
+
+  <main>
+    <h2>Audio sessions</h2>
+    <p id="sessions-status" role="status">Loading audio sessions...</p>
+    <table id="sessions" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">PID</th>
+          <th scope="col">Flow</th>
+          <th scope="col">Active</th>
+          <th scope="col">System sound</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Input devices</h2>
+    <p id="input-status" role="status">Loading input devices...</p>
+    <table id="input" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">ID</th>
+          <th scope="col">Flow</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Output devices</h2>
+    <p id="output-status" role="status">Loading output devices...</p>
+    <table id="output" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">ID</th>
+          <th scope="col">Flow</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script>
+    async function loadTable(endpoint, tableId, statusId, renderRow) {
+      const status = document.querySelector(statusId);
+      const table = document.querySelector(tableId);
+      try {
+        const response = await fetch(endpoint);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const items = await response.json();
+        if (!Array.isArray(items)) {
+          throw new Error('Invalid data list');
+        }
+        const body = table.querySelector('tbody');
+        body.replaceChildren();
+        if (items.length === 0) {
+          status.textContent = 'No entries found.';
+          table.hidden = true;
+          return;
+        }
+        for (const item of items) {
+          renderRow(body.insertRow(), item);
+        }
+        status.hidden = true;
+        table.hidden = false;
+      } catch (error) {
+        console.error(`Unable to load ${endpoint}:`, error);
+        status.textContent = `Unable to load data: ${error.message}`;
+      }
+    }
+
+    loadTable('/api/audio/sessions', '#sessions', '#sessions-status', (row, item) => {
+      row.insertCell().textContent = item.Name ?? '';
+      row.insertCell().textContent = item.PID ?? '';
+      row.insertCell().textContent = item.Flow ?? '';
+      row.insertCell().textContent = item.Active ? 'yes' : 'no';
+      row.insertCell().textContent = item.SystemSound ? 'yes' : 'no';
+    });
+
+    loadTable('/api/audio/input', '#input', '#input-status', (row, item) => {
+      row.insertCell().textContent = item.Name ?? '';
+      row.insertCell().textContent = item.ID ?? '';
+      row.insertCell().textContent = item.Flow ?? '';
+    });
+
+    loadTable('/api/audio/output', '#output', '#output-status', (row, item) => {
+      row.insertCell().textContent = item.Name ?? '';
+      row.insertCell().textContent = item.ID ?? '';
+      row.insertCell().textContent = item.Flow ?? '';
+    });
+  </script>
+</body>
+
+</html>

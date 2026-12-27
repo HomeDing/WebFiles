@@ -1,0 +1,102 @@
+{
+  "Output": {
+    "main": {
+      "device": "con"
+    }
+  },
+  "Input": {
+    "brio": {
+      "name": "Brio"
+    },
+    "micro": {
+      "name": "con"
+    }
+  },
+  "Keyboard": {
+    "dictate": {
+      "command": "{WIN+H}"
+    },
+    "snap": {
+      "command": "{snapshot}"
+    }
+  },
+  "Session": {
+    "traydio": {
+      "name": "trdo",
+      "volume": "20"
+    },
+    "bee": {
+      "name": "bee",
+      "volume": "20"
+    },
+    "sys": {
+      "name": "System sounds",
+      "volume": "80"
+    }
+  },
+  "Window": {
+    "Edge": {
+      "name": "Edge"
+    }
+  },
+  "switch": {
+    "mute": {
+      "onValue": "output/main?mute=$v"
+    }
+  },
+  "scene": {
+    "a": {
+      "steps": [
+        "output/main?mute=1",
+        "output/main?mute=0"
+      ],
+      "delay": "3s"
+    }
+  },
+  "midi": {
+    "K4": {
+      "message": "[15] CC 73",
+      "onMessage": "session/sys?value=$v"
+    },
+    "K5": {
+      "message": "[15] CC 74",
+      "onMessage": "input/brio?value=$v"
+    },
+    "K6": {
+      "message": "[15] CC 75",
+      "onMessage": "input/micro?value=$v"
+    },
+    "K7": {
+      "message": "[15] CC 76",
+      "onMessage": "window/edge?value=$v"
+    },
+    "K8": {
+      "message": "[15] CC 77",
+      "onMessage": "output/main?volume=$v"
+    },
+    "PAD3": {
+      "message": "[15]CC 14",
+      "onMessage": "keyboard/snap?type"
+    },
+    "PAD4": {
+      "message": "[15] CC 15",
+      "onMessage": "keyboard/dictate?type"
+    },
+    "PAD5": {
+      "message": "[15] CC 16,1-",
+      "onMessage": "scene/a?start=1"
+    },
+    "PAD6": {
+      "message": "[15] CC 17,1-",
+      "onMessage": "switch/mute?toggle"
+    },
+    "PAD7": {
+      "message": "[15] CC 18",
+      "onMessage": "window/edge?foreground=1"
+    },
+    "PAD8": {
+      "message": "[15] CC 19",
+      "onMessage": "window/edge?foreground=1"
+    }
+  }
+}

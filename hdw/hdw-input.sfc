@@ -1,0 +1,20 @@
+<!--
+  File: hdw-input.sfc
+  Copyright (c) 2026 by Matthias Hertel, http://www.mathertel.de
+  This work is licensed under a BSD 3-Clause style license, see https://www.mathertel.de/License.aspx
+  HomeDing widget for output elements: display the current volume and mute state.
+-->
+<template light>
+  <u-include ref="#cardHeader"></u-include>
+  <div class="main" style="display:flex;align-items:center;gap:1rem">
+    <div class="form-grid" style="flex-grow: 1">
+      <label>Volume:</label> <span><output u-value="volume"></output> %</span>
+      <label>Mute:</label> <output u-value="mute"></output>
+    </div>
+    <u-vmeter min="0" max="100" style="width:3rem;flex:0 0 3rem"></u-vmeter>
+  </div>
+</template>
+
+<script>
+  export default class HDWInput extends HDWOutput {} 
+</script>

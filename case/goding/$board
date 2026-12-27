@@ -1,0 +1,87 @@
+{
+  "device/0": {
+    "active": "1"
+  },
+  "input/brio": {
+    "active": "1",
+    "mute": "0",
+    "volume": "50"
+  },
+  "input/micro": {
+    "active": "1",
+    "mute": "0",
+    "volume": "72"
+  },
+  "keyboard/dictate": {
+    "active": "1"
+  },
+  "keyboard/snap": {
+    "active": "1"
+  },
+  "midi/k4": {
+    "active": "1"
+  },
+  "midi/k5": {
+    "active": "1"
+  },
+  "midi/k6": {
+    "active": "1"
+  },
+  "midi/k7": {
+    "active": "1"
+  },
+  "midi/k8": {
+    "active": "1"
+  },
+  "midi/pad3": {
+    "active": "1"
+  },
+  "midi/pad4": {
+    "active": "1"
+  },
+  "midi/pad5": {
+    "active": "1"
+  },
+  "midi/pad6": {
+    "active": "1"
+  },
+  "midi/pad7": {
+    "active": "1"
+  },
+  "midi/pad8": {
+    "active": "1"
+  },
+  "output/main": {
+    "active": "1",
+    "default": "0",
+    "mute": "0",
+    "volume": "46"
+  },
+  "scene/a": {
+    "active": "1"
+  },
+  "session/bee": {
+    "active": "1",
+    "mute": "0",
+    "volume": "20"
+  },
+  "session/sys": {
+    "active": "1",
+    "mute": "0",
+    "volume": "80"
+  },
+  "session/traydio": {
+    "active": "1",
+    "mute": "0",
+    "volume": "20"
+  },
+  "switch/mute": {
+    "active": "1",
+    "value": "0"
+  },
+  "window/edge": {
+    "active": "1",
+    "mute": "0",
+    "volume": "50"
+  }
+}

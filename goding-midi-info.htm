@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDI devices and Messages</title>
+  <link rel="icon" type="image/png" href="/favicon48.png" sizes="48x48">
+  <link Content-Type="text/css" href="/docstyle.css" rel="stylesheet" />
+</head>
+
+<body class="sitelayout fillscreen">
+  <header>
+    <h1>MIDI devices and Messages</h1>
+  </header>
+  <nav class='navbar'>
+    <a href='/goding-index.htm'>Home</a>
+    <a href='/goding-midi-info.htm'>MIDI-Info</a>
+    <a href='/goding-audio-info.htm'>Audio-Info</a>
+  </nav>
+
+  <main>
+    <p id="status" role="status">Loading MIDI devices...</p>
+    <table id="devices" hidden>
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Name</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Recent MIDI messages</h2>
+    <p id="message-status" role="status">Waiting for MIDI messages...</p>
+    <ul id="messages"></ul>
+  </main>
+
+  <script>
+    const devicesEP = "/api/midi/devices";
+    const messageEP = "/api/midi/lastmessage";
+
+    async function loadDevices() {
+      const status = document.querySelector('#status');
+      const table = document.querySelector('#devices');
+      try {
+        const response = await fetch(devicesEP);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const devices = await response.json();
+        if (!Array.isArray(devices)) {
+          throw new Error('Invalid device list');
+        }
+        if (devices.length === 0) {
+          status.textContent = 'No MIDI devices found.';
+          return;
+        }
+        const body = table.querySelector('tbody');
+        for (const device of devices) {
+          const row = body.insertRow();
+          row.insertCell().textContent = device.ID;
+          row.insertCell().textContent = device.Name;
+        }
+        status.hidden = true;
+        table.hidden = false;
+      } catch (error) {
+        console.error('Unable to load MIDI devices:', error);
+        status.textContent = `Unable to load MIDI devices: ${error.message}`;
+      }
+    }
+
+    let lastMessage;
+
+    async function loadLastMessage() {
+      const status = document.querySelector('#message-status');
+      const messages = document.querySelector('#messages');
+      try {
+        const response = await fetch(messageEP, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        if (typeof data.lastMessage !== 'string') {
+          throw new Error('Invalid MIDI message');
+        }
+        if (data.lastMessage && data.lastMessage !== lastMessage) {
+          const item = document.createElement('li');
+          item.textContent = data.lastMessage;
+          messages.prepend(item);
+          if (messages.children.length > 10) {
+            messages.lastElementChild.remove();
+          }
+          lastMessage = data.lastMessage;
+        }
+        status.hidden = messages.children.length > 0;
+        status.textContent = 'Waiting for MIDI messages...';
+      } catch (error) {
+        console.error('Unable to load MIDI messages:', error);
+        status.hidden = false;
+        status.textContent = `Unable to load MIDI messages: ${error.message}`;
+      } finally {
+        setTimeout(loadLastMessage, 100);
+      }
+    }
+
+    loadDevices();
+    loadLastMessage();
+  </script>
+</body>
+
+</html>
