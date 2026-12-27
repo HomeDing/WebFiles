@@ -75,18 +75,19 @@
     "build:ts-mini-watch": "npm run build:ts-mini -- --watch",
     "test:css": "stylelint css/*.scss",
     "typecheck:ts": "tsc -p src --project src/tsconfig.json --noEmit",
+
     "pack:dev": "node packdist.js -d",
-    "pack:dist": "node packdist.js",
+    "pack:dist": "node ./bin/packFiles.js dist-assets.json dist --clean",
     "pack:minimal": "node packminimal.js",
-    "pack:icons": "node packicons.js",
+    "pack:icons": "node bin/packicons.js i/*.svg --outfile icons.svg",
     "pack:embed": "node packembedweb.js",
+
     "publish:docu": "cmd /C .\\bin\\publishDoku.bat",
     "publish:webfiles": "cmd /C .\\bin\\publishWebFiles.bat vn",
     "prestart": "npm run build",
     "start": "node app.js",
     "dev": "run-p -n build:css-watch build:ts-watch build:ts-mini-watch",
-    "sfc:dev": "node sfc/bin/pack-sfc -p=0 @board-sfc-list.txt -o board-bundle.sfc",
-    "sfc:board": "node sfc/bin/pack-sfc @board-sfc-list.txt -o board-bundle.sfc"
+    "sfc:dev": "node sfc/bin/pack-sfc sfc/u-*.sfc hdw/hdw-*.sfc -o board-bundle.sfc"
   },
   "files": [
     "dist",

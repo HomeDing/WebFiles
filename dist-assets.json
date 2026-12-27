@@ -1,0 +1,22 @@
+[
+  { "m": "xml", "src": "browserconfig.xml" },
+  { "m": "xml", "src": "favicon.svg" },
+  { "m": "ico", "src": "./i/*.svg", "tar": "icons.svg" },
+
+  { "m": "json", "src": "site.webmanifest" },
+  { "m": "css", "src": "css/iot.scss", "tar": "iotstyle.css" },
+
+  { "m": "js", "src": "sfc/loader.js" },
+  { "m": "sfc", "src": "@dist-sfc-list.txt", "tar": "board-bundle.sfc" },
+
+  { "m": "js", "src": "microsvg.js" },
+  { "m": "m", "src": "index.htm" },
+  { "m": "m", "src": "updateicons.htm" },
+  { "m": "m", "src": "board.htm" },
+  { "m": "m", "src": "board-new.htm" },
+  { "m": "c", "src": "elements.json" },
+  { "m": "m", "src": "log.htm" },
+  { "m": "m", "src": "panel.htm" },
+  { "m": "js", "src": "micro.js" },
+  { "m": "m", "src": "microide.htm" }
+]

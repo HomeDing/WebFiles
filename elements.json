@@ -8,6 +8,13 @@
     "events": ["onSysStart", "onStart"]
   },
 
+  "midi": {
+    "properties": ["message", "active"],
+    "actions": ["start", "stop"],
+    "events": ["onmessage"]
+  },
+
+
   "state": {
     "sys": "true",
     "properties": ["savedelay"],
@@ -145,6 +152,18 @@
     "sfc": "hdw-pwmout",
     "properties": ["range", "pin", "invert"],
     "actions": ["on", "off", "value"]
+  },
+
+  "output": {
+    "sfc": "hdw-output",
+    "properties": ["name", "osd", "active"],
+    "actions": ["volume", "default", "mute", "start", "stop"]
+  },
+
+  "input": {
+    "sfc": "hdw-input",
+    "properties": ["name", "osd", "active"],
+    "actions": ["volume", "default", "mute", "start", "stop"]
   },
 
   "remote": {

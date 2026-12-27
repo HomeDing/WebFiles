@@ -151,7 +151,7 @@ h1 {
 .info-box.tip {
   border-color: var(--success-line);
 }
-.info-box .question {
+.info-box.question {
   border-color: var(--warning-line);
 }
 

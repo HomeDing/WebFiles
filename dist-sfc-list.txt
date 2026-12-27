@@ -1,15 +1,21 @@
 # SFC components for board.htm
 
 sfc/u-include.sfc
+sfc/u-toast.sfc
+sfc/u-form-json.sfc
+sfc/u-form-dialog.sfc
+sfc/u-datahub.sfc
+
 sfc/u-linechart.sfc
 sfc/u-piechart.sfc
 sfc/u-vmeter.sfc
-sfc/u-toast.sfc
-sfc/u-datahub.sfc
-sfc/u-form-json.sfc
-sfc/u-form-dialog.sfc
 
 hdw\hdw-generic
+hdw\hdw-value
+hdw\hdw-switch
+hdw\hdw-select
+hdw\hdw-scenes
+
 hdw\hdw-dstime
 hdw\hdw-ntptime
 hdw\hdw-rfsend
@@ -22,22 +28,22 @@ hdw\hdw-ina2xx
 hdw\hdw-radio
 hdw\hdw-displaylcd
 hdw\hdw-color
-hdw\hdw-select
 hdw\hdw-light
-hdw\hdw-value
 hdw\hdw-air
 hdw\hdw-reference
 hdw\hdw-schedule
 hdw\hdw-timer
-hdw\hdw-switch
 hdw\hdw-digitalvalue
 hdw\hdw-onoff
-hdw\hdw-scenes
 hdw\hdw-button
 hdw\hdw-log
+
 hdw\hdw-display
 hdw\hdw-displayitem
 hdw\hdw-displaytext
 hdw\hdw-displaydot
 hdw\hdw-displayline
 hdw\hdw-displaybutton
+
+hdw\hdw-output
+hdw\hdw-input

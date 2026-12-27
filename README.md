@@ -162,6 +162,8 @@ This command will create a `dist` folder with all files required for upload into
 
 In this packing job is implemented using a nodejs implementation that you can find in `packdist.js`. It knows the required files and will copy them (no minifying etc) into the `dist` folder.
 
+For the manifest-driven alternative, see [Packing files from a manifest](docu/packFiles.md).
+
 In addition a list.txt file is formed that will also name all the files that can be updated by the built-in `boot.htm` implementation
 that can be started using <http://[devname]/$upload.htm> even on devices that only have a sketch uploaded and still an empty filesystem.
 
@@ -215,6 +217,14 @@ The `icons.svg` files (built from files in folder `i`) can be used by use-refere
 They are all based on a 48*48 size with minimal file size.
 
 To build the `icons.svg` the command `npm run pack:icons` can be used.
+By default it packs all SVG files in `i`. To select files, pass SVG paths or quoted
+glob patterns, and optionally specify an output file and verbose logging:
+
+```powershell
+node bin/packicons.js "i\*.svg" --outfile custom-icons.svg --verbose
+```
+
+See [Packing icons](docu/packicons.md) for more examples and options.
 
 ``` html
 <svg class="icon"><use href="./icons.svg#audio" /></svg>
