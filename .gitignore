@@ -5,7 +5,10 @@ node_modules/**
 /dist-server/**
 /goding/**
 /uploads/**
+
 /certs/**
+!/certs/README.md
+
 /config.json
 
 _*
