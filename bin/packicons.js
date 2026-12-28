@@ -54,6 +54,4 @@ svgText = svgText.replace(/> </g, '><');
 
 console.log(`writing ${options.outfile}...`);
 fs.writeFileSync(options.outfile, svgText);
-console.log('');
-
-console.log('done.');
+console.log('done.\n');

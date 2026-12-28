@@ -7,7 +7,54 @@
   { "m": "css", "src": "css/iot.scss", "tar": "iotstyle.css" },
 
   { "m": "js", "src": "sfc/loader.js" },
-  { "m": "sfc", "src": "@dist-sfc-list.txt", "tar": "board-bundle.sfc" },
+
+  { "m": "sfc", "src": "sfc/u-include.sfc" },
+  { "m": "sfc", "src": "sfc/u-toast.sfc" },
+  { "m": "sfc", "src": "sfc/u-form-json.sfc" },
+  { "m": "sfc", "src": "sfc/u-form-dialog.sfc" },
+  { "m": "sfc", "src": "sfc/u-datahub.sfc" },
+
+  { "m": "sfc", "src": "sfc/u-linechart.sfc" },
+  { "m": "sfc", "src": "sfc/u-piechart.sfc" },
+  { "m": "sfc", "src": "sfc/u-vmeter.sfc" },
+
+  { "m": "sfc", "src": "hdw/hdw-generic.sfc" },
+
+  { "m": "sfc", "src": "hdw/hdw-value.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-switch.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-select.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-scenes.sfc" },
+
+  { "m": "sfc", "src": "hdw/hdw-dstime.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-ntptime.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-rfsend.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-rfcodes.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-pwmout.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-bl0937.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-stripe.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-tm1637.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-ina2xx.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-radio.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displaylcd.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-color.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-light.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-air.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-reference.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-schedule.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-timer.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-digitalvalue.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-onoff.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-button.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-log.sfc" },
+
+  { "m": "sfc", "src": "hdw/hdw-display.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displayitem.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displaytext.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displaydot.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displayline.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-displaybutton.sfc" },
+
+  { "m": "sfc", "tar": "board-bundle.sfc" },
 
   { "m": "js", "src": "microsvg.js" },
   { "m": "m", "src": "index.htm" },
@@ -20,3 +67,4 @@
   { "m": "js", "src": "micro.js" },
   { "m": "m", "src": "microide.htm" }
 ]
+

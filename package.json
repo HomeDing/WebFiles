@@ -62,7 +62,7 @@
     "test:board:display": "playwright test --config playwright.board-display.config.js",
     "pack": "npm run pack:icons && npm run pack:dist && npm run pack:minimal && npm run pack:embed",
     "publish": "npm run publish:docu && npm run publish:webfiles",
-    "clean": "rm-folder dist dist-mini",
+    "clean": "rm-folder dist dist-mini dist-goding",
     "xprebuild": "npm run test",
     "build:css": "sass docstyle.scss:docstyle.css iotstyle.scss:iotstyle.css",
     "build:css-watch": "npm run build:css -- -w",
@@ -78,6 +78,7 @@
 
     "pack:dev": "node packdist.js -d",
     "pack:dist": "node ./bin/packFiles.js dist-assets.json dist --clean",
+    "pack:goding": "node ./bin/packFiles.js goding-assets.json dist-goding --clean",
     "pack:minimal": "node packminimal.js",
     "pack:icons": "node bin/packicons.js i/*.svg --outfile icons.svg",
     "pack:embed": "node packembedweb.js",

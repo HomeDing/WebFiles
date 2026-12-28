@@ -2,6 +2,7 @@ node_modules/**
 .vscode
 /dist/**
 /dist-mini/**
+/dist-goding/**
 /dist-server/**
 /goding/**
 /uploads/**

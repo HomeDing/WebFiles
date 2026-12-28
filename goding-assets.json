@@ -1,0 +1,36 @@
+[
+  { "m": "xml", "src": "browserconfig.xml" },
+  { "m": "xml", "src": "favicon.svg" },
+  { "m": "c", "src": "favicon48.png" },
+  { "m": "c", "src": "favicon144.png" },
+  { "m": "c", "src": "favicon180.png" },
+  { "m": "c", "src": "favicon192.png" },
+  { "m": "c", "src": "favicon270.png" },
+  { "m": "c", "src": "favicon512.png" },
+
+  { "m": "json", "src": "site.webmanifest" },
+  { "m": "css", "src": "css/iot.scss", "tar": "iotstyle.css" },
+  { "m": "css", "src": "css/doc.scss", "tar": "docstyle.css" },
+  { "m": "js", "src": "sfc/loader.js" },
+  { "m": "ico", "src": "i/*.svg", "tar": "icons.svg" },
+
+  { "m": "m", "src": "goding-index.htm" },
+  { "m": "m", "src": "goding-midi-info.htm" },
+  { "m": "m", "src": "goding-audio-info.htm" },
+  { "m": "m", "src": "board.htm" },
+
+  { "m": "sfc", "src": "sfc/u-include.sfc" },
+  { "m": "sfc", "src": "sfc/u-linechart.sfc" },
+  { "m": "sfc", "src": "sfc/u-piechart.sfc" },
+  { "m": "sfc", "src": "sfc/u-vmeter.sfc" },
+  { "m": "sfc", "src": "sfc/u-toast.sfc" },
+  { "m": "sfc", "src": "sfc/u-datahub.sfc" },
+  { "m": "sfc", "src": "sfc/u-form-json.sfc" },
+  { "m": "sfc", "src": "sfc/u-form-dialog.sfc" },
+
+  { "m": "sfc", "src": "hdw/hdw-generic.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-onoff.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-input.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-output.sfc" },
+  { "m": "sfc", "tar": "board-bundle.sfc" }
+]
