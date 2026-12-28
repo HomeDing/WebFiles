@@ -76,7 +76,6 @@
     "test:css": "stylelint css/*.scss",
     "typecheck:ts": "tsc -p src --project src/tsconfig.json --noEmit",
 
-    "pack:dev": "node packdist.js -d",
     "pack:dist": "node ./bin/packFiles.js dist-assets.json dist --clean",
     "pack:goding": "node ./bin/packFiles.js goding-assets.json dist-goding --clean",
     "pack:minimal": "node packminimal.js",

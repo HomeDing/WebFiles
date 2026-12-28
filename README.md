@@ -159,10 +159,10 @@ npm run pack:dist
 ```
 
 This command will create a `dist` folder with all files required for upload into the filesystem of a new device.
+In this packing job is implemented using a nodejs implementation that you can find in `/bin/packFiles.js`. It uses a list of the required 
+assets and will copy them after minifying and bundling into the `dist-*` folder.
 
-In this packing job is implemented using a nodejs implementation that you can find in `packdist.js`. It knows the required files and will copy them (no minifying etc) into the `dist` folder.
-
-For the manifest-driven alternative, see [Packing files from a manifest](docu/packFiles.md).
+For more details, see [Packing files from a manifest](docu/packFiles.md).
 
 In addition a list.txt file is formed that will also name all the files that can be updated by the built-in `boot.htm` implementation
 that can be started using <http://[devname]/$upload.htm> even on devices that only have a sketch uploaded and still an empty filesystem.

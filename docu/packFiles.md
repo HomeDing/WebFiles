@@ -76,6 +76,3 @@ file systems. The packer does not reject duplicate targets, so a later entry can
 overwrite an earlier one. It also writes `list.txt` after processing all entries.
 Keep inputs separate from output files. SFC bundles are written directly to the
 output folder; the source-tree bundle is not regenerated.
-
-The existing `npm run pack:dist` and `npm run pack:dev` commands still use
-`packdist.js`; this utility is an independent, manifest-driven alternative.
