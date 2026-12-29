@@ -13,7 +13,7 @@
 @use 'base';
 
 // The width of the page level elements must be known for the @media queries.
-$u-main-width: 42em;
+$u-main-width: 48em;
 $u-layout-gap: 0.5em;
 $u-sidebar-width: 14em;
 
@@ -176,8 +176,8 @@ body.sitelayout {
   // nav.navbar is a horizontal always visible area just below the header.
   .navbar {
     display: flex;
-    flex-flow: row nowrap;
     padding: var(--layout-padding);
+    flex-flow: row nowrap;
     gap: var(--layout-padding);
     background-color: var(--navbar-back);
     color: var(--navbar-color);
@@ -217,13 +217,13 @@ body.sitelayout {
   }
 
   .sidebar {
+    width: var(--sidebar-width);
+    padding: var(--layout-padding);
     color: var(--sidebar-color);
     background-color: var(--sidebar-back);
     border: var(--sidebar-border);
     border-radius: var(--sidebar-radius);
     box-shadow: var(--sidebar-shadow);
-    padding: var(--layout-padding);
-    width: var(--sidebar-width);
 
     @media print {
       display: none !important;
@@ -231,23 +231,23 @@ body.sitelayout {
   }
 
   main {
+    padding: var(--layout-padding);
     background-color: var(--main-back);
     color: var(--main-color);
     border: var(--main-border);
     border-radius: var(--main-radius);
     box-shadow: var(--main-shadow);
-    padding: var(--layout-padding) 0;
     container-name: main;
     container-type: inline-size;
   }
 
   footer {
+    padding: var(--layout-padding);
     background-color: var(--footer-back);
     color: var(--footer-color);
     border: var(--footer-border);
     border-radius: var(--footer-radius);
     box-shadow: var(--footer-shadow);
-    padding: var(--layout-padding);
   }
 
 }

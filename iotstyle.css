@@ -183,7 +183,7 @@ h1 {
   --main-border: var(--border);
   --main-radius: 0;
   --main-shadow: var(--shadow);
-  --main-width: 42em;
+  --main-width: 48em;
   --navbar-back: hsl(var(--hue) 80% 30%);
   --navbar-back-hover: hsl(var(--hue) 80% 50%);
   --navbar-color: white;
@@ -214,9 +214,9 @@ body.sitelayout {
   grid-template-columns: 1fr;
   grid-template-areas: "header" "navbar" "main" "sidebar" "footer";
 }
-@media (56.5em <= width) {
+@media (62.5em <= width) {
   body.sitelayout:has(> .sidebar) {
-    width: 56.5em;
+    width: 62.5em;
     grid-template-columns: 1fr auto;
     grid-template-areas: "header header" "navbar navbar" "main sidebar" "footer footer";
   }
@@ -289,8 +289,8 @@ body.sitelayout header a:hover {
 }
 body.sitelayout .navbar {
   display: flex;
-  flex-flow: row nowrap;
   padding: var(--layout-padding);
+  flex-flow: row nowrap;
   gap: var(--layout-padding);
   background-color: var(--navbar-back);
   color: var(--navbar-color);
@@ -329,13 +329,13 @@ body.sitelayout .navbar > a {
   }
 }
 body.sitelayout .sidebar {
+  width: var(--sidebar-width);
+  padding: var(--layout-padding);
   color: var(--sidebar-color);
   background-color: var(--sidebar-back);
   border: var(--sidebar-border);
   border-radius: var(--sidebar-radius);
   box-shadow: var(--sidebar-shadow);
-  padding: var(--layout-padding);
-  width: var(--sidebar-width);
 }
 @media print {
   body.sitelayout .sidebar {
@@ -343,22 +343,22 @@ body.sitelayout .sidebar {
   }
 }
 body.sitelayout main {
+  padding: var(--layout-padding);
   background-color: var(--main-back);
   color: var(--main-color);
   border: var(--main-border);
   border-radius: var(--main-radius);
   box-shadow: var(--main-shadow);
-  padding: var(--layout-padding) 0;
   container-name: main;
   container-type: inline-size;
 }
 body.sitelayout footer {
+  padding: var(--layout-padding);
   background-color: var(--footer-back);
   color: var(--footer-color);
   border: var(--footer-border);
   border-radius: var(--footer-radius);
   box-shadow: var(--footer-shadow);
-  padding: var(--layout-padding);
 }
 
 .menu {
