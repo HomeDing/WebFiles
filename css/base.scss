@@ -2,54 +2,12 @@
 // colors, dark mode, sizes, page level layout
 // This is part of the micro css implementation.
 
-// ===== Colors =====
-// hue of 220 is signature of this style
-
-// the u-hue value is the main color of the style
-$u-hue: 220deg;
-
-$u-primary: hsl($u-hue 80% 30%); // active objects
-$u-primary-hover: hsl($u-hue 80% 50%); // active objects
-$u-primary-text: white;
-
-$u-border-color: #555555;
-$u-border-color-active: hsl($u-hue 100% 30%);
-
-$u-padding: 0.5em;
-$u-padding-text: 4px;
-$u-padding-block: calc($u-padding * 2);
-
-$u-radius: 0.5em;
-
-$u-border-size: 1px;
-$u-border: $u-border-size solid $u-border-color;
-$u-border-none: $u-border-size solid transparent;
-$u-border-active: $u-border-size solid $u-border-color-active;
-
-
-// ===== Content Box Sizes =====
-
-$u-white-space: 1rem;
-$u-gutter: calc($u-white-space / 2);
-$u-gutter2: calc($u-white-space / 4);
-
-// distance between paragraphs and other textual blocks
-$u-text-spacing: calc($u-white-space / 2);
-
-$u-btn-radius: calc($u-padding-block / 2);
-$u-output-border: $u-border-none;
-
-
-// ===== font =====
-
-$u-font-sans-serif: arial, ui-sans-serif, sans-serif;
-
 // ===== main =====
 
 :root {
   color-scheme: light dark;
 
-  // the u-hue value is the main color of the style
+  // the --hue value of 220deg is the main and signature color of the style
   --hue: 220deg;
   --brand-color: hsl(var(--hue) 80% 30%);
 
@@ -108,7 +66,10 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --disabled: gray;
   --brand-connect: #00cc00;
 
-  --focus: #{hsl($u-hue, 50%, 50%)};
+  --focus: #{hsl(var(--hue), 50%, 50%)};
+
+  --font-headings: arial, ui-sans-serif, sans-serif;
+  --font-text: arial, ui-sans-serif, sans-serif;
 
   --gap: 1em;
   --gap-s: calc(var(--gap) / 2);
@@ -119,19 +80,22 @@ $u-font-sans-serif: arial, ui-sans-serif, sans-serif;
   --input-padding-inline: 0.5rem;
   --input-border-width: 2px;
 
-  --text-spacing: #{$u-text-spacing};
+  // margin of text elements inside containers
+  --text-spacing: 0.5em;
 
   // Transitions and animations
   --transition: 0.3s ease;
 
+  // gap between containers
   --layout-gap: 1em;
 
-  --layout-padding: #{$u-padding};
+  // padding inside containers
+  --layout-padding: 0.5em;
   --layout-padding-l: calc(var(--layout-padding) * 4);
 
-  --border-radius-s: #{calc($u-radius / 2)};
-  --border-radius: #{$u-radius};
-  --border-radius-l: #{calc($u-radius * 2)};
+  --border-radius: 0.5em;
+  --border-radius-s: calc(var(--border-radius) / 2);
+  --border-radius-l: calc(var(--border-radius) * 2);
 
   --btn-primary-back: hsl(var(--hue) 80% 40%);
   --btn-primary-back-hover: color-mix(in srgb, var(--btn-primary-back) 80%, black);
@@ -150,7 +114,7 @@ body {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: $u-font-sans-serif;
+  font-family: var(--font-text);
   font-size: 1rem;
   line-height: 1.2;
   color: var(--color);

@@ -116,7 +116,7 @@ $u-card-gap: 16px;
     width: calc(365px * 4 + 10px * 3);
 
     // @container main (width < #{$u-card-4col}) {
-    @container main (width <= #{365px * 4 + 10px * 3}) {
+    @container main (width <=#{365px * 4 + 10px * 3}) {
       width: calc(365px * 3 + 10px * 2);
     }
 
@@ -194,6 +194,22 @@ $u-card-gap: 16px;
     background-color: var(--card-head);
     color: var(--card-head-text);
 
+    u-icon {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      height: 1.4rem;
+      width: 1.4rem;
+    }
+
+    u-icon[use="config"] {
+      right: 0.5rem;
+    }
+
+    u-icon[use="fullscreen"] {
+      right: 2.5rem;
+    }
+
     h3,
     h4 {
       margin: 0;
@@ -238,32 +254,5 @@ $u-card-gap: 16px;
     height: 100%;
     width: 100%;
     content: "";
-  }
-}
-
-
-// simple content cards with image + text
-// picture with 4:3 ratio + text
-.imgcard {
-  position: relative;
-  margin: base.$u-gutter base.$u-gutter base.$u-gutter 0;
-  width: 100%;
-  max-width: 100%;
-  background-color: var(--card-back);
-  break-inside: avoid;
-  padding: base.$u-gutter2 base.$u-gutter2 0 calc(9.6rem + base.$u-gutter2);
-  min-height: 7.2rem;
-
-  >h3 {
-    margin-top: 0;
-  }
-
-  img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: auto;
-    width: 9.6rem;
-    max-height: 7.2rem;
   }
 }

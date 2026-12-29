@@ -64,7 +64,7 @@
     "publish": "npm run publish:docu && npm run publish:webfiles",
     "clean": "rm-folder dist dist-mini dist-goding",
     "xprebuild": "npm run test",
-    "build:css": "sass docstyle.scss:docstyle.css iotstyle.scss:iotstyle.css",
+    "build:css": "sass css/doc.scss:docstyle.css css/iot.scss:iotstyle.css",
     "build:css-watch": "npm run build:css -- -w",
     "build:server": "tsc -p server",
     "no-build:ts": "tsc -p src",
@@ -87,7 +87,7 @@
     "prestart": "npm run build",
     "start": "node app.js",
     "dev": "run-p -n build:css-watch build:ts-watch build:ts-mini-watch",
-    "sfc:dev": "node sfc/bin/pack-sfc sfc/u-*.sfc hdw/hdw-*.sfc -o board-bundle.sfc"
+    "sfc:dev": "node sfc/bin/pack-sfc sfc/u-*.sfc hdw/hdw-*.sfc -p=0 -o board-bundle.sfc"
   },
   "files": [
     "dist",

@@ -14,7 +14,8 @@
   { "m": "js", "src": "sfc/loader.js" },
   { "m": "ico", "src": "i/*.svg", "tar": "icons.svg" },
 
-  { "m": "m", "src": "goding-index.htm" },
+  { "m": "m", "src": "goding-index.htm", "tar": "index.htm" },
+  { "m": "m", "src": "goding-about.htm", "tar": "about.htm" },
   { "m": "m", "src": "goding-midi-info.htm" },
   { "m": "m", "src": "goding-audio-info.htm" },
   { "m": "m", "src": "board.htm" },

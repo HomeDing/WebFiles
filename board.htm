@@ -23,24 +23,6 @@
       ;
   </script>
   <style>
-    svg.setconfig {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      height: 1.4rem;
-      width: 1.4rem;
-      background-size: 1.4rem;
-    }
-
-    svg.fullscreen {
-      position: absolute;
-      top: 0.5rem;
-      right: 2.5rem;
-      height: 1.4rem;
-      width: 1.4rem;
-      background-size: 1.4rem;
-    }
-
     img,
     #panl {
       user-select: none;
@@ -81,9 +63,7 @@
       </svg>
       <h3 u-text="title"></h3>
       <h4 u-text="description"></h4>
-      <svg class="setconfig">
-        <use href="./icons.svg#config" />
-      </svg>
+      <u-icon use="config"></u-icon>
     </div>
   </template>
 

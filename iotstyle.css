@@ -46,21 +46,23 @@
   --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
   --disabled: gray;
   --brand-connect: #00cc00;
-  --focus: hsl(220, 50%, 50%);
+  --focus: hsl(var(--hue), 50%, 50%);
+  --font-headings: arial, ui-sans-serif, sans-serif;
+  --font-text: arial, ui-sans-serif, sans-serif;
   --gap: 1em;
   --gap-s: calc(var(--gap) / 2);
   --text-gap: var(--gap-s);
   --input-padding-block: 0.25rem;
   --input-padding-inline: 0.5rem;
   --input-border-width: 2px;
-  --text-spacing: 0.5rem;
+  --text-spacing: 0.5em;
   --transition: 0.3s ease;
   --layout-gap: 1em;
   --layout-padding: 0.5em;
   --layout-padding-l: calc(var(--layout-padding) * 4);
-  --border-radius-s: 0.25em;
   --border-radius: 0.5em;
-  --border-radius-l: 1em;
+  --border-radius-s: calc(var(--border-radius) / 2);
+  --border-radius-l: calc(var(--border-radius) * 2);
   --btn-primary-back: hsl(var(--hue) 80% 40%);
   --btn-primary-back-hover: color-mix(in srgb, var(--btn-primary-back) 80%, black);
   --btn-primary-color: white;
@@ -77,7 +79,7 @@ body {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: arial, ui-sans-serif, sans-serif;
+  font-family: var(--font-text);
   font-size: 1rem;
   line-height: 1.2;
   color: var(--color);
@@ -182,8 +184,8 @@ h1 {
   --main-radius: 0;
   --main-shadow: var(--shadow);
   --main-width: 42em;
-  --navbar-back: hsl(220, 80%, 30%);
-  --navbar-back-hover: hsl(220, 80%, 50%);
+  --navbar-back: hsl(var(--hue) 80% 30%);
+  --navbar-back-hover: hsl(var(--hue) 80% 50%);
   --navbar-color: white;
   --footer-back: var(--back);
   --footer-color: var(--color);
@@ -466,7 +468,7 @@ body.sitelayout footer {
   --card-gap: 10px;
   width: 1490px;
 }
-@container main (width <= 1490px) {
+@container main (width <=1490px) {
   .card-container.col365 {
     width: 1115px;
   }
@@ -536,6 +538,19 @@ body.sitelayout footer {
   background-color: var(--card-head);
   color: var(--card-head-text);
 }
+.card .header u-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  height: 1.4rem;
+  width: 1.4rem;
+}
+.card .header u-icon[use=config] {
+  right: 0.5rem;
+}
+.card .header u-icon[use=fullscreen] {
+  right: 2.5rem;
+}
 .card .header h3,
 .card .header h4 {
   margin: 0;
@@ -573,28 +588,6 @@ body.sitelayout footer {
   height: 100%;
   width: 100%;
   content: "";
-}
-
-.imgcard {
-  position: relative;
-  margin: 0.5rem 0.5rem 0.5rem 0;
-  width: 100%;
-  max-width: 100%;
-  background-color: var(--card-back);
-  break-inside: avoid;
-  padding: 0.25rem 0.25rem 0 9.85rem;
-  min-height: 7.2rem;
-}
-.imgcard > h3 {
-  margin-top: 0;
-}
-.imgcard img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: auto;
-  width: 9.6rem;
-  max-height: 7.2rem;
 }
 
 :root {
@@ -710,8 +703,8 @@ button:disabled, button:disabled:hover, button:disabled:active, button:disabled:
 }
 button.active,
 .button.active {
-  background-color: #acc1e4 !important;
-  border-color: #203050 !important;
+  background-color: var(--brand-300) !important;
+  border-color: var(--brand-300) !important;
 }
 button > svg,
 .button > svg {
@@ -755,12 +748,32 @@ button.icon > svg,
   border-radius: 0;
 }
 .btn-group > *:first-child {
-  border-top-left-radius: 0.5em;
-  border-bottom-left-radius: 0.5em;
+  border-top-left-radius: var(--border-radius);
+  border-bottom-left-radius: var(--border-radius);
 }
 .btn-group > *:last-child {
-  border-top-right-radius: 0.5em;
-  border-bottom-right-radius: 0.5em;
+  border-top-right-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+}
+
+.button-group {
+  display: inline flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.button-group > button {
+  min-width: 0;
+  outline-offset: 0;
+}
+.button-group > button:not(:first-child) {
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.button-group > button:not(:last-child) {
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 label,
@@ -773,7 +786,7 @@ output {
   font-size: inherit;
   line-height: inherit;
   margin: 0;
-  border: 1px solid transparent;
+  border: var(--input-border-width) solid transparent;
   padding: 0.1em 0.2em;
   color: currentcolor;
 }
@@ -917,7 +930,7 @@ output {
 .form-actions {
   display: flex;
   flex-flow: row wrap;
-  gap: 0.25rem;
+  gap: var(--gap-s);
 }
 
 .form-inline {
@@ -984,10 +997,10 @@ dialog::before {
 }
 
 .card.active .border {
-  border-color: hsl(220, 100%, 30%);
+  border-color: var(--line);
 }
 .card.active .band::-webkit-slider-thumb {
-  border-color: hsl(220, 100%, 30%) transparent;
+  border-color: var(--line) transparent;
 }
 .card.active > .header {
   background-color: var(--card-head-active);
@@ -1050,11 +1063,11 @@ dialog::before {
 }
 
 .u-bool[value="1"] {
-  background-image: linear-gradient(145deg, rgb(25.1764705882%, 100%, 25.1764705882%), rgb(0%, 65.1764705882%, 0%));
+  background-image: linear-gradient(145deg, hsl(var(--success-hue), 57%, 59%), hsl(var(--success-hue), 59%, 43%));
 }
 
 .u-bool[value="0"] {
-  background-image: linear-gradient(145deg, #ff9999, red);
+  background-image: linear-gradient(145deg, hsl(var(--error-hue), 57%, 59%), hsl(var(--error-hue), 59%, 43%));
 }
 
 .ux-value {
@@ -1097,7 +1110,7 @@ dialog::before {
 }
 
 .border {
-  border: 1px solid #555555;
+  border: 1px solid var(--line);
 }
 
 .display {
@@ -1107,7 +1120,7 @@ dialog::before {
   line-height: 10px;
   font-size: 10px;
   font-family: Verdana, Geneva, sans-serif;
-  border: 2px solid #555555;
+  border: 2px solid var(--line);
 }
 .display > span {
   box-sizing: border-box;

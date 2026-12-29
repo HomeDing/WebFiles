@@ -79,8 +79,8 @@ button,
   }
 
   &.active {
-    background-color: #acc1e4 !important;
-    border-color: #203050 !important;
+    background-color: var(--brand-300) !important;
+    border-color: var(--brand-300) !important;
   }
 
   >svg {
@@ -127,12 +127,36 @@ button,
   }
 
   >*:first-child {
-    border-top-left-radius: base.$u-btn-radius;
-    border-bottom-left-radius: base.$u-btn-radius;
+    border-top-left-radius: var(--border-radius);
+    border-bottom-left-radius: var(--border-radius);
   }
 
   >*:last-child {
-    border-top-right-radius: base.$u-btn-radius;
-    border-bottom-right-radius: base.$u-btn-radius;
+    border-top-right-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+  }
+}
+
+.button-group {
+  display: inline flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+
+  >button {
+    min-width: 0;
+    outline-offset: 0;
+
+    &:not(:first-child) {
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    &:not(:last-child) {
+      border-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
   }
 }

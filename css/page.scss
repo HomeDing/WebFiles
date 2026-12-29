@@ -46,8 +46,8 @@ $u-sidebar-width: 14em;
   --main-shadow: var(--shadow);
   --main-width: #{$u-main-width};
 
-  --navbar-back: #{base.$u-primary};
-  --navbar-back-hover: #{base.$u-primary-hover};
+  --navbar-back: hsl(var(--hue) 80% 30%);
+  --navbar-back-hover: hsl(var(--hue) 80% 50%);
   --navbar-color: white;
 
   --footer-back: var(--back);

@@ -40,8 +40,8 @@ npm run test:css
 
 **Output:**
 
-* `docstyle.scss` → Imports (base, page, card, doc, code, extras) → `docstyle.css`
-* `iotstyle.scss` → Imports (base, page, card, iot, extras) → `iotstyle.css`
+* `css/doc.scss` → Imports the shared modules and documentation modules → `docstyle.css`
+* `css/iot.scss` → Imports the shared modules and IoT modules → `iotstyle.css`
 
 ---
 
@@ -89,18 +89,24 @@ All variables are defined in `base.scss` `:root` section and can be customized g
 
 ```css
 :root {
-  --back:  /* page background color */
-  --color: /* text/foreground color */
-  --focus: /* focus color for interactive elements (default: blue) */
+  --hue: 220deg;
+  --back: /* default visual-container background */
+  --brandback: /* branded visual-container background */
+  --color: /* default text/foreground color */
+  --line: /* default line and border color */
+  --border: none;
+  --radius: var(--border-radius);
+  --shadow: none;
+  --focus: hsl(var(--hue) 50% 50%);
 
   /* Status/semantic colors */
-  --success-hue: 80deg;
+  --success-hue: 150deg;
   --success-back: hsl(var(--success-hue) 90% 75%); /* light green */
-  --success-line: hsl(var(--success-hue) 90% 40%); /* dark green */
+  --success-line: hsl(var(--success-hue) 50% 50%); /* green line */
 
-  --warning-hue: 40deg;
+  --warning-hue: 36deg;
   --warning-back: hsl(var(--warning-hue) 90% 75%); /* light yellow */
-  --warning-line: hsl(var(--warning-hue) 90% 40%); /* dark orange */
+  --warning-line: hsl(var(--warning-hue) 50% 50%); /* orange line */
 
   --error-hue: 0deg;
   --error-back: hsl(var(--error-hue) 90% 75%); /* light red */
@@ -116,10 +122,12 @@ All variables are defined in `base.scss` `:root` section and can be customized g
   --card-gap: 16px; /* Spacing between cards */
   --card-height: 320px; /* Fixed or variable height */
   --card-back: white; /* Card background */
-  --card-color: var(--main-color);
-  --card-head: hsl(220 20% 80%); /* Header background */
-  --card-head-active: hsl(220 80% 80%); /* Active header */
+  --card-color: var(--color);
+  --card-line: var(--brand-500);
+  --card-head: hsl(from var(--brandback) h 0 l / alpha); /* Header background */
+  --card-head-active: var(--brandback); /* Active header */
   --card-border: none;
+  --card-shadow: /* card depth */
   --card-padding: 0.5em;
   --card-image-size: 120px;
   --card-icon-size: 2.75em;
@@ -139,12 +147,12 @@ All variables are defined in `base.scss` `:root` section and can be customized g
   --header-back: var(--back);
   --header-color: var(--color);
 
-  --main-back: light-dark(hsl(220 0 90%), hsl(220 0 10%));
+  --main-back: var(--back);
   --main-color: var(--color);
 
-  --navbar-back: #0066cc; /* Primary blue */
+  --navbar-back: hsl(var(--hue) 80% 30%);
+  --navbar-back-hover: hsl(var(--hue) 80% 50%);
   --navbar-color: white;
-  --navbar-padding: var(--layout-padding);
 
   --footer-back: var(--back);
   --footer-color: var(--color);
@@ -292,7 +300,7 @@ Cards are the primary UI component for IoT dashboards.
     }
 
     .border {
-      border-color: var(--card-border-active);
+      border-color: var(--line);
     }
 
     img,
@@ -456,29 +464,27 @@ The CSS automatically adapts to the system theme using `light-dark()`:
 
 ### Using Hue-based System
 
-All semantic colors use HSL with configurable hue:
+All semantic colors derive from CSS custom properties. Change the root hue to retheme the brand palette:
 
-```scss
-// base.scss
-$u-hue: 220deg; // Primary hue (signature blue)
-
-$u-primary: hsl($u-hue 80% 30%); // Active/primary color
-$u-primary-text: white;
+```css
+:root {
+  --hue: 220deg;
+}
 ```
 
-To change the entire color scheme, modify `$u-hue`:
+To change the entire brand color scheme:
 
-```scss
-$u-hue: 120deg; // Green-based theme
-$u-hue: 30deg; // Orange-based theme
-$u-hue: 0deg; // Red-based theme
+```css
+--hue: 120deg; /* Green-based theme */
+--hue: 30deg; /* Orange-based theme */
+--hue: 0deg; /* Red-based theme */
 ```
 
 ### Status Color Palette
 
 ```css
---success-hue: 80deg; /* Green for success/online */
---warning-hue: 40deg; /* Yellow for warnings */
+--success-hue: 150deg; /* Green for success/online */
+--warning-hue: 36deg; /* Yellow for warnings */
 --error-hue: 0deg; /* Red for errors/offline */
 ```
 
@@ -704,21 +710,20 @@ npm run test:css
 
 Change the primary hue and theme colors:
 
-```scss
-$u-hue: 220deg; // Main color hue
-$u-primary: hsl($u-hue 80% 30%);
-$u-border-color: #555555;
+```css
+--hue: 220deg;
+--back: light-dark(var(--brand-00), var(--brand-950));
+--color: light-dark(var(--brand-950), var(--brand-100));
 ```
 
 ### File: `css/card.scss`
 
 Adjust card dimensions:
 
-```scss
-$u-card-width: 280px;
-$u-card-gap: 16px;
-
+```css
 :root {
+  --card-width: 280px;
+  --card-gap: 16px;
   --card-height: 320px;
   --card-radius: 1em;
 }
@@ -728,10 +733,12 @@ $u-card-gap: 16px;
 
 Modify layout dimensions:
 
-```scss
-$u-menu-width: 14em;
-$u-main-width: 42em;
-$u-sidebar-width: 14em;
+```css
+:root {
+  --menu-width: 14em;
+  --main-width: 42em;
+  --sidebar-width: 14em;
+}
 ```
 
 After changes, rebuild:

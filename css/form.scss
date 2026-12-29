@@ -14,7 +14,7 @@ output {
   font-size: inherit;
   line-height: inherit;
   margin: 0;
-  border: base.$u-border-none;
+  border: var(--input-border-width) solid transparent;
   padding: 0.1em 0.2em;
   color: currentcolor;
 }
@@ -168,7 +168,7 @@ output {
 .form-actions {
   display: flex;
   flex-flow: row wrap;
-  gap: base.$u-gutter2;
+  gap: var(--gap-s);
 }
 
 .form-inline {

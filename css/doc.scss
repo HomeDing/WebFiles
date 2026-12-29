@@ -1,14 +1,11 @@
 // file: doc.scss
-// document layout rules
+// Element and card rules for iot dashboards
+// document layout rules included 
 // This is part of the micro css implementation.
 
 @use "base";
-@use "page";
-@use "card";
-@use "code";
-@use "table";
 @use "iot";
-@use "form";
+@use "code";
 
 // Blockquotes and Github style alerts
 // ['tip', 'note', 'important', 'warning', 'caution', 'question' ]
@@ -145,7 +142,7 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
-  font-family: base.$u-font-sans-serif;
+  font-family: var(--font-headings);
   font-weight: bold;
   clear: both;
 }
@@ -173,6 +170,35 @@ h4 {
 ul.nostyle {
   list-style: none;
   padding-inline-start: 0;
+}
+
+// simple content cards with image + text
+// picture with 4:3 ratio + text
+.imgcard {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 7.2rem;
+  margin: var(--text-spacing) 0;
+  padding: var(--gap-s) var(--gap-s) 0 calc(9.6rem + var(--gap-s));
+  break-inside: avoid;
+  overflow: hidden;
+  background-color: var(--card-back);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 9.6rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  >h3 {
+    margin-top: 0;
+  }
 }
 
 @media print {

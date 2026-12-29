@@ -154,18 +154,6 @@
     "actions": ["on", "off", "value"]
   },
 
-  "output": {
-    "sfc": "hdw-output",
-    "properties": ["name", "osd", "active"],
-    "actions": ["volume", "default", "mute", "start", "stop"]
-  },
-
-  "input": {
-    "sfc": "hdw-input",
-    "properties": ["name", "osd", "active"],
-    "actions": ["volume", "default", "mute", "start", "stop"]
-  },
-
   "remote": {
     "sys": "true",
     "properties": ["host"]
@@ -457,6 +445,34 @@
   "webproxy": {
     "sys": "true",
     "properties": ["url"]
+  },
+
+  "output": {
+    "sfc": "hdw-output",
+    "properties": ["name", "osd", "active"],
+    "actions": ["volume", "default", "mute", "start", "stop"]
+  },
+
+  "input": {
+    "sfc": "hdw-input",
+    "properties": ["name", "osd", "active"],
+    "actions": ["volume", "default", "mute", "start", "stop"]
+  },
+
+  "keyboard": {
+    "properties": ["command", "active"],
+    "actions": ["type", "start", "stop"]
+  },
+
+  "session": {
+    "properties": ["name", "osd", "active"],
+    "actions": ["volume", "mute", "start", "stop"]
+  },
+
+  "window": {
+    "properties": ["name", "osd", "active"],
+    "actions": ["foreground", "minimize", "volume", "mute", "start", "stop"]
   }
 
 }
+

@@ -29,7 +29,7 @@ pre:has(>code) {
   padding: 0; // var(--text-spacing);
   font-size: 1rem;
   border: var(--codeblock-border);
-  border-left: var(--codeblock-radius) solid #4060A0;
+  border-left: var(--codeblock-radius) solid var(--brand-500);
   border-radius: var(--codeblock-radius);
   background-color: var(--codeblock-back);
   background-image: linear-gradient(transparent 50%, rgb(0 0 0 / 6%) 50%);
