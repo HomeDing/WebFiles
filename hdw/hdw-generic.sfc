@@ -323,7 +323,8 @@ board.
           this.dispatchAction(node.getAttribute('u-action'), node.getAttribute('value') || '1');
           return;
         }
-        if (node.classList.contains('setconfig')) {
+
+        if (node.matches("u-icon[use='config'")) {
           const dialog = document.querySelector('#configElement');
           if (!(dialog instanceof HTMLDialogElement)) throw new Error('Missing #configElement dialog');
           const [, type, id] = this._microid.split('/');
@@ -334,7 +335,7 @@ board.
           this.dispatchAction(toBool(this.data.active) ? 'stop' : 'start', '1');
           return;
         }
-        if (node.classList.contains('fullscreen')) {
+        if (node.matches("u-icon[use='fullscreen'")) {
           this.requestFullscreen();
           return;
         }

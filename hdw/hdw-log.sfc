@@ -9,17 +9,11 @@ This component displays log data in a line chart.
 
 <template light>
   <div class="header">
-    <svg class="icon">
-      <use href="./icons.svg#${type}" />
-    </svg>
+    <u-icon use="${type}"></u-icon>
     <h3 u-text="title"></h3>
     <h4 u-text="description"></h4>
-    <svg class="fullscreen">
-      <use href="./icons.svg#fullscreen" />
-    </svg>
-    <svg class="setconfig">
-      <use href="./icons.svg#config" />
-    </svg>
+    <u-icon use="config" /></u-icon>
+    <u-icon use="fullscreen"></u-icon>
   </div>
   <div class="main"><u-linechart style="width:100%"></u-linechart></div>
 </template>
@@ -136,28 +130,6 @@ This component displays log data in a line chart.
 
       this._chart.draw(data);
       if (current.status === 'rejected') throw current.reason;
-    }
-
-    onclick(event) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const config = target.closest('.setconfig');
-      if (config && this.contains(config)) {
-        const dialog = document.querySelector('#configElement');
-        if (!(dialog instanceof HTMLDialogElement)) {
-          throw new Error('hdw-log requires a #configElement dialog.');
-        }
-
-        const [, type, id] = this._microid.split('/');
-        dialog.showModal({ ...this.data, type, id });
-        return;
-      }
-
-      const fullscreen = target.closest('.fullscreen');
-      if (fullscreen && this.contains(fullscreen)) {
-        this.requestFullscreen();
-      }
     }
   }
 </script>

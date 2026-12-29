@@ -19,7 +19,7 @@ keys to bind to.
   <u-include ref="#cardHeader"></u-include>
   <form class="main" method="dialog">
     <span class="u-bool ux-value" u-active="value" style="top:2rem;"></span>
-    <fieldset class="btn-group">
+    <fieldset>
       <legend>Mode</legend>
       <label><input name="mode" u-value="mode" type="radio" value="off">Off</label>
       <label><input name="mode" u-value="mode" type="radio" value="on">On</label>

@@ -23,6 +23,8 @@ The CSS system is modular, organized in `/css/`:
 | `iot.scss`    | IoT-specific elements (buttons, forms, active states)    |
 | `doc.scss`    | Document and markdown layouts                            |
 | `code.scss`   | Code blocks and syntax highlighting                      |
+| `table.scss`  | Table layout and alternating row colors                  |
+| `form.scss`   | Shared controls, dialogs, and form layouts               |
 | `extras.scss` | Additional utilities                                     |
 
 ### Build Process
@@ -83,7 +85,7 @@ npm run test:css
 
 ## 3. CSS Variables System (Theming)
 
-All variables are defined in `base.scss` `:root` section and can be customized globally or per-page.
+Shared variables are defined in the module `:root` sections and can be customized globally or per-page.
 
 ### Core Theme Variables
 
@@ -98,6 +100,8 @@ All variables are defined in `base.scss` `:root` section and can be customized g
   --radius: var(--border-radius);
   --shadow: none;
   --focus: hsl(var(--hue) 50% 50%);
+  --font-headings: arial, ui-sans-serif, sans-serif;
+  --font-text: arial, ui-sans-serif, sans-serif;
 
   /* Status/semantic colors */
   --success-hue: 150deg;
@@ -110,7 +114,7 @@ All variables are defined in `base.scss` `:root` section and can be customized g
 
   --error-hue: 0deg;
   --error-back: hsl(var(--error-hue) 90% 75%); /* light red */
-  --error-line: hsl(var(--error-hue) 90% 40%); /* dark red */
+  --error-line: hsl(var(--error-hue) 50% 50%); /* red line */
 }
 ```
 
@@ -121,7 +125,7 @@ All variables are defined in `base.scss` `:root` section and can be customized g
   --card-width: 280px; /* Standard card width */
   --card-gap: 16px; /* Spacing between cards */
   --card-height: 320px; /* Fixed or variable height */
-  --card-back: white; /* Card background */
+  --card-back: var(--back); /* Theme-dependent card background */
   --card-color: var(--color);
   --card-line: var(--brand-500);
   --card-head: hsl(from var(--brandback) h 0 l / alpha); /* Header background */
@@ -140,7 +144,7 @@ All variables are defined in `base.scss` `:root` section and can be customized g
 ```css
 :root {
   --sidebar-width: 14em;
-  --main-width: 42em;
+  --main-width: 48em;
   --layout-gap: 1em;
   --layout-padding: 0.5em;
 
@@ -207,13 +211,13 @@ The page structure uses semantic HTML with CSS Grid/Flexbox for automatic respon
 ### Responsive Breakpoints
 
 ```css
-/* Mobile (width < 42em / ~672px) */
+/* Mobile (width < 62.5em) */
 /* Stacked layout: header, navbar, main, sidebar vertical */
 
-/* Tablet (42em ≤ width < 56em) */
+/* Tablet (62.5em ≤ width < 1200px) */
 /* Side-by-side: main + sidebar, menu as flyout */
 
-/* Desktop (width ≥ 56em) */
+/* Desktop (width ≥ 1200px) */
 /* Full layout: menu + main + sidebar all visible */
 ```
 
@@ -407,7 +411,7 @@ Cards are the primary UI component for IoT dashboards.
     /* Override styles for this page only */
     .card {
       border-radius: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
     }
 
     .navbar {
@@ -442,13 +446,13 @@ The CSS automatically adapts to the system theme using `light-dark()`:
 ```scss
 // In base.scss
 --back: light-dark(
-  hsl(220 2% 85%),
-  /* Light mode background */ hsl(220 2% 15%) /* Dark mode background */
+  var(--brand-00),
+  var(--brand-950)
 );
 
 --color: light-dark(
-  hsl(220 0 10%),
-  /* Light mode text */ hsl(220 0 90%) /* Dark mode text */
+  var(--brand-950),
+  var(--brand-100)
 );
 ```
 
@@ -506,20 +510,21 @@ The layout automatically adapts:
 
 ```css
 /* Default: Mobile stacked layout */
-body {
-  flex-direction: column;
+body.sitelayout {
+  grid-template-columns: 1fr;
+  grid-template-areas: "header" "navbar" "main" "sidebar" "footer";
 }
 
-/* Tablet: 42em - 56em width */
-@media (width >= 42em) {
+/* Tablet: at least 62.5em */
+@media (width >= 62.5em) {
   /* Sidebar appears beside main */
-  body {
-    flex-direction: row;
+  body.sitelayout:has(>.sidebar) {
+    grid-template-columns: 1fr auto;
   }
 }
 
-/* Desktop: 56em+ width */
-@media (width >= 56em) {
+/* Desktop: above 1200px */
+@media (width > 1200px) {
   /* Full layout with menu visible */
 }
 ```
@@ -736,7 +741,7 @@ Modify layout dimensions:
 ```css
 :root {
   --menu-width: 14em;
-  --main-width: 42em;
+  --main-width: 48em;
   --sidebar-width: 14em;
 }
 ```

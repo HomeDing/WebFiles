@@ -468,7 +468,7 @@ body.sitelayout footer {
   --card-gap: 10px;
   width: 1490px;
 }
-@container main (width <=1490px) {
+@container main (width <= 1490px) {
   .card-container.col365 {
     width: 1115px;
   }
@@ -556,12 +556,13 @@ body.sitelayout footer {
   margin: 0;
   clear: none;
 }
-.card .header > svg:first-child,
-.card .header > img:first-child {
+.card .header > u-icon:first-child {
+  position: relative;
+  top: 0;
   float: left;
   height: var(--card-icon-size);
-  aspect-ratio: 1 / 1;
-  margin-right: var(--card-padding);
+  width: var(--card-icon-size);
+  margin: 0 var(--card-padding);
 }
 .card .main,
 .card .body {
