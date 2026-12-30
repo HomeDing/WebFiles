@@ -165,7 +165,7 @@ try {
         text = fs.readFileSync(asset.src, 'utf8').replace(/([>])\s+/g, '$1');
         // shell.ShellString(text).to(asset.dest);
 
-        fs.writeFileSync(asset.dest, text, "w");
+        fs.writeFileSync(asset.dest, text);
         break;
 
       case 'sfc': { // bundle components into a single sfc file using the provided list file or pattern
