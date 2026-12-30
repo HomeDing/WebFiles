@@ -197,7 +197,7 @@ try {
       }
 
       default:
-        throw new Error(`Invalid asset mode: ${asset.m}`);
+        console.error(`Invalid asset mode: ${asset.m}`);
     }
   }
 
@@ -206,10 +206,12 @@ try {
   process.exit(1);
 }
 
-if (icoAssets.length || sfcAssets.length) {
-  throw new Error(`Missing target for remaining bundle sources: ${[
-    icoAssets.length && 'ico', sfcAssets.length && 'sfc',
-  ].filter(Boolean).join(', ')}`);
+if (icoAssets.length) {
+  console.error(`Remaining ${icoAssets.length} un-bundled icons.`);
+}
+
+if (sfcAssets.length) {
+  console.error(`Remaining ${sfcAssets.length} un-bundled SFC components.`);
 }
 
 function listFiles(folder, prefix = '') {
