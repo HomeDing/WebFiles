@@ -14,6 +14,9 @@
   { "m": "js", "src": "sfc/loader.js" },
   { "m": "ico", "src": "i/*.svg", "tar": "icons.svg" },
 
+  // use method: "c" for copy, "m" for minify HTML, "js" for minify JavaScript
+  // "ico" for icon packing, "sfc" for single-file components
+  
   { "m": "c", "src": "goding-index.htm", "tar": "index.htm" },
   { "m": "c", "src": "goding-about.htm", "tar": "about.htm" },
   { "m": "c", "src": "goding-midi-info.htm", "tar": "midi-info.htm" },

@@ -70,9 +70,13 @@ end are reported as an error. Missing inputs are reported by the respective pack
 when the target is processed. With no icon sources, `packicons.js` uses its default
 `i` folder; `pack-sfc.js` requires at least one source.
 
-Targets must resolve inside the output folder. Destination paths are converted to
-lowercase, including the output folder path; use lowercase paths on case-sensitive
-file systems. The packer does not reject duplicate targets, so a later entry can
-overwrite an earlier one. It also writes `list.txt` after processing all entries.
-Keep inputs separate from output files. SFC bundles are written directly to the
-output folder; the source-tree bundle is not regenerated.
+Targets must resolve inside the output folder. Relative destination paths are
+converted to lowercase without changing the casing of the output folder or repository
+path.
+
+The packer does not reject duplicate targets, so a later entry can overwrite an
+earlier one.
+
+It also writes `list.txt` after processing all entries. Keep inputs
+separate from output files. SFC bundles are written directly to the output folder;
+the source-tree bundle is not regenerated.

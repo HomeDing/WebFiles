@@ -30,7 +30,10 @@ const options = yargs(process.argv.slice(2))
 const [definition, folder] = options._;
 const output = path.resolve(folder);
 
-const assets = JSON.parse(fs.readFileSync(definition, 'utf8'));
+// loading the asset definition JSON file, optionally containing 
+// `//` comments on individual lines or at the end of lines
+let def = fs.readFileSync(definition, 'utf8').replace(/\/\/.*$/gm, '');
+const assets = JSON.parse(def);
 if (!Array.isArray(assets)) throw new Error('Asset definition must be a JSON array.');
 
 const targets = new Set();

@@ -77,7 +77,7 @@
     "typecheck:ts": "tsc -p src --project src/tsconfig.json --noEmit",
 
     "pack:dist": "node ./bin/packFiles.js dist-assets.json dist --clean",
-    "pack:goding": "node ./bin/packFiles.js goding-assets.json dist-goding --clean",
+    "pack:goding": "node ./bin/packFiles.js goding-assets.jsonc dist-goding --clean",
     "pack:minimal": "node packminimal.js",
     "pack:icons": "node bin/packicons.js i/*.svg --outfile icons.svg",
     "pack:embed": "node packembedweb.js",
