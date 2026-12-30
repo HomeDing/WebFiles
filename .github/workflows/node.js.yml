@@ -28,13 +28,6 @@ jobs:
         cache: 'npm'
     - run: npm ci
     # - run: npm outdated
-    - run: pwd
-    - run: mkdir -p dist
-    - run: mkdir -p dist/sfc
-    - run: mkdir -p dist-mini
-    - run: mkdir -p dist-goding
-    - run: mkdir -p dist-goding/sfc
-    - run: mkdir -p dist-embed
 
     - run: npm run test
     - run: npm run build

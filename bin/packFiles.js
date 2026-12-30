@@ -163,9 +163,9 @@ try {
 
       case 'xml': // sync minify xml
         text = fs.readFileSync(asset.src, 'utf8').replace(/([>])\s+/g, '$1');
-        shell.ShellString(text).to(asset.dest);
+        // shell.ShellString(text).to(asset.dest);
 
-        // fs.writeFileSync(asset.dest, text, { flag: 'w+' });
+        fs.writeFileSync(asset.dest, text, "w");
         break;
 
       case 'sfc': { // bundle components into a single sfc file using the provided list file or pattern
