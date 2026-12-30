@@ -41,12 +41,6 @@ const sfcAssets = [];
 const sfcPacker = fileURLToPath(new URL('../sfc/bin/pack-sfc.js', import.meta.url));
 const icoPacker = fileURLToPath(new URL('./packicons.js', import.meta.url));
 
-function addInput(file) {
-  if (!file || !fs.statSync(file).isFile()) throw new Error(`Not an input file: ${file}`);
-  inputs.push(path.resolve(file));
-}
-
-
 // Parse and validate an individual asset definition, ensuring required fields are present and correctly typed.
 function parseAsset(asset) {
   if (!asset || typeof asset !== 'object') {
@@ -89,12 +83,28 @@ if (options.clean && fs.existsSync(output)) {
 }
 
 if (!fs.existsSync(output)) {
+  console.log(`Creating output folder: ${output}`);
   fs.mkdirSync(output, { recursive: true });
 }
 if (!fs.existsSync(output + '/sfc')) {
+  console.log(`Creating output folder: ${output + '/sfc'}`);
   fs.mkdirSync(output + '/sfc', { recursive: true });
 }
 
+console.log(`Listing current directory recursively:`);
+console.log(shell.ls("-dR", "dist*").stdout);
+console.log(shell.ls("-dR", "dist/*").stdout);
+
+// create fresh dist folders
+console.log(`Creating output folder: ${output}`);
+shell.rm('-rf', output);
+console.log(`Creating output folder: ${output}`);
+shell.mkdir(output);
+shell.mkdir(output + '/sfc');
+
+console.log(`Listing current directory recursively:`);
+console.log(shell.ls("-dR", "dist*").stdout);
+console.log(shell.ls("-dR", "dist/*").stdout);
 
 try {
   for (const rawAsset of assets) {
