@@ -115,7 +115,11 @@ try {
     let text;
     switch (asset.m) {
       case 'c': // sync copy
-        fs.copyFileSync(asset.src, asset.dest);
+        try {
+          fs.copyFileSync(asset.src, asset.dest);
+        } catch (err) {
+          console.error(`Failed to copy ${asset.src} to ${asset.dest}: ${err}`);
+        }
         break;
 
       case 'm': // async minify html
@@ -127,14 +131,18 @@ try {
         break;
 
       case 'js': { // async minify javascript
-        const result = await JSMinifier.minify(fs.readFileSync(asset.src, 'utf8'), {
-          compress: { drop_console: true, drop_debugger: true }, mangle: true,
-          output: { indent_level: 0, beautify: false },
-        });
-        if (result.code === undefined) throw new Error(`JavaScript minification failed: ${asset.src}`);
-        fs.writeFileSync(asset.dest, result.code);
+        try {
+          const result = await JSMinifier.minify(fs.readFileSync(asset.src, 'utf8'), {
+            compress: { drop_console: true, drop_debugger: true }, mangle: true,
+            output: { indent_level: 0, beautify: false },
+          });
+          if (result.code === undefined) throw new Error(`JavaScript minification failed: ${asset.src}`);
+          fs.writeFileSync(asset.dest, result.code);
+          break;
+        } catch (err) {
+          console.error(`Failed to minify JavaScript ${asset.src}: ${err}`);
+        }
         break;
-      }
 
       case 'json': // minify json
         text = JSON.stringify(JSON.parse(fs.readFileSync(asset.src, 'utf8')));
