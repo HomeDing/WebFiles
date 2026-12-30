@@ -18,6 +18,16 @@
 		"js/ts.format.insertSpaceAfterKeywordsInControlFlowStatements": true,
 		"[svg]": {
 			"editor.defaultFormatter": "jock.svg"
-		}
+		},
+		"jsonc.format.keepLines": true,
+		"jsonc.schemas": [
+			{
+				"fileMatch": [
+					"/goding-assets.jsonc",
+					"/dist-assets.jsonc"
+				],
+				"url": "./schemas/pack-assets.schema.json"
+			}
+		]
 	}
 }

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./pack-assets.schema.json",
+  "title": "WebFiles packing asset manifest",
+  "description": "Asset entries processed by bin/packFiles.js.",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "title": "Full asset definition",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["m"],
+        "properties": {
+          "m": {
+            "title": "Packing mode",
+            "type": "string",
+            "enum": ["c", "m", "js", "json", "css", "xml", "sfc", "ico"]
+          },
+          "src": {
+            "title": "Source path or pattern",
+            "type": "string",
+            "minLength": 1
+          },
+          "tar": {
+            "title": "Target path",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "m": {
+                  "enum": ["c", "m", "js", "json", "css", "xml"]
+                }
+              }
+            },
+            "then": {
+              "required": ["src"]
+            }
+          }
+        ]
+      },
+      {
+        "type": "object",
+        "title": "Copy file",
+        "additionalProperties": false,
+        "required": ["copy"],
+        "properties": {
+          "copy": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Minify HTML",
+        "additionalProperties": false,
+        "required": ["minify"],
+        "properties": {
+          "minify": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Minify JavaScript",
+        "additionalProperties": false,
+        "required": ["js"],
+        "properties": {
+          "js": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Minify JSON",
+        "additionalProperties": false,
+        "required": ["json"],
+        "properties": {
+          "json": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Compile CSS",
+        "additionalProperties": false,
+        "required": ["css"],
+        "properties": {
+          "css": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Minify XML",
+        "additionalProperties": false,
+        "required": ["xml"],
+        "properties": {
+          "xml": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Include icons",
+        "additionalProperties": false,
+        "required": ["ico"],
+        "properties": {
+          "ico": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      },
+      {
+        "type": "object",
+        "title": "Include SFC",
+        "additionalProperties": false,
+        "required": ["sfc"],
+        "properties": {
+          "sfc": { "type": "string", "minLength": 1 },
+          "tar": { "type": "string", "minLength": 1 }
+        }
+      }
+    ]
+  }
+}

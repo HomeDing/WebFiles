@@ -63,6 +63,24 @@ as the target.
 * `ico`: collect SVG file paths or glob patterns, then bundle them as SVG symbols
   using `bin\packicons.js`.
 
+Short asset definitions are available for these modes:
+
+* `{ "copy": "source.txt", "tar": "target.txt" }`
+* `{ "minify": "page.htm" }`
+* `{ "js": "script.js" }`
+* `{ "json": "data.json" }`
+* `{ "css": "css/iot.scss", "tar": "iotstyle.css" }`
+* `{ "xml": "browserconfig.xml" }`
+* `{ "sfc": "hdw/hdw-switch.sfc", "tar": "board-bundle.sfc" }`
+* `{ "ico": "i/*.svg", "tar": "icons.svg" }`
+
+Short asset definitions are also supported:
+
+* `{ "copy": "source.txt", "tar": "target.txt" }`
+* `{ "minify": "page.htm", "tar": "page.htm" }`
+* `{ "xml": "browserconfig.xml" }`
+* `{ "sfc": "hdw/hdw-switch.sfc", "tar": "board-bundle.sfc" }`
+
 For `sfc` and `ico`, an entry with `src` adds a source to that mode's collection.
 An entry with `tar` writes a bundle from the collected sources and clears that
 collection. An entry can have both fields, or `tar` alone. Sources left over at the

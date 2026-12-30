@@ -1,46 +1,51 @@
 [
-  { "m": "xml", "src": "browserconfig.xml" },
-  { "m": "xml", "src": "favicon.svg" },
-  { "m": "c", "src": "favicon48.png" },
-  { "m": "c", "src": "favicon144.png" },
-  { "m": "c", "src": "favicon180.png" },
-  { "m": "c", "src": "favicon192.png" },
-  { "m": "c", "src": "favicon270.png" },
-  { "m": "c", "src": "favicon512.png" },
+  { "xml": "browserconfig.xml" },
+  { "xml": "favicon.svg" },
+  { "copy": "favicon48.png" },
+  { "copy": "favicon144.png" },
+  { "copy": "favicon180.png" },
+  { "copy": "favicon192.png" },
+  { "copy": "favicon270.png" },
+  { "copy": "favicon512.png" },
 
-  { "m": "json", "src": "site.webmanifest" },
-  { "m": "css", "src": "css/iot.scss", "tar": "iotstyle.css" },
-  { "m": "css", "src": "css/doc.scss", "tar": "docstyle.css" },
-  { "m": "js", "src": "sfc/loader.js" },
-  { "m": "ico", "src": "i/*.svg", "tar": "icons.svg" },
+  { "json": "site.webmanifest" },
+  { "css": "css/iot.scss", "tar": "iotstyle.css" },
+  { "css": "css/doc.scss", "tar": "docstyle.css" },
+  { "js": "sfc/loader.js" },
+  { "ico": "i/*.svg", "tar": "icons.svg" },
 
-  // use method: "c" for copy, "m" for minify HTML, "js" for minify JavaScript
-  // "ico" for icon packing, "sfc" for single-file components
-  
-  { "m": "c", "src": "goding-index.htm", "tar": "index.htm" },
-  { "m": "c", "src": "goding-about.htm", "tar": "about.htm" },
-  { "m": "c", "src": "goding-midi-info.htm", "tar": "midi-info.htm" },
-  { "m": "c", "src": "goding-audio-info.htm", "tar": "audio-info.htm" },
-  { "m": "c", "src": "board.htm" },
-  { "m": "c", "src": "board-new.htm" },
-  { "m": "c", "src": "micro.js" },
-  { "m": "c", "src": "elements.json" },
+  // use "copy" for copying, "minify" for HTML, "js" for JavaScript,
+  // "json" for JSON, "css" for CSS, "xml" for XML,
+  // "ico" for icons, and "sfc" for single-file components
 
-  { "m": "sfc", "src": "sfc/u-include.sfc" },
-  { "m": "sfc", "src": "sfc/u-linechart.sfc" },
-  { "m": "sfc", "src": "sfc/u-piechart.sfc" },
-  { "m": "sfc", "src": "sfc/u-vmeter.sfc" },
-  { "m": "sfc", "src": "sfc/u-vslider.sfc" },
-  { "m": "sfc", "src": "sfc/u-toast.sfc" },
-  { "m": "sfc", "src": "sfc/u-datahub.sfc" },
-  { "m": "sfc", "src": "sfc/u-form-json.sfc" },
-  { "m": "sfc", "src": "sfc/u-form-dialog.sfc" },
+  { "copy": "goding-index.htm", "tar": "index.htm" },
+  { "copy": "goding-about.htm", "tar": "about.htm" },
+  { "copy": "goding-midi-info.htm", "tar": "midi-info.htm" },
+  { "copy": "goding-audio-info.htm", "tar": "audio-info.htm" },
+  { "copy": "board.htm" },
+  { "copy": "board-new.htm" },
+  { "copy": "micro.js" },
+  { "copy": "elements.json" },
 
-  { "m": "sfc", "src": "hdw/hdw-generic.sfc" },
-  { "m": "sfc", "src": "hdw/hdw-onoff.sfc" },
-  { "m": "sfc", "src": "hdw/hdw-input.sfc" },
-  { "m": "sfc", "src": "hdw/hdw-output.sfc" },
-  { "m": "sfc", "src": "hdw/hdw-switch.sfc" },
-  { "m": "sfc", "src": "hdw/hdw-scenes.sfc" },
-  { "m": "sfc", "tar": "board-bundle.sfc" }
+  // General purpose SFCs from the sfc project
+
+  { "sfc": "sfc/u-include.sfc" },
+  { "sfc": "sfc/u-icon.sfc" },
+  { "sfc": "sfc/u-linechart.sfc" },
+  { "sfc": "sfc/u-piechart.sfc" },
+  { "sfc": "sfc/u-vmeter.sfc" },
+  { "sfc": "sfc/u-vslider.sfc" },
+  { "sfc": "sfc/u-toast.sfc" },
+  { "sfc": "sfc/u-datahub.sfc" },
+  { "sfc": "sfc/u-form-json.sfc" },
+  { "sfc": "sfc/u-form-dialog.sfc" },
+
+  // HomeDing and Goding specific SFCs
+
+  { "sfc": "hdw/hdw-generic.sfc" },
+  { "sfc": "hdw/hdw-onoff.sfc" },
+  { "sfc": "hdw/hdw-input.sfc" },
+  { "sfc": "hdw/hdw-output.sfc" },
+  { "sfc": "hdw/hdw-switch.sfc" },
+  { "sfc": "hdw/hdw-scenes.sfc", "tar": "board-bundle.sfc" }
 ]

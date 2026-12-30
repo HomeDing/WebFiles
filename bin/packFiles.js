@@ -49,6 +49,19 @@ function parseAsset(asset) {
   if (!asset || typeof asset !== 'object') {
     throw new Error(`Invalid asset definition ${JSON.stringify(asset)}.`);
   }
+
+  if (!asset.m) {
+    // try to use short version of asset definition
+    if (asset.copy) { asset.m = "c", asset.src = asset.copy; }
+    if (asset.minify) { asset.m = "m", asset.src = asset.minify; }
+    if (asset.js) { asset.m = "js", asset.src = asset.js; }
+    if (asset.json) { asset.m = "json", asset.src = asset.json; }
+    if (asset.css) { asset.m = "css", asset.src = asset.css; }
+    if (asset.xml) { asset.m = "xml", asset.src = asset.xml; }
+    if (asset.sfc) { asset.m = "sfc", asset.src = asset.sfc; }
+    if (asset.ico) { asset.m = "ico", asset.src = asset.ico; }
+  }
+
   if (asset.src && typeof asset.src !== 'string') {
     throw new Error(`Invalid src definition in ${JSON.stringify(asset)}.`);
   }
@@ -113,12 +126,14 @@ try {
     if (options.verbose) console.log(`${asset.m}: ${asset.src} -> ${asset.dest}`);
 
     let text;
+    let cmd = asset.m;
+
     switch (asset.m) {
       case 'c': // sync copy
         try {
           fs.copyFileSync(asset.src, asset.dest);
         } catch (err) {
-          console.error(`Failed to copy ${asset.src} to ${asset.dest}: ${err}`);
+          throw new Error(`Failed to copy ${asset.src} to ${asset.dest}: ${err}`);
         }
         break;
 
@@ -139,7 +154,7 @@ try {
           if (result.code === undefined) throw new Error(`JavaScript minification failed: ${asset.src}`);
           fs.writeFileSync(asset.dest, result.code);
         } catch (err) {
-          console.error(`Failed to minify JavaScript ${asset.src}: ${err}`);
+          throw new Error(`Failed to minify JavaScript ${asset.src}: ${err}`);
         }
         break;
 
@@ -175,7 +190,7 @@ try {
             sfcAssets.length = 0;
           }
         } catch (err) {
-          console.error(`Failed to bundle SFC ${asset.dest}: ${err}`);
+          throw new Error(`Failed to bundle SFC ${asset.dest}: ${err}`);
         }
         break;
       }
@@ -207,11 +222,13 @@ try {
 }
 
 if (icoAssets.length) {
-  console.error(`Remaining ${icoAssets.length} un-bundled icons.`);
+  console.error(`Missing target for remaining bundle sources: ${icoAssets.length} un-bundled icons.`);
+  process.exitCode = 1;
 }
 
 if (sfcAssets.length) {
-  console.error(`Remaining ${sfcAssets.length} un-bundled SFC components.`);
+  console.error(`Missing target for remaining bundle sources: ${sfcAssets.length} un-bundled SFC components.`);
+  process.exitCode = 1;
 }
 
 function listFiles(folder, prefix = '') {

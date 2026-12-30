@@ -31,10 +31,11 @@ test('packs all asset types and handles retained and cleaned files', t => {
   const assets = [
     { m: 'c', src: 'copy.txt' },
     { m: 'm', src: 'page.htm' },
-    { m: 'js', src: 'script.js' },
-    { m: 'json', src: 'data.json' },
-    { m: 'css', src: 'style.scss', tar: 'style.css' },
+    { js: 'script.js' },
+    { json: 'data.json' },
+    { css: 'style.scss', tar: 'style.css' },
     { m: 'xml', src: 'image.svg', tar: 'sfc/image.svg' },
+    { ico: 'image.svg', tar: 'icons.svg' },
     { m: 'sfc', src: '@components.txt', tar: 'bundle.sfc' },
   ];
   fs.writeFileSync(path.join(dir, 'assets.json'), JSON.stringify(assets));
@@ -42,7 +43,7 @@ test('packs all asset types and handles retained and cleaned files', t => {
   t.after(() => {
     for (const file of [...Object.keys(files), 'assets.json']) fs.unlinkSync(path.join(dir, file));
     for (const file of ['copy.txt', 'page.htm', 'script.js', 'data.json', 'style.css',
-      'bundle.sfc', 'list.txt', 'keep.txt']) {
+      'icons.svg', 'bundle.sfc', 'list.txt', 'keep.txt']) {
       const target = path.join(out, file);
       if (fs.existsSync(target)) fs.unlinkSync(target);
     }
@@ -60,6 +61,7 @@ test('packs all asset types and handles retained and cleaned files', t => {
   assert.doesNotMatch(fs.readFileSync(path.join(out, 'script.js'), 'utf8'), /console/);
   assert.equal(fs.readFileSync(path.join(out, 'data.json'), 'utf8'), '{"key":1}');
   assert.match(fs.readFileSync(path.join(out, 'style.css'), 'utf8'), /color:red/);
+  assert.match(fs.readFileSync(path.join(out, 'icons.svg'), 'utf8'), /id="image"/);
   assert.equal(fs.readFileSync(path.join(nested, 'image.svg'), 'utf8'), '<svg><path d="M0 0"/></svg>');
   assert.doesNotMatch(fs.readFileSync(path.join(out, 'bundle.sfc'), 'utf8'), /example/);
   const list = fs.readFileSync(path.join(out, 'list.txt'), 'utf8').split('\n');
