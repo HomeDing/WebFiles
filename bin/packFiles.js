@@ -162,16 +162,20 @@ try {
         break;
 
       case 'sfc': { // bundle components into a single sfc file using the provided list file or pattern
-        if (asset.src) { sfcAssets.push(asset.src); }
-        if (asset.tar) {
-          const args = [sfcPacker];
-          if (options.develop) args.push('-p=0');
-          args.push(...sfcAssets, '-o', asset.dest);
+        try {
+          if (asset.src) { sfcAssets.push(asset.src); }
+          if (asset.tar) {
+            const args = [sfcPacker];
+            if (options.develop) args.push('-p=0');
+            args.push(...sfcAssets, '-o', asset.dest);
 
-          const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
-          if (result.error) throw result.error;
-          if (result.status !== 0) throw new Error(`SFC packing failed: ${asset.dest}`);
-          sfcAssets.length = 0;
+            const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
+            if (result.error) throw result.error;
+            if (result.status !== 0) throw new Error(`SFC packing failed: ${asset.dest}`);
+            sfcAssets.length = 0;
+          }
+        } catch (err) {
+          console.error(`Failed to bundle SFC ${asset.dest}: ${err}`);
         }
         break;
       }
