@@ -14,16 +14,20 @@
   { "m": "js", "src": "sfc/loader.js" },
   { "m": "ico", "src": "i/*.svg", "tar": "icons.svg" },
 
-  { "m": "m", "src": "goding-index.htm", "tar": "index.htm" },
-  { "m": "m", "src": "goding-about.htm", "tar": "about.htm" },
-  { "m": "m", "src": "goding-midi-info.htm" },
-  { "m": "m", "src": "goding-audio-info.htm" },
-  { "m": "m", "src": "board.htm" },
+  { "m": "c", "src": "goding-index.htm", "tar": "index.htm" },
+  { "m": "c", "src": "goding-about.htm", "tar": "about.htm" },
+  { "m": "c", "src": "goding-midi-info.htm", "tar": "midi-info.htm" },
+  { "m": "c", "src": "goding-audio-info.htm", "tar": "audio-info.htm" },
+  { "m": "c", "src": "board.htm" },
+  { "m": "c", "src": "board-new.htm" },
+  { "m": "c", "src": "micro.js" },
+  { "m": "c", "src": "elements.json" },
 
   { "m": "sfc", "src": "sfc/u-include.sfc" },
   { "m": "sfc", "src": "sfc/u-linechart.sfc" },
   { "m": "sfc", "src": "sfc/u-piechart.sfc" },
   { "m": "sfc", "src": "sfc/u-vmeter.sfc" },
+  { "m": "sfc", "src": "sfc/u-vslider.sfc" },
   { "m": "sfc", "src": "sfc/u-toast.sfc" },
   { "m": "sfc", "src": "sfc/u-datahub.sfc" },
   { "m": "sfc", "src": "sfc/u-form-json.sfc" },
@@ -33,5 +37,7 @@
   { "m": "sfc", "src": "hdw/hdw-onoff.sfc" },
   { "m": "sfc", "src": "hdw/hdw-input.sfc" },
   { "m": "sfc", "src": "hdw/hdw-output.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-switch.sfc" },
+  { "m": "sfc", "src": "hdw/hdw-scenes.sfc" },
   { "m": "sfc", "tar": "board-bundle.sfc" }
 ]

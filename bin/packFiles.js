@@ -67,9 +67,9 @@ function parseAsset(asset) {
     if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) {
       throw new Error(`Invalid target path: ${asset.dest}`);
     }
+    asset.dest = path.resolve(output, relative.toLowerCase());
   }
 
-  asset.dest = asset.dest.toLowerCase();
   return asset;
 } // parseAsset()
 
@@ -90,21 +90,6 @@ if (!fs.existsSync(output + '/sfc')) {
   console.log(`Creating output folder: ${output + '/sfc'}`);
   fs.mkdirSync(output + '/sfc', { recursive: true });
 }
-
-console.log(`Listing current directory recursively:`);
-console.log(shell.ls("-dR", "dist*").stdout);
-console.log(shell.ls("-dR", "dist/*").stdout);
-
-// create fresh dist folders
-console.log(`Creating output folder: ${output}`);
-shell.rm('-rf', output);
-console.log(`Creating output folder: ${output}`);
-shell.mkdir(output);
-shell.mkdir(output + '/sfc');
-
-console.log(`Listing current directory recursively:`);
-console.log(shell.ls("-dR", "dist*").stdout);
-console.log(shell.ls("-dR", "dist/*").stdout);
 
 try {
   for (const rawAsset of assets) {
@@ -163,8 +148,6 @@ try {
 
       case 'xml': // sync minify xml
         text = fs.readFileSync(asset.src, 'utf8').replace(/([>])\s+/g, '$1');
-        // shell.ShellString(text).to(asset.dest);
-
         fs.writeFileSync(asset.dest, text);
         break;
 

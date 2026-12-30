@@ -14,7 +14,7 @@ function run(cwd, ...args) {
 
 test('packs all asset types and handles retained and cleaned files', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'packfiles-'));
-  const out = path.join(dir, 'output');
+  const out = path.join(dir, 'OutPut');
   const nested = path.join(out, 'sfc');
   fs.mkdirSync(out);
   const files = {
@@ -52,7 +52,7 @@ test('packs all asset types and handles retained and cleaned files', t => {
     fs.rmdirSync(dir);
   });
 
-  const first = run(dir, 'assets.json', 'output', '--verbose');
+  const first = run(dir, 'assets.json', 'OutPut', '--verbose');
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /c: copy\.txt/);
   assert.equal(fs.readFileSync(path.join(out, 'copy.txt'), 'utf8'), 'copy contents');
@@ -68,7 +68,7 @@ test('packs all asset types and handles retained and cleaned files', t => {
   assert.ok(!list.includes('list.txt'));
   assert.equal(fs.readFileSync(path.join(out, 'keep.txt'), 'utf8'), 'keep');
 
-  const clean = run(dir, 'assets.json', 'output', '--clean', '--develop');
+  const clean = run(dir, 'assets.json', 'OutPut', '--clean', '--develop');
   assert.equal(clean.status, 0, clean.stderr);
   assert.equal(fs.existsSync(path.join(out, 'keep.txt')), false);
   assert.match(fs.readFileSync(path.join(out, 'bundle.sfc'), 'utf8'), /example/);
