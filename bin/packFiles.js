@@ -130,7 +130,7 @@ try {
         fs.writeFileSync(asset.dest, text);
         break;
 
-      case 'js': { // async minify javascript
+      case 'js': // async minify javascript
         try {
           const result = await JSMinifier.minify(fs.readFileSync(asset.src, 'utf8'), {
             compress: { drop_console: true, drop_debugger: true }, mangle: true,
@@ -138,7 +138,6 @@ try {
           });
           if (result.code === undefined) throw new Error(`JavaScript minification failed: ${asset.src}`);
           fs.writeFileSync(asset.dest, result.code);
-          break;
         } catch (err) {
           console.error(`Failed to minify JavaScript ${asset.src}: ${err}`);
         }
