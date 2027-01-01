@@ -131,18 +131,16 @@
       <button style="float: right" onclick="handleReloadFS()">reload</button>
     </div>
 
-    <div style="grid-column: 2">
+    <div style="grid-column: 2;display: inline-flex; gap: var(--gap-s);">
       <h3 style="display: inline-block; margin: 0">
         File: <span id="activeFile"></span>
       </h3>
-      <button id="format" class="once" style="float: right">
-        format
-      </button>
-      <span class="btn-group" style="float: right">
-        <button class="once" onclick="handleSave()">save</button>
-        <label class="valid" id="checker">ok</label>
-      </span>
-    </div>
+      <span style="flex-grow: 2;"></span>
+
+      <button id="format" class="once">format</button>  
+      <button class="once primary" onclick="handleSave()">save</button>
+      <output id="checker" style="border-color: transparent;">ok</output>
+      </div>
 
     <!-- <div class="row" style="margin-bottom:0;overflow:hidden"> -->
     <div id="files" style="grid-column: 1; flex: 1 1 auto; overflow: scroll" title="drag and drop files here."></div>
@@ -152,7 +150,8 @@
   </main>
 
   <script type="module">
-    import {fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse,
+    import {
+      fetchJSON, fetchText, getHashParams, toBool, setAttr, jsonParse,
       createHTMLElement
     } from '/micro.js';
     window.setAttr = setAttr;
@@ -372,8 +371,8 @@
     function jsonCheck() {
       const fName = activeFileObj.innerText;
       if (!fName.toLowerCase().endsWith('.json')) {
-        if (checkerObj.textContent != '--') {
-          checkerObj.textContent = '--';
+        if (checkerObj.value != '--') {
+          checkerObj.value = '--';
           checkerObj.className = '';
         }
       } else {
@@ -394,12 +393,12 @@
         }
 
         if (o !== null) {
-          checkerObj.textContent = 'ok';
-          checkerObj.className = 'valid';
+          checkerObj.value = 'ok';
+          checkerObj.style.backgroundColor = "var(--success-back)";
           checkerObj.title = '';
         } else {
-          checkerObj.textContent = 'no';
-          checkerObj.className = 'invalid';
+          checkerObj.value = 'no';
+          checkerObj.style.backgroundColor = "var(--warning-back)";
         }
         window.status = t.length + '--' + (o !== null);
       } // if

@@ -15,7 +15,7 @@
   --brand-900: hsl(var(--hue) 50% 27%);
   --brand-950: hsl(var(--hue) 47% 18%);
   --brand-999: black;
-  --focus-hue: calc(var(--hue) - 38deg);
+  --focus-hue: calc(var(--hue) - 70deg);
   --focus-color: hsl(var(--focus-hue) 80% 30%);
   --page-back: light-dark(var(--brand-50), var(--brand-950));
   --page-color: red;
