@@ -15,6 +15,8 @@
   --brand-900: hsl(var(--hue) 50% 27%);
   --brand-950: hsl(var(--hue) 47% 18%);
   --brand-999: black;
+  --focus-hue: calc(var(--hue) - 38deg);
+  --focus-color: hsl(var(--focus-hue) 80% 30%);
   --page-back: light-dark(var(--brand-50), var(--brand-950));
   --page-color: red;
   --back: light-dark(var(--brand-00), var(--brand-950));
@@ -46,7 +48,7 @@
   --info-box-shadow: 0.1em 0.1em 0.8em rgb(from var(--info-box-line) r g b / 60%), 0 0 0.2em rgb(from var(--info-box-line) r g b / 60%);
   --disabled: gray;
   --brand-connect: #00cc00;
-  --focus: hsl(var(--hue), 50%, 50%);
+  --focus: var(--focus-color);
   --font-headings: arial, ui-sans-serif, sans-serif;
   --font-text: arial, ui-sans-serif, sans-serif;
   --gap: 1em;
@@ -63,7 +65,7 @@
   --border-radius: 0.5em;
   --border-radius-s: calc(var(--border-radius) / 2);
   --border-radius-l: calc(var(--border-radius) * 2);
-  --btn-primary-back: hsl(var(--hue) 80% 40%);
+  --btn-primary-back: hsl(var(--focus-hue) 80% 40%);
   --btn-primary-back-hover: color-mix(in srgb, var(--btn-primary-back) 80%, black);
   --btn-primary-color: white;
   --btn-standard-back: #aaaaaa;
