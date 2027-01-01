@@ -30,5 +30,6 @@ jobs:
     # - run: npm outdated
 
     - run: npm run test
+    - run: npm run build:sfc
     - run: npm run build
     - run: npm run pack

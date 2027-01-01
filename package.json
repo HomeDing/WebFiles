@@ -47,7 +47,7 @@
   },
   "scripts": {
     "all": "npm run build && npm run typecheck:ts && npm run test && npm run pack && npm run publish",
-    "build": "npm run build:ts && npm run build:ts-mini && npm run build:css && npm run build:server",
+    "build": "npm run build:sfc && npm run build:ts && npm run build:ts-mini && npm run build:css && npm run build:server",
     "full-test": "npm audit && npm run typecheck:ts && npm run test:css",
     "test": "npm run typecheck:ts && npm run test:css",
     "test:board:air": "playwright test --config playwright.board-air.config.js",
@@ -70,6 +70,7 @@
     "no-build:ts": "tsc -p src",
     "build:ts": "npx esbuild src/micro.ts      --outfile=./micro.js      --target=esnext --bundle --format=esm --sourcemap=external --platform=browser",
     "build:ts-mini": "npx esbuild src/micro-mini.ts --outfile=./micro-mini.js --target=esnext --bundle --format=esm --sourcemap=external --platform=browser",
+    "build:sfc": "npx esbuild sfc/src/loader.ts --minify --drop:console --drop:debugger --outfile=sfc/loader.js",
     "build:ts-old": "tsc -p src --project src/tsconfig.mini.json",
     "build:ts-watch": "npm run build:ts -- --watch",
     "build:ts-mini-watch": "npm run build:ts-mini -- --watch",
@@ -83,6 +84,7 @@
     "pack:embed": "node packembedweb.js",
 
     "publish:docu": "cmd /C .\\bin\\publishDoku.bat",
+    "publish:goding": "cmd /C .\\bin\\publishGoDing.bat",
     "publish:webfiles": "cmd /C .\\bin\\publishWebFiles.bat vn",
     "prestart": "npm run build",
     "start": "node app.js",
