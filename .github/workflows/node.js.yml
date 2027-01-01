@@ -21,6 +21,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
+      with:
+        submodules: recursive
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v6
       with:
@@ -30,6 +32,5 @@ jobs:
     # - run: npm outdated
 
     - run: npm run test
-    - run: npm run build:sfc
     - run: npm run build
     - run: npm run pack
