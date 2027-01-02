@@ -63,18 +63,8 @@ echo updating files in %tar% ...
 robocopy sfc %tar%\sfc /S /PURGE %rcflags% /XD node_modules
 echo copied SFC to Blog
 
-
-REM Update goding 
 REM ========================================
 echo.
-set tar=%USERPROFILE%\Projects\goding
-echo updating files in %tar% ...
-
-robocopy dist-goding %tar%\web /S /PURGE %rcflags% /XF list.txt
-echo copied: goding web
-
-REM ========================================
-
 echo done.
 
 :end

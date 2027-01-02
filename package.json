@@ -86,6 +86,7 @@
     "publish:docu": "cmd /C .\\bin\\publishDoku.bat",
     "publish:goding": "cmd /C .\\bin\\publishGoDing.bat",
     "publish:webfiles": "cmd /C .\\bin\\publishWebFiles.bat vn",
+    
     "prestart": "npm run build",
     "start": "node app.js",
     "dev": "run-p -n build:css-watch build:ts-watch build:ts-mini-watch",

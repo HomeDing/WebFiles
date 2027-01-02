@@ -221,12 +221,14 @@
   },
 
   "displaylcd": {
+    "icon": "display",
     "sfc": "hdw-displaylcd",
     "properties": ["address", "height"],
     "events": ["onpage"]
   },
 
   "display":{
+    "icon": "display",
     "sfc": "hdw-display",
     "properties": ["width", "height", "rotation", "busmode", "address", "spimosi", "spimiso", "spiclk", "cspin", "dcpin", "color", "background", "border", "invert", "resetpin", "lightpin"],
     "actions" : ["brightness", "page", "addpage", "clear"],
